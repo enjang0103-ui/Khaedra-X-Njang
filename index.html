@@ -377,38 +377,38 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 3: BANDAR (MOMENTUM & TECHNICAL METER ONLY) ==================== -->
-      <section id="tab-bandar" class="workspace-tab hidden w-full space-y-3">
-        <!-- Synchronized Stock Selector Inside Bandar / Momentum Tab -->
+      <!-- ==================== TAB 3: MOMENTUM (MOMENTUM & TECHNICAL METER ONLY) ==================== -->
+      <section id="tab-momentum" class="workspace-tab hidden w-full space-y-3">
+        <!-- Synchronized Stock Selector Inside Momentum Tab -->
         <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-2.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-wider text-skyAcc">Analisis Momentum &amp; Teknis</span>
-              <div id="bandarHeading" class="text-sm sm:text-base font-extrabold text-white">Meter Momentum · BBCA</div>
+              <h2 id="momentumHeading" class="text-sm sm:text-base font-extrabold text-white">Meter Momentum &amp; Teknis · BBCA</h2>
             </div>
             <div class="flex items-center gap-2">
-              <span id="bandarTickerPill" class="px-2.5 py-1 rounded-lg bg-skyAcc/20 text-skyAcc text-[10px] font-bold font-mono">IDX:BBCA</span>
+              <span id="momentumTickerPill" class="px-2.5 py-1 rounded-lg bg-skyAcc/20 text-skyAcc text-[10px] font-bold font-mono">IDX:BBCA</span>
             </div>
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-borderSub/60">
-            <span class="text-[11px] text-slate-400">Pilih emiten IDX untuk memantau sinyal momentum:</span>
+            <span class="text-[11px] text-slate-400">Pilih emiten IDX langsung untuk cek sinyal momentum tanpa bolak-balik tab:</span>
             <div class="flex items-center gap-1.5 sm:w-64">
               <input
-                id="brokerTickerSearchInput"
+                id="momentumTickerSearchInput"
                 type="text"
                 maxlength="4"
                 placeholder="KODE IDX"
                 class="flex-1 px-3 py-1.5 rounded-xl bg-bgMain border border-borderSub text-xs font-extrabold uppercase text-white placeholder:text-slate-500 focus:outline-none focus:border-skyAcc min-w-0"
               />
-              <button id="btnSelectBrokerTicker" type="button" class="px-4 py-1.5 rounded-xl bg-skyAcc text-slate-950 font-extrabold text-xs cursor-pointer shrink-0">
+              <button id="btnSelectMomentumTicker" type="button" class="px-4 py-1.5 rounded-xl bg-skyAcc text-slate-950 font-extrabold text-xs cursor-pointer shrink-0">
                 Pilih
               </button>
             </div>
           </div>
 
           <!-- Popular IDX Stock Pills Synced with Active Ticker -->
-          <div id="brokerWatchlistChipsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-4 pb-0.5"></div>
+          <div id="momentumWatchlistChipsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-4 pb-0.5"></div>
         </div>
 
         <!-- Live TradingView Technical Analysis & Momentum Gauge -->
@@ -650,7 +650,7 @@
                 <div class="space-y-1">
                   <div class="text-xs font-extrabold text-white">Validasi Radar, Momentum, Dividen &amp; Fundamental</div>
                   <p class="text-[11px] text-slate-300 leading-relaxed">
-                    Gunakan tab <span class="font-bold text-white">Radar</span> untuk watchlist cepat, <span class="font-bold text-white">Bandar</span> untuk meter momentum teknis TradingView, <span class="font-bold text-white">Dividen</span> untuk estimasi yield/payout, dan <span class="font-bold text-white">Funda</span> (lengkap dengan pemilih emiten langsung) untuk mengecek valuasi (<span class="font-mono text-skyAcc">PER, PBV, ROE, DER, Market Cap</span>).
+                    Gunakan tab <span class="font-bold text-white">Radar</span> untuk watchlist cepat, <span class="font-bold text-white">Momentum</span> untuk meter momentum teknis TradingView, <span class="font-bold text-white">Dividen</span> untuk estimasi yield/payout, dan <span class="font-bold text-white">Funda</span> (lengkap dengan pemilih emiten langsung) untuk mengecek valuasi (<span class="font-mono text-skyAcc">PER, PBV, ROE, DER, Market Cap</span>).
                   </p>
                 </div>
               </div>
@@ -658,7 +658,7 @@
                 <button type="button" data-guide-jump="radar" class="px-2.5 py-1 rounded-lg bg-bgCard border border-borderSub hover:border-skyAcc text-[10px] font-bold text-slate-200 cursor-pointer">
                   Buka Radar
                 </button>
-                <button type="button" data-guide-jump="bandar" class="px-2.5 py-1 rounded-lg bg-bgCard border border-borderSub hover:border-skyAcc text-[10px] font-bold text-slate-200 cursor-pointer">
+                <button type="button" data-guide-jump="momentum" class="px-2.5 py-1 rounded-lg bg-bgCard border border-borderSub hover:border-skyAcc text-[10px] font-bold text-slate-200 cursor-pointer">
                   Meter Momentum
                 </button>
                 <button type="button" data-guide-jump="dividen" class="px-2.5 py-1 rounded-lg bg-bgCard border border-borderSub hover:border-skyAcc text-[10px] font-bold text-slate-200 cursor-pointer">
@@ -755,8 +755,8 @@
       <button data-tab-nav="radar" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer">
         <span>Radar</span>
       </button>
-      <button data-tab-nav="bandar" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer">
-        <span>Bandar</span>
+      <button data-tab-nav="momentum" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer">
+        <span>Momentum</span>
       </button>
       <button data-tab-nav="calc" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer">
         <span>Calc</span>
@@ -838,7 +838,7 @@
       let currentSymbol = "BBCA";
       let currentTf = "1d";
       let lastRenderedTvKey = "";
-      let lastRenderedBandarKey = "";
+      let lastRenderedMomentumKey = "";
       let lastRenderedFundaSym = "";
       let tvScriptPromise = null;
       let clockTimer = null;
@@ -1517,27 +1517,27 @@
         }
       }
 
-      /* ==================== BANDAR / MOMENTUM METER TAB ==================== */
-      function renderBandarTab() {
-        const brokerChipsBar = document.getElementById("brokerWatchlistChipsBar");
-        if (brokerChipsBar) {
-          brokerChipsBar.innerHTML = WATCHLIST.map(sym => {
+      /* ==================== MOMENTUM & TECHNICAL METER TAB ==================== */
+      function renderMomentumTab() {
+        const momentumChipsBar = document.getElementById("momentumWatchlistChipsBar");
+        if (momentumChipsBar) {
+          momentumChipsBar.innerHTML = WATCHLIST.map(sym => {
             const isActive = sym === currentSymbol;
             const cls = isActive
               ? "px-2.5 py-1 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-[11px] shrink-0 cursor-pointer"
               : "px-2.5 py-1 rounded-lg bg-bgMain border border-borderSub text-slate-300 font-semibold text-[11px] shrink-0 hover:border-skyAcc cursor-pointer";
-            return `<button type="button" data-broker-sym="${sym}" class="${cls}">${sym}</button>`;
+            return `<button type="button" data-momentum-sym="${sym}" class="${cls}">${sym}</button>`;
           }).join("");
         }
 
-        const brokerSearchEl = document.getElementById("brokerTickerSearchInput");
-        if (brokerSearchEl && document.activeElement !== brokerSearchEl) {
-          brokerSearchEl.value = currentSymbol;
+        const momentumSearchEl = document.getElementById("momentumTickerSearchInput");
+        if (momentumSearchEl && document.activeElement !== momentumSearchEl) {
+          momentumSearchEl.value = currentSymbol;
         }
 
-        const heading = document.getElementById("bandarHeading");
-        const pill = document.getElementById("bandarTickerPill");
-        if (heading) heading.textContent = `Meter Momentum · ${currentSymbol}`;
+        const heading = document.getElementById("momentumHeading");
+        const pill = document.getElementById("momentumTickerPill");
+        if (heading) heading.textContent = `Meter Momentum & Teknis · ${currentSymbol}`;
         if (pill) pill.textContent = `IDX:${currentSymbol}`;
 
         const host = document.getElementById("tvTechMeterHost");
@@ -1545,8 +1545,8 @@
         const tfKey = normalizeTfKey(currentTf);
         const tfInfo = TF_CONFIG[tfKey] || TF_CONFIG["1d"];
         const meterKey = `${currentSymbol}_${tfInfo.tvInterval}`;
-        if (lastRenderedBandarKey === meterKey && host.children.length > 0) return;
-        lastRenderedBandarKey = meterKey;
+        if (lastRenderedMomentumKey === meterKey && host.children.length > 0) return;
+        lastRenderedMomentumKey = meterKey;
 
         host.innerHTML = "";
         const container = document.createElement("div");
@@ -1846,7 +1846,7 @@
         renderWatchlistChips();
         renderChartSection();
         renderRadarTab();
-        renderBandarTab();
+        renderMomentumTab();
         renderCalcTab();
         renderDividenTab();
         renderFundaTab();
@@ -1867,8 +1867,8 @@
         if (tabName === "chart") {
           renderRealCandlestickChart(false);
           requestAnimationFrame(renderSrPivotCanvas);
-        } else if (tabName === "bandar") {
-          renderBandarTab();
+        } else if (tabName === "momentum") {
+          renderMomentumTab();
         } else if (tabName === "funda") {
           renderFundaTab();
         }
@@ -1883,8 +1883,8 @@
         currentSymbol = clean;
         const searchInput = document.getElementById("tickerSearchInput");
         if (searchInput) searchInput.value = clean;
-        const brokerSearchInput = document.getElementById("brokerTickerSearchInput");
-        if (brokerSearchInput) brokerSearchInput.value = clean;
+        const momentumSearchInput = document.getElementById("momentumTickerSearchInput");
+        if (momentumSearchInput) momentumSearchInput.value = clean;
         const fundaSearchInput = document.getElementById("fundaTickerSearchInput");
         if (fundaSearchInput) fundaSearchInput.value = clean;
 
@@ -2102,20 +2102,20 @@
         if (btn) selectTicker(btn.getAttribute("data-watch-sym"));
       });
 
-      document.getElementById("btnSelectBrokerTicker").addEventListener("click", () => {
-        selectTicker(document.getElementById("brokerTickerSearchInput").value);
+      document.getElementById("btnSelectMomentumTicker").addEventListener("click", () => {
+        selectTicker(document.getElementById("momentumTickerSearchInput").value);
       });
 
-      document.getElementById("brokerTickerSearchInput").addEventListener("keydown", (e) => {
+      document.getElementById("momentumTickerSearchInput").addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
           selectTicker(e.target.value);
         }
       });
 
-      document.getElementById("brokerWatchlistChipsBar").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-broker-sym]");
-        if (btn) selectTicker(btn.getAttribute("data-broker-sym"));
+      document.getElementById("momentumWatchlistChipsBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-momentum-sym]");
+        if (btn) selectTicker(btn.getAttribute("data-momentum-sym"));
       });
 
       document.getElementById("btnSelectFundaTicker").addEventListener("click", () => {
