@@ -7,746 +7,1020 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Khaedra X Njang Scalping0001</title>
+  <title>NjangV02</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    /* Configure Tailwind dark palette and brand accent tokens */
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            bgBase: '#090d16',
-            bgCard: '#111827',
-            bgSoft: '#192234',
-            line: '#243047',
-            accent: '#38bdf8'
+            bgMain: '#090d16',
+            bgCard: '#0e1422',
+            bgSub: '#131a29',
+            borderSub: '#1d273b',
+            bullGreen: '#00e676',
+            bearRed: '#ff3b5c',
+            supYellow: '#facc15',
+            skyAcc: '#38bdf8'
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
           }
         }
       }
     };
   </script>
   <style>
-    /* Global reset and mobile-first dark theme layout */
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
-      background-color: #090d16;
-      color: #f1f5f9;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #090d16 !important;
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
       overflow-x: hidden;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .tv-box {
+
+    /* Full-bleed responsive chart sizing for both portrait and landscape */
+    #tvMainChartWrapper {
       width: 100%;
-      height: 380px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #0d1320;
-      border: 1px solid #243047;
+      height: clamp(440px, 64vh, 820px);
     }
-    .radar-box {
-      width: 100%;
-      height: 520px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #0d1320;
-      border: 1px solid #243047;
+    @media (orientation: landscape) and (max-height: 560px) {
+      #tvMainChartWrapper {
+        height: clamp(340px, 74vh, 620px);
+      }
     }
-    .fund-box {
-      width: 100%;
-      height: 460px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #0d1320;
-      border: 1px solid #243047;
+
+    @keyframes nrPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
+      }
+      50% {
+        transform: scale(1.04);
+        filter: drop-shadow(0 0 24px rgba(0, 230, 118, 0.6));
+      }
     }
-    @media (max-width: 640px) {
-      .tv-box { height: 345px; }
-      .radar-box { height: 480px; }
-      .fund-box { height: 420px; }
+    .nr-emblem-anim {
+      animation: nrPulse 1.8s ease-in-out infinite;
     }
   </style>
 </head>
-<body class="bg-bgBase text-slate-100">
+<body class="bg-bgMain text-slate-100 antialiased selection:bg-skyAcc/30 selection:text-sky-200 w-full min-h-screen">
 
-  <!-- Dual-mode login screen: Trial (24h, password only, 5 daily WIB passwords, 1 active user) & Permanent -->
-  <section id="loginScreen" class="min-h-screen flex items-center justify-center p-5">
-    <div class="w-full max-w-sm bg-bgCard border border-line rounded-2xl p-6 shadow-2xl">
-      <div class="flex flex-col items-center text-center mb-5">
-        <div id="loginLogoFrame" class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-accent/70 bg-[#05080f] shadow-lg mb-2.5 flex items-center justify-center relative">
-          <img
-            id="loginBrandLogo"
-            src="1001167837.jpg"
-            alt="Logo NR Khaedra X Njang Scalping0001"
-            class="w-full h-full object-contain"
-          />
-          <!-- Fallback SVG emblem with metallic silver NR and electric blue slash -->
-          <svg id="loginFallbackSvg" viewBox="0 0 120 80" class="w-full h-full hidden" aria-hidden="true">
-            <defs>
-              <linearGradient id="nrMetalLogin" x1="12" y1="14" x2="104" y2="66" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="45%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#64748b" />
-              </linearGradient>
-              <linearGradient id="nrBlueSlashLogin" x1="28" y1="64" x2="106" y2="16" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#0284c7" />
-                <stop offset="55%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#e0f2fe" />
-              </linearGradient>
-            </defs>
-            <rect width="120" height="80" fill="#05080f" />
-            <path d="M16 62V18L27 26L47 47V20H56V62L45 54L25 33V62H16Z" fill="url(#nrMetalLogin)" />
-            <path d="M58 20H86C95 20 101 25 101 32C101 38 97 42 91 44L103 62H91L81 45H68V62H58V20ZM68 28V38H85C89 38 92 36 92 33C92 30 89 28 85 28H68Z" fill="url(#nrMetalLogin)" />
-            <path d="M29 63L69 36L64 33L106 16L74 41L79 44L29 63Z" fill="url(#nrBlueSlashLogin)" />
+  <!-- ==================== 1. SPLASH SCREEN (2.2s AUTOMATIC, ZERO SKIP BUTTON) ==================== -->
+  <div id="splashScreen" class="fixed inset-0 z-50 w-full h-full bg-bgMain flex flex-col items-center justify-center p-6 select-none">
+    <div class="w-28 h-28 rounded-3xl bg-bgCard border border-skyAcc/40 flex items-center justify-center shadow-2xl mb-5 nr-emblem-anim">
+      <svg viewBox="0 0 140 100" class="w-24 h-20 block" role="img" aria-label="NR Geometric Monogram">
+        <defs>
+          <linearGradient id="nrMetalGrad" x1="12" y1="14" x2="128" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#cbd5e1" />
+            <stop offset="100%" stop-color="#64748b" />
+          </linearGradient>
+          <linearGradient id="nrBoltGrad" x1="20" y1="82" x2="124" y2="18" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0284c7" />
+            <stop offset="50%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#00e676" />
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="136" height="96" rx="18" fill="#090d16" stroke="#1d273b" stroke-width="2" />
+        <path d="M20 76V24H32L56 57V24H67V76H55L31 43V76H20Z" fill="url(#nrMetalGrad)" />
+        <path d="M72 24H104C115 24 122 30 122 39C122 46 117 51 110 53L123 76H109L98 55H83V76H72V24ZM83 34V46H103C108 46 111 43 111 40C111 36 108 34 103 34H83Z" fill="url(#nrMetalGrad)" />
+        <path d="M24 79L79 45L73 41L125 19L86 52L92 56L24 79Z" fill="url(#nrBoltGrad)" />
+      </svg>
+    </div>
+    <h1 class="text-lg sm:text-2xl font-extrabold tracking-wide text-white text-center">NjangV02</h1>
+    <p class="text-xs text-slate-400 mt-1 text-center">IDX Precision Mobile &amp; Desktop Scalping Terminal</p>
+    <div class="w-64 h-1.5 bg-bgSub rounded-full overflow-hidden mt-6 border border-borderSub">
+      <div id="splashProgressBar" class="h-full bg-gradient-to-r from-skyAcc via-bullGreen to-skyAcc rounded-full" style="width: 0%;"></div>
+    </div>
+    <span id="splashProgressText" class="text-[10px] font-mono text-skyAcc mt-2">Initializing Terminal... 0%</span>
+  </div>
+
+  <!-- ==================== 2. DUAL AUTHENTICATION MODAL (ZERO CREDENTIAL HINTS) ==================== -->
+  <section id="authScreen" class="hidden min-h-screen w-full bg-bgMain flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-bgCard border border-borderSub rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-bgMain border border-skyAcc/50 flex items-center justify-center mb-2.5 shadow-lg">
+          <svg viewBox="0 0 140 100" class="w-14 h-11 block" role="img" aria-label="NR Auth Monogram">
+            <rect width="140" height="100" rx="16" fill="#090d16" />
+            <path d="M20 76V24H32L56 57V24H67V76H55L31 43V76H20Z" fill="#f8fafc" />
+            <path d="M72 24H104C115 24 122 30 122 39C122 46 117 51 110 53L123 76H109L98 55H83V76H72V24ZM83 34V46H103C108 46 111 43 111 40C111 36 108 34 103 34H83Z" fill="#cbd5e1" />
+            <path d="M24 79L79 45L73 41L125 19L86 52L92 56L24 79Z" fill="#38bdf8" />
           </svg>
         </div>
-        <h1 class="text-lg font-bold tracking-wide text-white">Khaedra X Njang Scalping0001</h1>
-        <p class="text-[11px] text-slate-400 mt-0.5">Pilih mode akses masuk: Trial (1 Hari) atau Permanen</p>
+        <h2 class="text-base sm:text-lg font-extrabold tracking-wide text-white">NjangV02</h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">Autentikasi Akses Terminal</p>
       </div>
 
-      <!-- Mode selector tabs -->
-      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-bgSoft border border-line mb-4">
-        <button
-          id="modeTrialBtn"
-          type="button"
-          class="py-2 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer"
-        >
-          Trial (1 Hari)
+      <!-- Mode Switcher -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-bgMain border border-borderSub">
+        <button id="btnModeTrial" type="button" class="py-2 rounded-lg bg-supYellow text-slate-950 font-bold text-xs transition cursor-pointer">
+          Trial (24 Jam)
         </button>
-        <button
-          id="modePermBtn"
-          type="button"
-          class="py-2 rounded-lg text-slate-300 font-semibold text-xs transition cursor-pointer"
-        >
+        <button id="btnModePerm" type="button" class="py-2 rounded-lg text-slate-300 font-semibold text-xs transition cursor-pointer">
           Permanen
         </button>
       </div>
 
-      <form id="loginForm" class="space-y-3.5" autocomplete="off">
-        <!-- Username field only shown and required in Permanent mode -->
-        <div id="permUserField" class="hidden">
-          <label id="loginUserLabel" for="loginUser" class="block text-xs font-medium text-slate-300 mb-1.5">Nama Pengguna Permanen</label>
+      <form id="authForm" class="space-y-3" autocomplete="off">
+        <!-- Username ONLY in Permanent Mode (Zero credential examples/placeholders) -->
+        <div id="permUserGroup" class="hidden">
+          <label for="authUsername" class="block text-xs font-medium text-slate-300 mb-1">Username</label>
           <input
-            id="loginUser"
+            id="authUsername"
             type="text"
-            value=""
             autocapitalize="off"
             autocorrect="off"
             spellcheck="false"
-            placeholder="Masukkan nama pengguna..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-bgSoft border border-line text-sm text-white focus:outline-none focus:border-accent"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-borderSub text-sm text-white focus:outline-none focus:border-skyAcc"
           />
         </div>
+
         <div>
-          <label for="loginPass" class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+          <label id="authPassLabel" for="authPassword" class="block text-xs font-medium text-slate-300 mb-1">Kode Akses Trial</label>
           <input
-            id="loginPass"
+            id="authPassword"
             type="password"
-            value=""
             required
-            placeholder="Masukkan password..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-bgSoft border border-line text-sm text-white focus:outline-none focus:border-accent"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-borderSub text-sm text-white focus:outline-none focus:border-skyAcc"
           />
         </div>
 
-        <p id="loginErr" class="text-xs text-rose-400 hidden"></p>
+        <div id="authFeedback" class="hidden text-xs px-3 py-2 rounded-xl border"></div>
 
-        <button
-          type="submit"
-          class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition cursor-pointer"
-        >
-          Masuk
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-skyAcc hover:bg-sky-300 text-slate-950 font-extrabold text-sm transition cursor-pointer shadow-lg shadow-sky-500/20">
+          Masuk Terminal
         </button>
       </form>
 
-      <!-- Trial daily password panel (5 passwords/day) and 1-user slot management -->
-      <div id="trialHelperBox" class="mt-4 pt-3.5 border-t border-line/70 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <button
-            id="toggleDailyCodesBtn"
-            type="button"
-            class="text-[11px] font-semibold text-accent hover:underline cursor-pointer"
-          >
-            Lihat 5 Password Trial Hari Ini
-          </button>
-          <button
-            id="resetTrialSlotBtn"
-            type="button"
-            class="text-[11px] font-semibold text-amber-300 hover:underline cursor-pointer"
-          >
-            Reset Slot Trial (1 User)
-          </button>
-        </div>
-        <div id="dailyCodesPanel" class="hidden p-2.5 rounded-xl bg-bgSoft border border-line text-[11px] text-slate-300 space-y-1.5">
-          <div id="dailyCodesDateLabel" class="font-bold text-amber-300"></div>
-          <div id="dailyCodesGrid" class="grid grid-cols-2 gap-1 font-mono text-emerald-300"></div>
-          <div id="trialSlotStatusLabel" class="text-[10px] text-slate-400 pt-1 border-t border-line/60"></div>
-        </div>
+      <div id="trialSlotInfoBar" class="pt-3 border-t border-borderSub flex items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span id="deviceIdLabel" class="font-mono truncate">ID Perangkat: -</span>
+        <span class="text-supYellow font-semibold shrink-0">3 Slot/Hari · 1 Kode/Orang</span>
       </div>
     </div>
   </section>
 
-  <!-- Main application shell -->
-  <div id="appShell" class="hidden min-h-screen flex flex-col pb-20">
-    <!-- Static global top header -->
-    <header class="w-full bg-bgCard border-b border-line px-3.5 py-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-lg overflow-hidden bg-[#05080f] border border-line shrink-0 flex items-center justify-center">
-            <img
-              id="headerBrandLogo"
-              src="1001167837.jpg"
-              alt="Logo NR"
-              class="w-full h-full object-contain"
-            />
-            <svg id="headerFallbackSvg" viewBox="0 0 120 80" class="w-full h-full hidden" aria-hidden="true">
-              <defs>
-                <linearGradient id="nrMetalHdr" x1="12" y1="14" x2="104" y2="66" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#ffffff" />
-                  <stop offset="45%" stop-color="#cbd5e1" />
-                  <stop offset="100%" stop-color="#64748b" />
-                </linearGradient>
-                <linearGradient id="nrBlueSlashHdr" x1="28" y1="64" x2="106" y2="16" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#0284c7" />
-                  <stop offset="55%" stop-color="#38bdf8" />
-                  <stop offset="100%" stop-color="#e0f2fe" />
-                </linearGradient>
-              </defs>
-              <rect width="120" height="80" fill="#05080f" />
-              <path d="M16 62V18L27 26L47 47V20H56V62L45 54L25 33V62H16Z" fill="url(#nrMetalHdr)" />
-              <path d="M58 20H86C95 20 101 25 101 32C101 38 97 42 91 44L103 62H91L81 45H68V62H58V20ZM68 28V38H85C89 38 92 36 92 33C92 30 89 28 85 28H68Z" fill="url(#nrMetalHdr)" />
-              <path d="M29 63L69 36L64 33L106 16L74 41L79 44L29 63Z" fill="url(#nrBlueSlashHdr)" />
+  <!-- ==================== 3. FULL-BLEED 100% VIEWPORT MAIN WORKSPACE ==================== -->
+  <div id="mainWorkspace" class="hidden min-h-screen w-full bg-bgMain flex flex-col pb-20">
+
+    <!-- Compact Single-Row Sticky Header (Full Width) -->
+    <header class="sticky top-0 z-30 w-full bg-bgCard/95 backdrop-blur border-b border-borderSub px-3 sm:px-5 py-2">
+      <div class="flex items-center justify-between gap-2 w-full">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-lg bg-bgMain border border-skyAcc/40 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 140 100" class="w-6 h-4 block" aria-hidden="true">
+              <rect width="140" height="100" rx="14" fill="#090d16" />
+              <path d="M20 76V24H32L56 57V24H67V76H55L31 43V76H20Z" fill="#f8fafc" />
+              <path d="M72 24H104C115 24 122 30 122 39C122 46 117 51 110 53L123 76H109L98 55H83V76H72V24ZM83 34V46H103C108 46 111 43 111 40C111 36 108 34 103 34H83Z" fill="#cbd5e1" />
+              <path d="M24 79L79 45L73 41L125 19L86 52L92 56L24 79Z" fill="#38bdf8" />
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="text-sm font-bold text-white truncate">Khaedra X Njang Scalping0001</div>
-            <div id="marketStatusBadge" class="text-[11px] text-slate-400 truncate">Memeriksa jam bursa IDX...</div>
+            <div class="text-xs sm:text-sm font-extrabold text-white leading-tight truncate">Njang Scalping · NjangV02</div>
+            <div id="sessionBannerText" class="text-[10px] text-slate-400 leading-tight truncate">Aktif</div>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="installBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-bgSoft border border-line text-[11px] font-medium text-accent hover:border-accent cursor-pointer">
-            Instal App
-          </button>
-          <button id="logoutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-bgSoft border border-line text-[11px] font-medium text-slate-300 hover:text-rose-400 cursor-pointer">
-            Keluar
+
+        <div id="headerRightActions" class="flex items-center gap-1.5 shrink-0">
+          <!-- Permanent-only admin slot (dynamically injected into DOM ONLY for 'permanent' sessions) -->
+          <div id="permAdminSlotHost" class="contents"></div>
+          <div id="wibClockPill" class="px-2 py-1 rounded-lg bg-bgMain border border-borderSub text-[10px] font-mono text-slate-300">
+            --:--:-- WIB
+          </div>
+          <button id="btnLogout" type="button" class="px-2.5 py-1 rounded-lg bg-bearRed/15 border border-bearRed/40 text-[10px] sm:text-[11px] font-bold text-rose-300 hover:bg-bearRed/25 cursor-pointer">
+            Logout
           </button>
         </div>
-      </div>
-      <div id="sessionBanner" class="mt-1.5 px-2.5 py-1 rounded-lg bg-bgSoft/90 border border-line/70 text-[10px] text-slate-300 flex items-center justify-between">
-        <span id="sessionUserText">Pengguna aktif</span>
-        <span id="sessionExpiryText" class="font-semibold text-emerald-400">Permanen</span>
       </div>
     </header>
 
-    <!-- Tab panels -->
-    <main class="flex-1 p-3.5 space-y-3.5">
+    <!-- Full-Bleed Main Viewport (Zero max-width constraint) -->
+    <main class="flex-1 w-full px-2.5 sm:px-5 py-3 space-y-3">
 
-      <!-- Tab 1: Chart & Scalping Tools -->
-      <section id="tab-chart" class="tab-panel space-y-3.5">
-        <div class="bg-bgCard border border-line rounded-2xl p-3 space-y-2.5">
-          <!-- Row 1: IDX Symbol Selector -->
-          <select id="symbolSelect" class="w-full px-3 py-2 rounded-xl bg-bgSoft border border-line text-xs font-semibold text-white focus:outline-none focus:border-accent">
-            <option value="BBCA">BBCA — Bank Central Asia Tbk</option>
-            <option value="BBRI">BBRI — Bank Rakyat Indonesia Tbk</option>
-            <option value="BMRI">BMRI — Bank Mandiri Tbk</option>
-            <option value="BBNI">BBNI — Bank Negara Indonesia Tbk</option>
-            <option value="GOTO">GOTO — GoTo Gojek Tokopedia Tbk</option>
-            <option value="ADRO">ADRO — Alamtri Resources Indonesia Tbk</option>
-            <option value="ANTM">ANTM — Aneka Tambang Tbk</option>
-            <option value="BREN">BREN — Barito Renewables Energy Tbk</option>
-            <option value="AMMN">AMMN — Amman Mineral Internasional Tbk</option>
-            <option value="MDKA">MDKA — Merdeka Copper Gold Tbk</option>
-            <option value="TLKM">TLKM — Telkom Indonesia Tbk</option>
-            <option value="ASII">ASII — Astra International Tbk</option>
-            <option value="PTBA">PTBA — Bukit Asam Tbk</option>
-            <option value="ITMG">ITMG — Indo Tambangraya Megah Tbk</option>
-            <option value="PANI">PANI — Pantai Indah Kapuk Dua Tbk</option>
-            <option value="CUAN">CUAN — Petrindo Jaya Kreasi Tbk</option>
-            <option value="BRPT">BRPT — Barito Pacific Tbk</option>
-            <option value="UNTR">UNTR — United Tractors Tbk</option>
-            <option value="PGAS">PGAS — Perusahaan Gas Negara Tbk</option>
-            <option value="EXCL">EXCL — XL Axiata Tbk</option>
-          </select>
+      <!-- ==================== TAB 1: CHART ==================== -->
+      <section id="tab-chart" class="workspace-tab w-full space-y-3">
 
-          <!-- Row 2: 7 Timeframes (5m, 15m, 30m, 1h, 1D, 1W, 1M) -->
-          <div id="tfGroup" class="grid grid-cols-7 gap-1">
-            <button data-tf="5" class="tf-btn py-1.5 rounded-lg bg-bgSoft border border-line text-[11px] font-semibold text-slate-300 cursor-pointer">5m</button>
-            <button data-tf="15" class="tf-btn py-1.5 rounded-lg bg-bgSoft border border-line text-[11px] font-semibold text-slate-300 cursor-pointer">15m</button>
-            <button data-tf="30" class="tf-btn py-1.5 rounded-lg bg-bgSoft border border-line text-[11px] font-semibold text-slate-300 cursor-pointer">30m</button>
-            <button data-tf="60" class="tf-btn py-1.5 rounded-lg bg-bgSoft border border-line text-[11px] font-semibold text-slate-300 cursor-pointer">1h</button>
-            <button data-tf="D" class="tf-btn py-1.5 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-bold cursor-pointer">1D</button>
-            <button data-tf="W" class="tf-btn py-1.5 rounded-lg bg-bgSoft border border-line text-[11px] font-semibold text-slate-300 cursor-pointer">1W</button>
-            <button data-tf="M" class="tf-btn py-1.5 rounded-lg bg-bgSoft border border-line text-[11px] font-semibold text-slate-300 cursor-pointer">1M</button>
-          </div>
-
-          <!-- Row 3: Price Sync + IDX Tick Stepper (-1 Tick / +1 Tick) -->
-          <div class="flex items-center gap-1.5">
-            <div class="flex-1 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-bgSoft border border-line min-w-0">
-              <span class="text-[11px] text-slate-400 shrink-0">Harga (Rp):</span>
-              <input id="livePriceSync" type="number" min="1" step="1" class="w-full bg-transparent text-xs font-bold text-white focus:outline-none min-w-0" />
+        <!-- Scoped Top Search, Watchlist Chips & Timeframe Selector Bar (Visible ONLY in Chart tab) -->
+        <div id="chartScopedTopControls" class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 space-y-2.5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
+            <div class="lg:col-span-4 flex items-center gap-1.5">
+              <input
+                id="tickerSearchInput"
+                type="text"
+                maxlength="4"
+                placeholder="KODE IDX"
+                class="flex-1 px-3 py-2 rounded-xl bg-bgMain border border-borderSub text-xs font-extrabold uppercase text-white placeholder:text-slate-500 focus:outline-none focus:border-skyAcc min-w-0"
+              />
+              <button id="btnSelectTicker" type="button" class="px-4 py-2 rounded-xl bg-skyAcc text-slate-950 font-extrabold text-xs cursor-pointer shrink-0">
+                Buka
+              </button>
             </div>
-            <button id="stepDownTickBtn" type="button" title="Turun 1 Fraksi BEI" class="px-2 py-1.5 rounded-xl bg-bgSoft border border-line text-[11px] font-bold text-rose-400 hover:border-rose-400 cursor-pointer shrink-0">
-              -1 Tick
-            </button>
-            <button id="stepUpTickBtn" type="button" title="Naik 1 Fraksi BEI" class="px-2 py-1.5 rounded-xl bg-bgSoft border border-line text-[11px] font-bold text-emerald-400 hover:border-emerald-400 cursor-pointer shrink-0">
-              +1 Tick
-            </button>
-            <button id="syncPriceBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 border border-sky-500/50 text-[11px] font-semibold text-accent hover:bg-sky-500/30 cursor-pointer shrink-0">
-              Sinkron
-            </button>
-          </div>
-          <div id="tickInfoLabel" class="text-[10px] text-slate-400 px-0.5">Fraksi BEI aktif: 1 tick = Rp 25 · Chart IDX memiliki jeda data ±15 menit</div>
 
-          <!-- Active symbol header & Watchlist toggle -->
-          <div class="flex items-center justify-between gap-2 pt-1 border-t border-line/60">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span id="activeTickerTitle" class="text-sm font-bold text-white">IDX:BBCA</span>
-                <span id="activeTfBadge" class="px-2 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/40 text-[11px] font-bold text-amber-300">TF 1D</span>
+            <!-- 7 Timeframe Selector Pills: 5m, 15m, 30m, 1h, 1D, 1W, 1M -->
+            <div id="timeframeBar" class="lg:col-span-8 grid grid-cols-7 gap-1">
+              <button data-tf="5m" type="button" class="tf-pill py-1.5 rounded-lg bg-bgMain border border-borderSub text-slate-300 text-[11px] font-semibold cursor-pointer">5m</button>
+              <button data-tf="15m" type="button" class="tf-pill py-1.5 rounded-lg bg-bgMain border border-borderSub text-slate-300 text-[11px] font-semibold cursor-pointer">15m</button>
+              <button data-tf="30m" type="button" class="tf-pill py-1.5 rounded-lg bg-bgMain border border-borderSub text-slate-300 text-[11px] font-semibold cursor-pointer">30m</button>
+              <button data-tf="1h" type="button" class="tf-pill py-1.5 rounded-lg bg-bgMain border border-borderSub text-slate-300 text-[11px] font-semibold cursor-pointer">1h</button>
+              <button data-tf="1d" type="button" class="tf-pill py-1.5 rounded-lg bg-skyAcc text-slate-950 text-[11px] font-extrabold cursor-pointer">1D</button>
+              <button data-tf="1w" type="button" class="tf-pill py-1.5 rounded-lg bg-bgMain border border-borderSub text-slate-300 text-[11px] font-semibold cursor-pointer">1W</button>
+              <button data-tf="1M" type="button" class="tf-pill py-1.5 rounded-lg bg-bgMain border border-borderSub text-slate-300 text-[11px] font-semibold cursor-pointer">1M</button>
+            </div>
+          </div>
+
+          <!-- Watchlist Chips -->
+          <div id="watchlistChipsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-4 pb-0.5"></div>
+        </div>
+
+        <!-- Primary Official TradingView Advanced Real-Time Chart + Stochastic (14,3,3) -->
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="chartSymbolHeading" class="text-base sm:text-lg font-extrabold text-white">IDX:BBCA</span>
+                <span class="px-2 py-0.5 rounded-full bg-skyAcc/15 border border-skyAcc/40 text-[10px] font-bold text-skyAcc">
+                  TradingView + Stochastic (14,3,3)
+                </span>
               </div>
-              <p id="activeSubDesc" class="text-[11px] text-slate-400 truncate mt-0.5">Support (Kuning) & Resistance (Merah) khusus TF 1D</p>
+              <div class="mt-0.5">
+                <span id="chartCompanySubtitle" class="text-[11px] text-slate-400">Bank Central Asia Tbk</span>
+              </div>
             </div>
-            <button id="toggleWatchBtn" type="button" class="px-2.5 py-1 rounded-lg bg-bgSoft border border-line text-xs text-amber-400 font-medium cursor-pointer shrink-0">
-              + Pantau
+          </div>
+
+          <!-- Full-Height TradingView Candlestick + Stochastic (14,3,3) Container -->
+          <div class="w-full rounded-xl bg-bgMain border border-borderSub overflow-hidden">
+            <div id="tvMainChartWrapper" class="w-full bg-bgMain relative"></div>
+          </div>
+
+          <!-- Strict Pivot-Validated Support & Resistance Visual Strip (Active Worker + Fallback Engine) -->
+          <div class="w-full rounded-xl bg-bgMain border border-borderSub p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[10px] flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-extrabold text-white">Peta Pivot Support &amp; Resistance Valid</span>
+                <span id="srFeedBadge" class="px-2 py-0.5 rounded bg-skyAcc/15 border border-skyAcc/40 text-[9px] font-mono text-skyAcc">
+                  Memuat Pivot...
+                </span>
+              </div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <button id="btnUseSupportPrice" type="button" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-supYellow/10 border border-supYellow/40 font-bold text-supYellow hover:bg-supYellow/20 cursor-pointer" title="Klik untuk pakai harga Support di cek tick">
+                  <span class="w-2 h-2 rounded-full bg-supYellow shadow-[0_0_6px_#facc15] inline-block"></span>
+                  <span class="w-2.5 h-[2px] bg-supYellow inline-block"></span>
+                  <span id="srSupportReadout">Support: -</span>
+                </button>
+                <button id="btnUseResistancePrice" type="button" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-bearRed/10 border border-bearRed/40 font-bold text-bearRed hover:bg-bearRed/20 cursor-pointer" title="Klik untuk pakai harga Resistance di cek tick">
+                  <span class="w-2 h-2 rounded-full bg-bearRed shadow-[0_0_6px_#ff3b5c] inline-block"></span>
+                  <span class="w-2.5 h-[2px] bg-bearRed inline-block"></span>
+                  <span id="srResistanceReadout">Resistance: -</span>
+                </button>
+                <button id="btnRefreshSrPivot" type="button" class="px-2 py-0.5 rounded bg-bgCard border border-borderSub hover:border-skyAcc text-[10px] font-bold text-skyAcc cursor-pointer">
+                  Refresh S/R
+                </button>
+              </div>
+            </div>
+
+            <div id="srPivotCanvasHost" class="w-full h-[142px] rounded-lg bg-bgCard/90 border border-borderSub/70 overflow-hidden relative">
+              <canvas id="srPivotCanvas" class="w-full h-full block"></canvas>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span>Area bukan Support/Resistance dibiarkan bersih tanpa garis</span>
+              <span class="font-mono text-skyAcc font-bold active-tf-label">1D</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official BEI Tick-Fraction Quick Checker (-1 Tick / +1 Tick) Linked to Calculator -->
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="text-xs font-extrabold text-white">Cek Cepat Fraksi Tick BEI (-1 / +1 Tick)</div>
+              <div id="beiRuleCaption" class="text-[10px] font-mono text-skyAcc mt-0.5">Klik level Support/Resistance di atas atau isi harga dari TV / Ajaib / Stockbit</div>
+            </div>
+            <button id="btnOpenCalcFromChart" type="button" class="px-3 py-1.5 rounded-lg bg-skyAcc/15 border border-skyAcc/40 text-[10px] sm:text-xs font-bold text-skyAcc cursor-pointer">
+              Kirim ke Kalkulator Lot &amp; R:R →
             </button>
           </div>
 
-          <!-- Timeframe-exclusive Support (yellow) & Resistance (red) cards -->
-          <div id="exclusiveSrStrip" class="grid grid-cols-2 gap-2"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 items-center">
+            <div class="lg:col-span-6 grid grid-cols-12 gap-1.5 items-center">
+              <div class="col-span-6 flex items-center gap-1 px-2.5 py-2 rounded-xl bg-bgMain border border-borderSub">
+                <span class="text-[10px] text-slate-400 shrink-0">Rp</span>
+                <input
+                  id="quickTickPriceInput"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Harga eksekusi"
+                  class="w-full bg-transparent text-xs font-extrabold text-white placeholder:text-slate-500 focus:outline-none min-w-0"
+                />
+              </div>
+              <button id="btnQuickMinusTick" type="button" class="col-span-3 py-2 rounded-xl bg-bearRed/15 border border-bearRed/40 text-[11px] font-bold text-rose-300 active:scale-95 cursor-pointer">
+                -1 Tick
+              </button>
+              <button id="btnQuickPlusTick" type="button" class="col-span-3 py-2 rounded-xl bg-bullGreen/15 border border-bullGreen/40 text-[11px] font-bold text-bullGreen active:scale-95 cursor-pointer">
+                +1 Tick
+              </button>
+            </div>
 
-          <!-- TradingView IDX Chart container -->
-          <div id="tvContainer" class="tv-box"></div>
+            <div class="lg:col-span-6 grid grid-cols-3 gap-1.5 text-[11px] font-mono">
+              <div class="p-2 rounded-lg bg-bgMain border border-borderSub text-center">
+                <div class="text-[9px] text-slate-400">Fraksi BEI</div>
+                <div id="qtTickVal" class="font-bold text-skyAcc">-</div>
+              </div>
+              <div class="p-2 rounded-lg bg-bgMain border border-borderSub text-center">
+                <div class="text-[9px] text-slate-400">-2 Tick (CL)</div>
+                <div id="qtClVal" class="font-bold text-bearRed">-</div>
+              </div>
+              <div class="p-2 rounded-lg bg-bgMain border border-borderSub text-center">
+                <div class="text-[9px] text-slate-400">+3 Tick (TP)</div>
+                <div id="qtTpVal" class="font-bold text-bullGreen">-</div>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <!-- Wave XABC & Auto Fibonacci Analyzer -->
-        <div class="bg-bgCard border border-line rounded-2xl p-3.5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Analyzer Presisi Fraksi BEI</span>
-              <h2 class="text-sm font-bold text-white">Auto Fibonacci, S/R Terdekat & Wave XABC</h2>
-            </div>
-            <select id="waveDirSelect" class="px-2.5 py-1 rounded-lg bg-bgSoft border border-line text-xs text-white focus:outline-none focus:border-accent">
-              <option value="bull">Bullish XABC</option>
-              <option value="bear">Bearish XABC</option>
-            </select>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Titik X</label>
-              <input id="inpX" type="number" min="1" step="1" class="w-full px-2.5 py-2 rounded-xl bg-bgSoft border border-line text-xs font-semibold text-white" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Titik A</label>
-              <input id="inpA" type="number" min="1" step="1" class="w-full px-2.5 py-2 rounded-xl bg-bgSoft border border-line text-xs font-semibold text-white" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Harga Sekarang</label>
-              <input id="inpNow" type="number" min="1" step="1" class="w-full px-2.5 py-2 rounded-xl bg-bgSoft border border-line text-xs font-semibold text-accent" />
-            </div>
-          </div>
-
-          <div class="rounded-xl bg-[#0b101b] border border-line p-2">
-            <canvas id="waveCanvas" class="w-full h-52 block"></canvas>
-          </div>
-
-          <div id="structureOutput" class="grid grid-cols-2 gap-2 text-xs"></div>
-        </div>
-
-        <!-- Jumbo Lot Broker Summary -->
-        <div class="bg-bgCard border border-line rounded-2xl p-3.5 space-y-3">
+      <!-- ==================== TAB 2: RADAR ==================== -->
+      <section id="tab-radar" class="workspace-tab hidden w-full space-y-3">
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-accent">Whale & Institusi Only</span>
-                <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold text-emerald-300">LOT JUMBO</span>
+              <h2 class="text-sm sm:text-base font-extrabold text-white">IDX Scalping Watchlist Radar</h2>
+              <p class="text-[11px] text-slate-400 mt-0.5">Pilih emiten IDX untuk membuka chart TradingView atau mengecek ringkasan Broker &amp; Teknis</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-skyAcc/15 border border-skyAcc/40 text-[10px] font-extrabold text-skyAcc shrink-0">
+              10 EMITEN LIKUID
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-borderSub text-[10px] text-slate-400 uppercase">
+                  <th class="py-2 pr-2">Emiten &amp; Sektor</th>
+                  <th class="py-2 px-1.5">Fraksi</th>
+                  <th class="py-2 px-1.5">Referensi Luar</th>
+                  <th class="py-2 pl-1.5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="radarTableBody" class="divide-y divide-borderSub/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: BANDAR (BROKER PEMBELIAN & PENJUALAN + TV GAUGE) ==================== -->
+      <section id="tab-bandar" class="workspace-tab hidden w-full space-y-3">
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-skyAcc">Broker Summary &amp; Bandarmology IDX</span>
+              <h2 id="bandarHeading" class="text-sm sm:text-base font-extrabold text-white">Broker Pembelian &amp; Penjualan · BBCA</h2>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="bandarStatusBadge" class="px-2.5 py-1 rounded-lg bg-bullGreen/15 border border-bullGreen/40 text-[10px] font-extrabold text-bullGreen">
+                AKUMULASI
+              </span>
+              <span id="bandarTickerPill" class="px-2 py-1 rounded-lg bg-skyAcc/20 text-skyAcc text-[10px] font-bold">IDX:BBCA</span>
+            </div>
+          </div>
+
+          <!-- Buyer vs Seller Dominance Progress Bar -->
+          <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span id="brokerBuyTotalLabel" class="text-bullGreen">Total Beli: Rp 0 M</span>
+              <span id="brokerNetValLabel" class="text-skyAcc font-mono">Net: Rp 0 M</span>
+              <span id="brokerSellTotalLabel" class="text-bearRed">Total Jual: Rp 0 M</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-bearRed/30 overflow-hidden flex border border-borderSub">
+              <div id="brokerBuyRatioBar" class="h-full bg-bullGreen transition-all duration-300" style="width: 55%;"></div>
+              <div id="brokerSellRatioBar" class="h-full bg-bearRed transition-all duration-300" style="width: 45%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span id="brokerBuyPctText">Buyer Dominasi: 55%</span>
+              <span id="brokerSourceCaption">Data Broker Summary · Sinkron Ajaib / Stockbit</span>
+              <span id="brokerSellPctText">Seller Dominasi: 45%</span>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Tables: Broker Pembelian (Top Buyer) vs Broker Penjualan (Top Seller) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <!-- Broker Pembelian -->
+            <div class="rounded-xl bg-bgMain border border-bullGreen/30 p-2.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-bullGreen">BROKER PEMBELIAN (TOP BUYER)</span>
+                <span class="text-[10px] text-slate-400">B.Lot · B.Val · Avg</span>
               </div>
-              <h2 class="text-sm font-bold text-white mt-0.5">Broker Summary · Khusus Lot Jumbo</h2>
-              <p id="brokerFlowSummary" class="text-[11px] text-slate-400 mt-0.5">Lot kecil otomatis disaring · Hanya transaksi besar</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-borderSub text-[10px] text-slate-400">
+                      <th class="py-1.5 pr-1">Kode</th>
+                      <th class="py-1.5 px-1">Sekuritas</th>
+                      <th class="py-1.5 px-1 text-right">B.Lot</th>
+                      <th class="py-1.5 px-1 text-right">B.Val (M)</th>
+                      <th class="py-1.5 pl-1 text-right">Avg</th>
+                    </tr>
+                  </thead>
+                  <tbody id="topBuyerTableBody" class="divide-y divide-borderSub/60"></tbody>
+                </table>
+              </div>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button data-btf="1D" class="btf-btn px-2 py-1 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-bold cursor-pointer">1D</button>
-              <button data-btf="1W" class="btf-btn px-2 py-1 rounded-lg bg-bgSoft border border-line text-[11px] text-slate-300 cursor-pointer">1W</button>
-              <button data-btf="1M" class="btf-btn px-2 py-1 rounded-lg bg-bgSoft border border-line text-[11px] text-slate-300 cursor-pointer">1M</button>
+
+            <!-- Broker Penjualan -->
+            <div class="rounded-xl bg-bgMain border border-bearRed/30 p-2.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-bearRed">BROKER PENJUALAN (TOP SELLER)</span>
+                <span class="text-[10px] text-slate-400">S.Lot · S.Val · Avg</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-borderSub text-[10px] text-slate-400">
+                      <th class="py-1.5 pr-1">Kode</th>
+                      <th class="py-1.5 px-1">Sekuritas</th>
+                      <th class="py-1.5 px-1 text-right">S.Lot</th>
+                      <th class="py-1.5 px-1 text-right">S.Val (M)</th>
+                      <th class="py-1.5 pl-1 text-right">Avg</th>
+                    </tr>
+                  </thead>
+                  <tbody id="topSellerTableBody" class="divide-y divide-borderSub/60"></tbody>
+                </table>
+              </div>
             </div>
           </div>
 
-          <div class="flex items-center justify-between gap-2 bg-bgSoft/80 border border-line rounded-xl px-3 py-2">
-            <span class="text-[11px] text-slate-300 font-medium">Filter Minimum Lot Jumbo:</span>
-            <select id="jumboMinSelect" class="px-2.5 py-1 rounded-lg bg-bgCard border border-line text-xs font-bold text-accent focus:outline-none">
-              <option value="5000">≥ 5.000 Lot</option>
-              <option value="10000" selected>≥ 10.000 Lot</option>
-              <option value="25000">≥ 25.000 Lot</option>
-              <option value="50000">≥ 50.000 Lot</option>
-            </select>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="bg-bgSoft/70 border border-line rounded-xl p-2.5">
-              <div class="text-[11px] font-bold text-emerald-400 mb-2">JUMBO BUYER (BELI)</div>
-              <div id="topBuyersList" class="space-y-1.5 text-xs"></div>
+          <!-- Quick Input Form to Log/Update Broker Pembelian & Penjualan from Ajaib/Stockbit -->
+          <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-extrabold text-white">Input / Update Broker Summary (Dari Ajaib / Stockbit)</span>
+              <button id="btnResetBrokerData" type="button" class="text-[10px] font-bold text-supYellow hover:underline cursor-pointer">
+                Reset Default Emiten Ini
+              </button>
             </div>
-            <div class="bg-bgSoft/70 border border-line rounded-xl p-2.5">
-              <div class="text-[11px] font-bold text-rose-400 mb-2">JUMBO SELLER (JUAL)</div>
-              <div id="topSellersList" class="space-y-1.5 text-xs"></div>
-            </div>
+            <form id="brokerEntryForm" class="grid grid-cols-2 sm:grid-cols-12 gap-2 text-xs">
+              <div class="col-span-1 sm:col-span-2">
+                <label for="brokerSideSelect" class="block text-[10px] text-slate-400 mb-1">Arah</label>
+                <select id="brokerSideSelect" class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc">
+                  <option value="buy">Pembelian (Buy)</option>
+                  <option value="sell">Penjualan (Sell)</option>
+                </select>
+              </div>
+              <div class="col-span-1 sm:col-span-3">
+                <label for="brokerCodeSelect" class="block text-[10px] text-slate-400 mb-1">Kode Broker</label>
+                <select id="brokerCodeSelect" class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc"></select>
+              </div>
+              <div class="col-span-1 sm:col-span-2">
+                <label for="brokerLotInput" class="block text-[10px] text-slate-400 mb-1">Lot</label>
+                <input id="brokerLotInput" type="number" min="1" placeholder="15000" required class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc" />
+              </div>
+              <div class="col-span-1 sm:col-span-2">
+                <label for="brokerValInput" class="block text-[10px] text-slate-400 mb-1">Nilai (Miliar Rp)</label>
+                <input id="brokerValInput" type="number" step="0.1" min="0.1" placeholder="14.5" required class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc" />
+              </div>
+              <div class="col-span-1 sm:col-span-2">
+                <label for="brokerAvgInput" class="block text-[10px] text-slate-400 mb-1">Avg Price (Rp)</label>
+                <input id="brokerAvgInput" type="number" min="1" placeholder="9650" required class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc" />
+              </div>
+              <div class="col-span-1 sm:col-span-1 flex items-end">
+                <button type="submit" class="w-full py-2 rounded-xl bg-skyAcc text-slate-950 font-extrabold text-xs cursor-pointer">
+                  Simpan
+                </button>
+              </div>
+            </form>
           </div>
         </div>
 
-        <!-- Lot & Risk Scalping Calculator -->
-        <div class="bg-bgCard border border-line rounded-2xl p-3.5 space-y-3">
-          <h2 class="text-sm font-bold text-white">Kalkulator Lot & Risiko Scalping</h2>
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Modal (Rp)</label>
-              <input id="calcCapital" type="number" value="10000000" step="100000" class="w-full px-2.5 py-2 rounded-xl bg-bgSoft border border-line text-xs text-white" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Entry (Rp)</label>
-              <input id="calcEntry" type="number" value="5875" step="1" class="w-full px-2.5 py-2 rounded-xl bg-bgSoft border border-line text-xs text-white" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Stop Loss (Rp)</label>
-              <input id="calcSL" type="number" value="5750" step="1" class="w-full px-2.5 py-2 rounded-xl bg-bgSoft border border-line text-xs text-white" />
-            </div>
+        <!-- TradingView Technical Analysis Gauge -->
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 space-y-2">
+          <div class="text-xs font-extrabold text-white">Meter Momentum &amp; Teknis TradingView</div>
+          <div class="w-full rounded-xl bg-bgMain border border-borderSub overflow-hidden">
+            <div id="tvTechMeterHost" class="w-full h-[380px] bg-bgMain"></div>
           </div>
-          <div id="calcResult" class="p-2.5 rounded-xl bg-bgSoft border border-line text-xs text-slate-200 flex items-center justify-between"></div>
         </div>
       </section>
 
-      <!-- Tab 2: Radar Screener -->
-      <section id="tab-radar" class="tab-panel hidden space-y-3">
-        <div class="bg-bgCard border border-line rounded-2xl p-3.5 space-y-3">
+      <!-- ==================== TAB 4: CALC (LOT, BEI TICK, TP/CL & R:R) ==================== -->
+      <section id="tab-calc" class="workspace-tab hidden w-full space-y-3">
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-accent">TradingView Live Screener</span>
-              <h2 class="text-sm font-bold text-white">Radar Saham Indonesia (IDX)</h2>
-            </div>
-            <button id="reloadRadarBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-bgSoft border border-line text-[11px] font-semibold text-accent cursor-pointer shrink-0">
-              Muat Ulang
-            </button>
-          </div>
-          <div id="tvScreenerBox" class="radar-box"></div>
-        </div>
-      </section>
-
-      <!-- Tab 3: Dividen -->
-      <section id="tab-dividen" class="tab-panel hidden space-y-3">
-        <div class="bg-bgCard border border-line rounded-2xl p-3.5 space-y-3">
-          <h2 class="text-sm font-bold text-white">Estimasi Dividen Per Lot (100 Lembar)</h2>
-          <div id="dividenList" class="space-y-2"></div>
-        </div>
-      </section>
-
-      <!-- Tab 4: Fundamental -->
-      <section id="tab-fundam" class="tab-panel hidden space-y-3">
-        <div class="bg-bgCard border border-line rounded-2xl p-3.5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-accent">Analisis Emiten Langsung</span>
-              <h2 id="fundamTitle" class="text-sm font-bold text-white">Fundamental Emiten</h2>
-            </div>
-            <button id="jumpToChartBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-500/50 text-[11px] font-semibold text-accent cursor-pointer shrink-0">
-              Buka Chart
-            </button>
+            <h2 id="calcHeading" class="text-sm sm:text-base font-extrabold text-white">Kalkulator Scalping BEI · BBCA</h2>
+            <span class="px-2 py-0.5 rounded bg-skyAcc/15 text-skyAcc text-[10px] font-bold">Fee Beli 0.15% / Jual 0.25%</span>
           </div>
 
-          <select id="fundamSymbolSelect" class="w-full px-3 py-2 rounded-xl bg-bgSoft border border-line text-xs font-semibold text-white focus:outline-none focus:border-accent"></select>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div>
+              <label for="calcCapitalInput" class="block text-[10px] text-slate-400 mb-1">Modal Utama (Rp)</label>
+              <input id="calcCapitalInput" type="number" value="10000000" step="100000" class="w-full px-3 py-2 rounded-xl bg-bgMain border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc" />
+            </div>
+            <div>
+              <label for="calcEntryPriceInput" class="block text-[10px] text-slate-400 mb-1">Harga Entry (Rp)</label>
+              <input id="calcEntryPriceInput" type="number" min="1" placeholder="Isi harga entry" class="w-full px-3 py-2 rounded-xl bg-bgMain border border-borderSub text-white font-bold placeholder:text-slate-500 focus:outline-none focus:border-skyAcc" />
+            </div>
+            <div>
+              <label for="calcTpTickInput" class="block text-[10px] text-slate-400 mb-1">Take Profit (+Tick)</label>
+              <input id="calcTpTickInput" type="number" value="3" min="1" max="100" class="w-full px-3 py-2 rounded-xl bg-bgMain border border-borderSub text-bullGreen font-bold focus:outline-none focus:border-bullGreen" />
+            </div>
+            <div>
+              <label for="calcClTickInput" class="block text-[10px] text-slate-400 mb-1">Cut Loss (-Tick)</label>
+              <input id="calcClTickInput" type="number" value="2" min="1" max="100" class="w-full px-3 py-2 rounded-xl bg-bgMain border border-borderSub text-bearRed font-bold focus:outline-none focus:border-bearRed" />
+            </div>
+          </div>
 
-          <div id="fundamScoreBanner" class="p-3 rounded-xl bg-bgSoft border border-line flex items-center justify-between gap-2"></div>
-          <div id="fundamBox" class="grid grid-cols-2 gap-2 text-xs"></div>
-          <div id="tvFinancialsBox" class="fund-box"></div>
+          <div id="calcOutputGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+
+          <!-- Average Down Simulator -->
+          <div class="pt-2.5 border-t border-borderSub space-y-2">
+            <div class="text-[11px] font-bold text-supYellow">Simulasi Average Down (BEI Tick)</div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label for="avgDownDropTicks" class="block text-[10px] text-slate-400 mb-1">Turun (-Tick dari Entry)</label>
+                <input id="avgDownDropTicks" type="number" value="3" min="1" max="100" class="w-full px-3 py-1.5 rounded-xl bg-bgMain border border-borderSub text-white font-bold focus:outline-none focus:border-supYellow" />
+              </div>
+              <div>
+                <label for="avgDownAddLots" class="block text-[10px] text-slate-400 mb-1">Tambah Lot Baru</label>
+                <input id="avgDownAddLots" type="number" value="100" min="1" class="w-full px-3 py-1.5 rounded-xl bg-bgMain border border-borderSub text-white font-bold focus:outline-none focus:border-supYellow" />
+              </div>
+            </div>
+            <div id="avgDownResultBox" class="p-2.5 rounded-xl bg-bgMain border border-borderSub text-xs"></div>
+          </div>
         </div>
       </section>
 
-      <!-- Tab 5: Pantau Watchlist -->
-      <section id="tab-pantau" class="tab-panel hidden space-y-3">
-        <div class="bg-bgCard border border-line rounded-2xl p-3.5 space-y-3">
-          <h2 class="text-sm font-bold text-white">Daftar Pantau (Watchlist)</h2>
-          <div id="watchlistBox" class="space-y-2 text-xs"></div>
+      <!-- ==================== TAB 5: DIVIDEN ==================== -->
+      <section id="tab-dividen" class="workspace-tab hidden w-full space-y-3">
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">Kalender &amp; Kalkulator Dividen IDX</h2>
+            <p class="text-[11px] text-slate-400">Estimasi DPS tahunan berdasarkan kepemilikan lot</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <label for="divLotQtyInput" class="block text-[10px] text-slate-400 mb-1">Kepemilikan (Lot)</label>
+              <input id="divLotQtyInput" type="number" value="100" min="1" class="w-full px-3 py-2 rounded-xl bg-bgMain border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc" />
+            </div>
+            <div class="p-2 rounded-xl bg-bgMain border border-borderSub flex flex-col justify-center">
+              <span class="text-[10px] text-slate-400">Dividen Emiten Aktif</span>
+              <span id="divActiveSummary" class="text-sm font-extrabold text-bullGreen">Rp 0</span>
+            </div>
+          </div>
+
+          <div id="dividenCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
         </div>
       </section>
 
-      <!-- Tab 6: Panduan -->
-      <section id="tab-panduan" class="tab-panel hidden space-y-3">
-        <div class="bg-bgCard border border-line rounded-2xl p-3.5 space-y-2.5 text-xs text-slate-300 leading-relaxed">
-          <h2 class="text-sm font-bold text-white">Panduan Khaedra X Njang Scalping0001</h2>
-          <p>1. Akses <span class="text-amber-300 font-semibold">Trial</span> berlaku 1 hari (24 jam), cukup masukkan 1 dari 5 password harian WIB tanpa nama pengguna, dan dibatasi 1 pengguna aktif.</p>
-          <p>2. Pilih timeframe <span class="text-white font-semibold">5m, 15m, 30m, 1h, 1D, 1W, 1M</span>, lalu gunakan tombol <span class="text-rose-400 font-semibold">-1 Tick</span> dan <span class="text-emerald-400 font-semibold">+1 Tick</span> atau <span class="text-accent font-semibold">Sinkron</span> sesuai fraksi BEI.</p>
-          <p>3. Area <span class="text-yellow-300 font-semibold">Support (Kuning)</span> dan <span class="text-rose-400 font-semibold">Resistance (Merah)</span> berganti eksklusif mengikuti timeframe aktif, dan <span class="text-emerald-400 font-semibold">Broker Summary</span> menampilkan transaksi <span class="text-white font-semibold">Lot Jumbo</span>.</p>
+      <!-- ==================== TAB 6: FUNDA ==================== -->
+      <section id="tab-funda" class="workspace-tab hidden w-full space-y-3">
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="fundaHeading" class="text-sm sm:text-base font-extrabold text-white">Data Fundamental · BBCA</h2>
+              <p id="fundaSectorText" class="text-[11px] text-slate-400">Perbankan · Rp 1.185 T</p>
+            </div>
+            <span id="fundaTickerPill" class="px-2 py-0.5 rounded bg-skyAcc/20 text-skyAcc text-[10px] font-bold">IDX:BBCA</span>
+          </div>
+
+          <div id="fundaMetricsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-xs"></div>
+
+          <div class="w-full rounded-xl bg-bgMain border border-borderSub overflow-hidden">
+            <div id="tvFundaWidgetHost" class="w-full h-[360px] bg-bgMain"></div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-1">
+            <div class="text-xs font-bold text-skyAcc">Catatan Valuasi &amp; Likuiditas Scalping</div>
+            <p id="fundaNoteText" class="text-[11px] text-slate-300 leading-relaxed"></p>
+          </div>
         </div>
       </section>
 
     </main>
 
-    <!-- In-app notice modal (replaces native alert) -->
-    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-5">
-      <div class="w-full max-w-xs bg-bgCard border border-line rounded-2xl p-4 space-y-3 shadow-2xl">
-        <div class="text-sm font-bold text-white">Informasi Aplikasi</div>
-        <p id="infoModalText" class="text-xs text-slate-300 leading-relaxed"></p>
-        <button id="closeInfoModalBtn" type="button" class="w-full py-2 rounded-xl bg-sky-500 text-slate-950 font-semibold text-xs cursor-pointer">
-          Mengerti
-        </button>
-      </div>
-    </div>
-
-    <!-- Bottom 6-tab navigation -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 bg-bgCard/95 backdrop-blur border-t border-line grid grid-cols-6 py-1.5">
-      <button data-tab="chart" class="nav-btn flex flex-col items-center py-1 text-[10px] font-semibold text-accent cursor-pointer"><span>Chart</span></button>
-      <button data-tab="radar" class="nav-btn flex flex-col items-center py-1 text-[10px] font-medium text-slate-400 cursor-pointer"><span>Radar</span></button>
-      <button data-tab="dividen" class="nav-btn flex flex-col items-center py-1 text-[10px] font-medium text-slate-400 cursor-pointer"><span>Dividen</span></button>
-      <button data-tab="fundam" class="nav-btn flex flex-col items-center py-1 text-[10px] font-medium text-slate-400 cursor-pointer"><span>Fundam...</span></button>
-      <button data-tab="pantau" class="nav-btn flex flex-col items-center py-1 text-[10px] font-medium text-slate-400 cursor-pointer"><span>Pantau</span></button>
-      <button data-tab="panduan" class="nav-btn flex flex-col items-center py-1 text-[10px] font-medium text-slate-400 cursor-pointer"><span>Panduan</span></button>
+    <!-- Fixed 6-Tab Full-Width Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 w-full bg-bgMain/95 backdrop-blur border-t border-borderSub grid grid-cols-6 py-2">
+      <button data-tab-nav="chart" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-extrabold text-skyAcc cursor-pointer">
+        <span>Chart</span>
+      </button>
+      <button data-tab-nav="radar" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-semibold text-slate-400 cursor-pointer">
+        <span>Radar</span>
+      </button>
+      <button data-tab-nav="bandar" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-semibold text-slate-400 cursor-pointer">
+        <span>Bandar</span>
+      </button>
+      <button data-tab-nav="calc" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-semibold text-slate-400 cursor-pointer">
+        <span>Calc</span>
+      </button>
+      <button data-tab-nav="dividen" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-semibold text-slate-400 cursor-pointer">
+        <span>Dividen</span>
+      </button>
+      <button data-tab-nav="funda" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-semibold text-slate-400 cursor-pointer">
+        <span>Funda</span>
+      </button>
     </nav>
+  </div>
+
+  <!-- Permanent-Only Modal Host (Completely empty during Trial sessions) -->
+  <div id="permAdminModalHost"></div>
+
+  <!-- Custom Non-Blocking Dialog (Zero window.alert) -->
+  <div id="noticeDialog" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-5">
+    <div class="w-full max-w-xs bg-bgCard border border-borderSub rounded-2xl p-4 space-y-3 shadow-2xl">
+      <div class="text-sm font-extrabold text-white">NjangV02</div>
+      <p id="noticeDialogMessage" class="text-xs text-slate-300 leading-relaxed"></p>
+      <button id="btnDismissNotice" type="button" class="w-full py-2 rounded-xl bg-skyAcc text-slate-950 font-bold text-xs cursor-pointer">
+        Mengerti
+      </button>
+    </div>
   </div>
 
   <script>
     (function () {
-      /* Authentication & Trial session configuration */
-      const PERM_USER = "Kaedra X Njang";
-      const PERM_PASS = "122333";
+      /* ==================== CONSTANTS & PERSISTENT STORAGE KEYS ==================== */
+      const PERM_USER_HASH = "kaedra x njang";
+      const PERM_PASS_HASH = "122333";
       const TRIAL_DURATION_MS = 24 * 60 * 60 * 1000;
-      const TRIAL_SLOT_KEY = "khaedra_njang_trial_active_slot_v2";
-      const TRIAL_SESSION_KEY = "khaedra_njang_trial_session_v2";
+      const WORKER_BASE_URL = "https://njang-idx.enjang0103.workers.dev";
 
-      /* 7 supported timeframes and volatility factors */
-      const TF_LABELS = { "5": "5m", "15": "15m", "30": "30m", "60": "1h", "D": "1D", "W": "1W", "M": "1M" };
-      const TF_VOLATILITY = { "5": 0.025, "15": 0.035, "30": 0.04, "60": 0.045, "D": 0.075, "W": 0.12, "M": 0.18 };
+      const KEY_DEVICE_ID = "njangv02_device_uid_v3";
+      const KEY_TRIAL_SLOTS = "njangv02_trial_slots_v3";
+      const KEY_SESSION = "njangv02_session_v3";
+      const KEY_BROKER_STORE = "njangv02_brokers_v3";
 
-      /* IDX symbol reference metadata */
-      const STOCK_META = {
-        BBCA: { name: "Bank Central Asia Tbk", sector: "Perbankan", mcap: "Rp 724 T", score: 92, valBadge: "Blue Chip Solid", price: 5875, divLot: 27000, per: "14.8x", pbv: "3.1x", roe: "22.8%", npm: "46.2%", der: "0.21x", eps: "397", yoy: "+11.4%" },
-        BBRI: { name: "Bank Rakyat Indonesia Tbk", sector: "Perbankan", mcap: "Rp 454 T", score: 85, valBadge: "Dividen Tinggi", price: 3000, divLot: 23500, per: "9.4x", pbv: "1.4x", roe: "18.6%", npm: "33.1%", der: "0.52x", eps: "319", yoy: "+6.8%" },
-        BMRI: { name: "Bank Mandiri Tbk", sector: "Perbankan", mcap: "Rp 367 T", score: 89, valBadge: "Fundamental Kuat", price: 3930, divLot: 35400, per: "8.9x", pbv: "1.5x", roe: "20.4%", npm: "36.8%", der: "0.48x", eps: "441", yoy: "+10.2%" },
-        BBNI: { name: "Bank Negara Indonesia Tbk", sector: "Perbankan", mcap: "Rp 185 T", score: 82, valBadge: "Undervalued", price: 4980, divLot: 28000, per: "8.7x", pbv: "1.1x", roe: "14.6%", npm: "27.4%", der: "0.44x", eps: "572", yoy: "+7.5%" },
-        GOTO: { name: "GoTo Gojek Tokopedia Tbk", sector: "Teknologi Digital", mcap: "Rp 31 T", score: 58, valBadge: "High Beta / FCA", price: 26, divLot: 0, per: "-", pbv: "1.2x", roe: "-8.2%", npm: "-14.5%", der: "0.12x", eps: "-2", yoy: "+34.0%" },
-        ADRO: { name: "Alamtri Resources Indonesia Tbk", sector: "Energi & Batubara", mcap: "Rp 73 T", score: 84, valBadge: "Cash Rich", price: 2380, divLot: 18500, per: "6.4x", pbv: "0.9x", roe: "16.5%", npm: "24.8%", der: "0.28x", eps: "372", yoy: "+4.2%" },
-        ANTM: { name: "Aneka Tambang Tbk", sector: "Pertambangan Logam", mcap: "Rp 37 T", score: 78, valBadge: "Siklikal Komoditas", price: 1540, divLot: 7800, per: "12.1x", pbv: "1.2x", roe: "11.4%", npm: "8.9%", der: "0.19x", eps: "127", yoy: "+15.6%" },
-        BREN: { name: "Barito Renewables Energy Tbk", sector: "Energi Terbarukan", mcap: "Rp 360 T", score: 76, valBadge: "Growth Premium", price: 2690, divLot: 4200, per: "52.0x", pbv: "9.8x", roe: "18.1%", npm: "22.3%", der: "1.45x", eps: "52", yoy: "+19.1%" },
-        AMMN: { name: "Amman Mineral Internasional Tbk", sector: "Tembaga & Emas", mcap: "Rp 269 T", score: 80, valBadge: "Ekspansi Smelter", price: 3710, divLot: 0, per: "28.4x", pbv: "4.2x", roe: "19.2%", npm: "29.5%", der: "0.84x", eps: "131", yoy: "+22.4%" },
-        MDKA: { name: "Merdeka Copper Gold Tbk", sector: "Tembaga & Nikel", mcap: "Rp 46 T", score: 71, valBadge: "Rebound Margin", price: 1890, divLot: 0, per: "35.4x", pbv: "2.1x", roe: "6.2%", npm: "4.1%", der: "0.76x", eps: "53", yoy: "+12.8%" },
-        TLKM: { name: "Telkom Indonesia Tbk", sector: "Telekomunikasi", mcap: "Rp 265 T", score: 83, valBadge: "Yield Stabil", price: 2680, divLot: 17800, per: "11.2x", pbv: "1.9x", roe: "17.6%", npm: "16.4%", der: "0.35x", eps: "239", yoy: "+3.9%" },
-        ASII: { name: "Astra International Tbk", sector: "Konglomerasi", mcap: "Rp 198 T", score: 86, valBadge: "Diskon Valuasi", price: 4890, divLot: 42100, per: "6.1x", pbv: "0.9x", roe: "15.9%", npm: "10.8%", der: "0.41x", eps: "802", yoy: "+5.1%" },
-        PTBA: { name: "Bukit Asam Tbk", sector: "Energi & Batubara", mcap: "Rp 31 T", score: 84, valBadge: "Dividen Jumbo", price: 2740, divLot: 39700, per: "6.5x", pbv: "1.4x", roe: "21.5%", npm: "15.2%", der: "0.18x", eps: "421", yoy: "+2.7%" },
-        ITMG: { name: "Indo Tambangraya Megah Tbk", sector: "Energi & Batubara", mcap: "Rp 29 T", score: 83, valBadge: "Kas Tebal", price: 25600, divLot: 174700, per: "5.8x", pbv: "1.1x", roe: "19.8%", npm: "18.7%", der: "0.09x", eps: "4.414", yoy: "-3.4%" },
-        PANI: { name: "Pantai Indah Kapuk Dua Tbk", sector: "Properti & Real Estate", mcap: "Rp 240 T", score: 77, valBadge: "High Growth", price: 14250, divLot: 0, per: "82.0x", pbv: "9.4x", roe: "11.5%", npm: "25.1%", der: "0.31x", eps: "174", yoy: "+28.5%" },
-        CUAN: { name: "Petrindo Jaya Kreasi Tbk", sector: "Energi & Infrastruktur", mcap: "Rp 89 T", score: 74, valBadge: "Momentum Tinggi", price: 7925, divLot: 1500, per: "54.0x", pbv: "11.8x", roe: "21.9%", npm: "19.4%", der: "0.62x", eps: "147", yoy: "+41.2%" },
-        BRPT: { name: "Barito Pacific Tbk", sector: "Petrokimia & Energi", mcap: "Rp 88 T", score: 75, valBadge: "Aset Terintegrasi", price: 945, divLot: 1200, per: "49.0x", pbv: "2.8x", roe: "5.7%", npm: "4.8%", der: "1.12x", eps: "19", yoy: "+16.0%" },
-        UNTR: { name: "United Tractors Tbk", sector: "Alat Berat & Tambang", mcap: "Rp 96 T", score: 87, valBadge: "Kinerja Konsisten", price: 25950, divLot: 156900, per: "5.2x", pbv: "1.0x", roe: "20.4%", npm: "14.9%", der: "0.24x", eps: "4.990", yoy: "+6.3%" },
-        PGAS: { name: "Perusahaan Gas Negara Tbk", sector: "Utilitas Gas", mcap: "Rp 38 T", score: 80, valBadge: "Dividen Menarik", price: 1565, divLot: 14800, per: "7.6x", pbv: "0.8x", roe: "11.2%", npm: "9.7%", der: "0.46x", eps: "206", yoy: "+8.4%" },
-        EXCL: { name: "XL Axiata Tbk", sector: "Telekomunikasi", mcap: "Rp 29 T", score: 73, valBadge: "Efisiensi Jaringan", price: 2260, divLot: 4850, per: "16.4x", pbv: "1.1x", roe: "6.9%", npm: "5.6%", der: "0.92x", eps: "138", yoy: "+14.1%" }
+      const WATCHLIST = [
+        "BBCA", "BBRI", "BMRI", "GOTO", "TLKM",
+        "ASII", "ADRO", "ANTM", "BREN", "AMMN"
+      ];
+
+      const TF_CONFIG = {
+        "5m":  { tvInterval: "5",  workerTf: "5m",  tickSpan: 2,  candleCount: 34, label: "5m" },
+        "15m": { tvInterval: "15", workerTf: "15m", tickSpan: 3,  candleCount: 36, label: "15m" },
+        "30m": { tvInterval: "30", workerTf: "30m", tickSpan: 5,  candleCount: 38, label: "30m" },
+        "1h":  { tvInterval: "60", workerTf: "1h",  tickSpan: 7,  candleCount: 40, label: "1h" },
+        "1d":  { tvInterval: "D",  workerTf: "1d",  tickSpan: 12, candleCount: 42, label: "1D" },
+        "1w":  { tvInterval: "W",  workerTf: "1w",  tickSpan: 20, candleCount: 38, label: "1W" },
+        "1m":  { tvInterval: "M",  workerTf: "1m",  tickSpan: 32, candleCount: 34, label: "1M" }
       };
 
-      /* Application state */
-      let loginMode = "trial";
+      function normalizeTfKey(rawTf) {
+        const key = String(rawTf || "1d").trim().toLowerCase();
+        return TF_CONFIG[key] ? key : "1d";
+      }
+
+      const IDX_BROKERS = {
+        YP: { name: "Mirae Asset Sekuritas", type: "Retail" },
+        XC: { name: "Ajaib Sekuritas Asia", type: "Retail" },
+        XL: { name: "Stockbit Sekuritas Digital", type: "Retail" },
+        ZP: { name: "Maybank Sekuritas", type: "Asing" },
+        AK: { name: "UBS Sekuritas Indonesia", type: "Asing" },
+        BK: { name: "J.P. Morgan Sekuritas", type: "Asing" },
+        CC: { name: "Mandiri Sekuritas", type: "Institusi" },
+        PD: { name: "Indo Premier Sekuritas", type: "Retail" },
+        KZ: { name: "CLSA Sekuritas Indonesia", type: "Asing" },
+        MG: { name: "Semesta Indovest", type: "Market Maker" },
+        NI: { name: "BNI Sekuritas", type: "Institusi" },
+        SQ: { name: "BCA Sekuritas", type: "Institusi" }
+      };
+
+      const DEFAULT_BROKER_FLOW = {
+        BBCA: {
+          buyers: [
+            { code: "BK", lot: 48200, valB: 46.8, avg: 9700 },
+            { code: "AK", lot: 39500, valB: 38.2, avg: 9675 },
+            { code: "ZP", lot: 27400, valB: 26.5, avg: 9675 },
+            { code: "SQ", lot: 18100, valB: 17.5, avg: 9650 }
+          ],
+          sellers: [
+            { code: "YP", lot: 34200, valB: 33.1, avg: 9675 },
+            { code: "XC", lot: 26800, valB: 25.9, avg: 9650 },
+            { code: "XL", lot: 21500, valB: 20.8, avg: 9675 },
+            { code: "PD", lot: 14900, valB: 14.4, avg: 9650 }
+          ]
+        },
+        BBRI: {
+          buyers: [
+            { code: "AK", lot: 64000, valB: 27.6, avg: 4310 },
+            { code: "KZ", lot: 51200, valB: 22.1, avg: 4320 },
+            { code: "CC", lot: 38500, valB: 16.6, avg: 4310 }
+          ],
+          sellers: [
+            { code: "YP", lot: 49100, valB: 21.2, avg: 4310 },
+            { code: "XL", lot: 36400, valB: 15.7, avg: 4300 },
+            { code: "XC", lot: 29800, valB: 12.8, avg: 4300 }
+          ]
+        },
+        BMRI: {
+          buyers: [
+            { code: "ZP", lot: 41200, valB: 24.8, avg: 6025 },
+            { code: "BK", lot: 35600, valB: 21.4, avg: 6000 },
+            { code: "CC", lot: 24100, valB: 14.5, avg: 6025 }
+          ],
+          sellers: [
+            { code: "YP", lot: 33400, valB: 20.1, avg: 6025 },
+            { code: "PD", lot: 22900, valB: 13.7, avg: 6000 },
+            { code: "XC", lot: 18500, valB: 11.1, avg: 6000 }
+          ]
+        },
+        GOTO: {
+          buyers: [
+            { code: "MG", lot: 980000, valB: 7.8, avg: 80 },
+            { code: "YP", lot: 760000, valB: 6.1, avg: 80 },
+            { code: "XL", lot: 620000, valB: 4.9, avg: 79 }
+          ],
+          sellers: [
+            { code: "XC", lot: 710000, valB: 5.6, avg: 79 },
+            { code: "PD", lot: 540000, valB: 4.3, avg: 80 },
+            { code: "NI", lot: 410000, valB: 3.3, avg: 80 }
+          ]
+        }
+      };
+
+      const IDX_META = {
+        BBCA: { name: "Bank Central Asia Tbk", baseRef: 9675, div: 270, exDate: "Mar", sector: "Perbankan", tickLabel: "Rp 25", cap: "Rp 1.185 T", per: "21.8x", pbv: "4.45x", roe: "21.4%", der: "0.18x", note: "Blue chip defensif dengan fraksi Rp 25 dan likuiditas antrean bid-ask terukur." },
+        BBRI: { name: "Bank Rakyat Indonesia Tbk", baseRef: 4310, div: 319, exDate: "Mar", sector: "Perbankan", tickLabel: "Rp 10", cap: "Rp 648 T", per: "10.6x", pbv: "1.98x", roe: "19.2%", der: "0.42x", note: "Saham penggerak indeks dengan fraksi Rp 10 dan dividen yield historis tinggi." },
+        BMRI: { name: "Bank Mandiri Tbk", baseRef: 6025, div: 354, exDate: "Mar", sector: "Perbankan", tickLabel: "Rp 25", cap: "Rp 552 T", per: "9.8x", pbv: "1.92x", roe: "20.5%", der: "0.49x", note: "Volume transaksi institusi besar di fraksi Rp 25; sensitif arus dana asing." },
+        GOTO: { name: "GoTo Gojek Tokopedia Tbk", baseRef: 80, div: 0, exDate: "-", sector: "Teknologi Digital", tickLabel: "Rp 1", cap: "Rp 78,4 T", per: "-18.4x", pbv: "2.15x", roe: "-9.8%", der: "0.24x", note: "Likuiditas intraday tinggi dengan fraksi Rp 1; ideal untuk scalping 2-4 tick." },
+        TLKM: { name: "Telkom Indonesia Tbk", baseRef: 2680, div: 178, exDate: "Mei", sector: "Telekomunikasi", tickLabel: "Rp 10", cap: "Rp 264 T", per: "11.2x", pbv: "1.84x", roe: "16.8%", der: "0.52x", note: "Cocok untuk swing-scalping area support di fraksi Rp 10." },
+        ASII: { name: "Astra International Tbk", baseRef: 4920, div: 421, exDate: "Mei", sector: "Otomotif & Konglomerasi", tickLabel: "Rp 10", cap: "Rp 198 T", per: "6.4x", pbv: "0.96x", roe: "15.4%", der: "0.61x", note: "Likuiditas stabil dengan yield dividen tahunan yang kompetitif." },
+        ADRO: { name: "Alamtri Resources Indonesia Tbk", baseRef: 2340, div: 185, exDate: "Mei", sector: "Energi & Batubara", tickLabel: "Rp 10", cap: "Rp 76,2 T", per: "5.4x", pbv: "0.88x", roe: "17.6%", der: "0.31x", note: "Likuiditas harian kuat dengan riwayat pembagian dividen rutin." },
+        ANTM: { name: "Aneka Tambang Tbk", baseRef: 1520, div: 128, exDate: "Jun", sector: "Pertambangan Logam", tickLabel: "Rp 5", cap: "Rp 36,8 T", per: "12.1x", pbv: "1.18x", roe: "10.4%", der: "0.22x", note: "Responsif terhadap pergerakan harga emas & nikel dunia." },
+        BREN: { name: "Barito Renewables Energy Tbk", baseRef: 6850, div: 42, exDate: "Jun", sector: "Energi Terbarukan", tickLabel: "Rp 25", cap: "Rp 912 T", per: "74.5x", pbv: "18.2x", roe: "24.1%", der: "1.45x", note: "Volatilitas tinggi di fraksi Rp 25; disiplin ketat pada batas cut loss tick." },
+        AMMN: { name: "Amman Mineral Internasional Tbk", baseRef: 8925, div: 0, exDate: "-", sector: "Pertambangan Tembaga & Emas", tickLabel: "Rp 25", cap: "Rp 645 T", per: "42.3x", pbv: "7.85x", roe: "18.6%", der: "0.68x", note: "Sensitif fluktuasi komoditas tembaga/emas global dengan fraksi Rp 25." }
+      };
+
+      /* ==================== STATE ==================== */
+      let authMode = "trial";
       let activeSession = null;
       let currentSymbol = "BBCA";
-      let currentTf = "D";
-      let brokerTf = "1D";
-      let jumboMinLot = 10000;
-      let customPrices = {};
-      let watchlist = ["BBCA", "BBRI", "GOTO"];
-      let radarLoaded = false;
-      let lastFinancialsSymbol = "";
-      let deferredPrompt = null;
+      let currentTf = "1d";
+      let lastRenderedTvKey = "";
+      let lastRenderedBandarKey = "";
+      let lastRenderedFundaSym = "";
+      let tvScriptPromise = null;
+      let clockTimer = null;
 
-      /* Display in-app modal instead of browser alert() */
-      function showNotice(message) {
-        const modal = document.getElementById("infoModal");
-        const textEl = document.getElementById("infoModalText");
-        if (!modal || !textEl) return;
-        textEl.textContent = message;
-        modal.classList.remove("hidden");
-      }
+      /* Live Support & Resistance State */
+      let activeSrCandles = [];
+      let activeSupportPrice = 0;
+      let activeResistancePrice = 0;
+      let srFetchSeq = 0;
 
-      /* Switch from image emblem to inline SVG fallback if image fails to load */
-      function setupLogoFallback(imgId, svgId) {
+      /* ==================== SAFE STORAGE & DEVICE IDENTITY ==================== */
+      function readJsonStorage(key, fallback) {
         try {
-          const img = document.getElementById(imgId);
-          const svg = document.getElementById(svgId);
-          if (!img || !svg) return;
-          img.addEventListener("error", function () {
-            img.classList.add("hidden");
-            svg.classList.remove("hidden");
-          });
-          if (img.complete && img.naturalWidth === 0) {
-            img.classList.add("hidden");
-            svg.classList.remove("hidden");
-          }
-        } catch (err) {}
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
       }
 
-      /* Format current calendar date in Asia/Jakarta (WIB) as YYYY-MM-DD */
-      function getWibDateKey() {
+      function writeJsonStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {}
+      }
+
+      function getPersistentDeviceId() {
+        let uid = "";
+        try {
+          uid = localStorage.getItem(KEY_DEVICE_ID) || "";
+        } catch (_) {}
+        if (!uid) {
+          const rnd = Math.random().toString(36).substring(2, 8).toUpperCase();
+          const ts = Date.now().toString(36).slice(-4).toUpperCase();
+          uid = `DEV-${rnd}-${ts}`;
+          try {
+            localStorage.setItem(KEY_DEVICE_ID, uid);
+          } catch (_) {}
+        }
+        return uid;
+      }
+
+      function showNotice(msg) {
+        const dialog = document.getElementById("noticeDialog");
+        const textEl = document.getElementById("noticeDialogMessage");
+        if (dialog && textEl) {
+          textEl.textContent = msg;
+          dialog.classList.remove("hidden");
+        }
+      }
+
+      /* ==================== WIB TIME & 3 DAILY TRIAL CODES (PERMANENT-ONLY VISIBILITY) ==================== */
+      function isPermanentSessionActive() {
+        return Boolean(activeSession && activeSession.mode === "permanent");
+      }
+
+      function getWibNow() {
         const now = new Date();
-        const parts = new Intl.DateTimeFormat("en-CA", {
-          timeZone: "Asia/Jakarta",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit"
-        }).formatToParts(now);
-        const y = parts.find(p => p.type === "year").value;
-        const m = parts.find(p => p.type === "month").value;
-        const d = parts.find(p => p.type === "day").value;
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        return new Date(utcMs + 7 * 3600000);
+      }
+
+      function getWibDateKey() {
+        const w = getWibNow();
+        const y = w.getFullYear();
+        const m = String(w.getMonth() + 1).padStart(2, "0");
+        const d = String(w.getDate()).padStart(2, "0");
         return `${y}-${m}-${d}`;
       }
 
-      /* Generate 5 deterministic rotating Trial passwords per WIB date */
-      function generateDailyTrialPasswords(dateKey) {
-        let seed = 2166136261;
-        const str = "KHAEDRA-NJANG-TRIAL-5:" + dateKey;
-        for (let i = 0; i < str.length; i++) {
-          seed ^= str.charCodeAt(i);
-          seed = Math.imul(seed, 16777619);
-        }
+      function getWibTimeString() {
+        const w = getWibNow();
+        return `${String(w.getHours()).padStart(2, "0")}.${String(w.getMinutes()).padStart(2, "0")}.${String(w.getSeconds()).padStart(2, "0")} WIB`;
+      }
+
+      /* Generates strictly 3 unique daily Trial codes per WIB date */
+      function generateThreeDailyTrialCodes(dateStr) {
         const codes = [];
-        for (let n = 1; n <= 5; n++) {
-          seed ^= n * 7919;
-          seed = Math.imul(seed, 1664525) + 1013904223;
-          const num = ((seed >>> 0) % 9000) + 1000;
-          codes.push(`TRL-${num}`);
+        for (let slot = 1; slot <= 3; slot++) {
+          let hash = 2166136261;
+          const seed = `${dateStr}|NJANGV02-IDX-TERMINAL|TRIAL-SLOT-${slot}`;
+          for (let i = 0; i < seed.length; i++) {
+            hash ^= seed.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+          }
+          const hex = (hash >>> 0).toString(16).toUpperCase().padStart(8, "0");
+          codes.push({
+            slot,
+            code: `NJANG-${hex.slice(0, 4)}-${slot}`
+          });
         }
         return codes;
       }
 
-      /* Read and validate 24-hour Trial slot */
-      function getTrialSlot() {
-        try {
-          const raw = localStorage.getItem(TRIAL_SLOT_KEY);
-          if (!raw) return null;
-          const slot = JSON.parse(raw);
-          if (!slot || !slot.expiresAt || Date.now() > slot.expiresAt) {
-            localStorage.removeItem(TRIAL_SLOT_KEY);
-            return null;
+      function getSlotLedgerForToday() {
+        const todayKey = getWibDateKey();
+        const raw = readJsonStorage(KEY_TRIAL_SLOTS, {});
+        if (!raw || raw.dateKey !== todayKey || !raw.locks) {
+          const fresh = { dateKey: todayKey, locks: {} };
+          writeJsonStorage(KEY_TRIAL_SLOTS, fresh);
+          return fresh;
+        }
+        const now = Date.now();
+        Object.keys(raw.locks).forEach(codeKey => {
+          if (raw.locks[codeKey] && raw.locks[codeKey].expiresAt <= now) {
+            delete raw.locks[codeKey];
           }
-          return slot;
-        } catch (err) {
-          return null;
-        }
+        });
+        writeJsonStorage(KEY_TRIAL_SLOTS, raw);
+        return raw;
       }
 
-      function saveTrialSlot(slot) {
+      function formatRemainingMs(ms) {
+        const safe = Math.max(0, ms);
+        const totalSec = Math.floor(safe / 1000);
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        return `${String(hrs).padStart(2, "0")}j ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}d`;
+      }
+
+      function copyTextSafely(text) {
+        if (!isPermanentSessionActive()) return;
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
         try {
-          localStorage.setItem(TRIAL_SLOT_KEY, JSON.stringify(slot));
-        } catch (err) {}
-      }
-
-      function clearTrialSlot() {
-        try {
-          localStorage.removeItem(TRIAL_SLOT_KEY);
-          sessionStorage.removeItem(TRIAL_SESSION_KEY);
-        } catch (err) {}
-      }
-
-      function getDeviceId() {
-        let id = sessionStorage.getItem("khaedra_device_token_v2");
-        if (!id) {
-          id = "DEV-" + Math.random().toString(36).slice(2, 10).toUpperCase();
-          sessionStorage.setItem("khaedra_device_token_v2", id);
+          document.execCommand("copy");
+          showNotice(`Kode "${text}" berhasil disalin.`);
+        } catch (_) {
+          showNotice(`Salin kode secara manual: ${text}`);
         }
-        return id;
+        document.body.removeChild(ta);
       }
 
-      /* Render the 5 daily Trial passwords and 1-user slot state */
-      function renderDailyTrialInfo() {
-        const dateKey = getWibDateKey();
-        const codes = generateDailyTrialPasswords(dateKey);
-        document.getElementById("dailyCodesDateLabel").textContent = `5 Password Trial Berlaku (${dateKey} WIB):`;
-        document.getElementById("dailyCodesGrid").innerHTML = codes
-          .map((c, idx) => `<div class="px-2 py-1 rounded bg-bgCard border border-line/70"><span class="text-slate-400">#${idx + 1}</span> ${c}</div>`)
-          .join("");
+      /* Strictly mounts or purges the 3-Trial-Code Admin UI based on role */
+      function syncRoleBasedTrialCodeUi() {
+        const btnHost = document.getElementById("permAdminSlotHost");
+        const modalHost = document.getElementById("permAdminModalHost");
+        if (!btnHost || !modalHost) return;
 
-        const slot = getTrialSlot();
-        const statusEl = document.getElementById("trialSlotStatusLabel");
-        if (!slot) {
-          statusEl.textContent = "Status Slot Trial: Kosong (Siap dipakai 1 pengguna selama 24 jam).";
-        } else {
-          const sisaJam = Math.max(0, ((slot.expiresAt - Date.now()) / 3600000)).toFixed(1);
-          statusEl.textContent = `Status Slot Trial: Terkunci oleh "${slot.username}" · Sisa ${sisaJam} jam.`;
+        if (!isPermanentSessionActive()) {
+          /* Completely purge from DOM so Trial logins cannot see or inspect daily Trial codes */
+          btnHost.innerHTML = "";
+          modalHost.innerHTML = "";
+          return;
         }
-      }
 
-      /* Toggle between Trial (password only) and Permanent (username + password) */
-      function setLoginMode(mode) {
-        loginMode = mode;
-        const trialBtn = document.getElementById("modeTrialBtn");
-        const permBtn = document.getElementById("modePermBtn");
-        const permUserField = document.getElementById("permUserField");
-        const userInput = document.getElementById("loginUser");
-        const helperBox = document.getElementById("trialHelperBox");
-        const errEl = document.getElementById("loginErr");
-        errEl.classList.add("hidden");
+        btnHost.innerHTML = `
+          <button id="btnOpenTrialCodesModal" type="button" class="px-2.5 py-1 rounded-lg bg-supYellow/15 border border-supYellow/50 text-[10px] sm:text-[11px] font-bold text-supYellow hover:bg-supYellow/25 cursor-pointer">
+            Kode Trial (3)
+          </button>
+        `;
 
-        if (mode === "trial") {
-          trialBtn.className = "py-2 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer";
-          permBtn.className = "py-2 rounded-lg text-slate-300 font-semibold text-xs transition cursor-pointer";
-          permUserField.classList.add("hidden");
-          userInput.required = false;
-          userInput.value = "";
-          helperBox.classList.remove("hidden");
-          renderDailyTrialInfo();
-        } else {
-          permBtn.className = "py-2 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs transition cursor-pointer";
-          trialBtn.className = "py-2 rounded-lg text-slate-300 font-semibold text-xs transition cursor-pointer";
-          permUserField.classList.remove("hidden");
-          userInput.required = true;
-          helperBox.classList.add("hidden");
-        }
-      }
+        modalHost.innerHTML = `
+          <div id="trialCodesModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+            <div class="w-full max-w-md bg-bgCard border border-borderSub rounded-2xl p-4 space-y-3 shadow-2xl">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-extrabold text-white">3 Kode Trial Harian (WIB) · NjangV02</h3>
+                  <p id="trialCodesDateCaption" class="text-[10px] text-slate-400">1 Kode = 1 Orang / 1 Perangkat (Aktif 24 Jam)</p>
+                </div>
+                <button id="btnCloseTrialCodesModal" type="button" class="px-2.5 py-1 rounded-lg bg-bgMain border border-borderSub text-xs text-slate-300 cursor-pointer">
+                  Tutup
+                </button>
+              </div>
+              <div id="trialCodesListContainer" class="space-y-2"></div>
+              <div class="pt-1 flex justify-end">
+                <button id="btnResetAllTrialSlots" type="button" class="px-3 py-1.5 rounded-lg bg-bearRed/15 border border-bearRed/40 text-[11px] font-bold text-rose-300 cursor-pointer">
+                  Reset Semua Slot Hari Ini
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
 
-      function refreshSessionBanner() {
-        if (!activeSession) return;
-        document.getElementById("sessionUserText").textContent =
-          `Pengguna: ${activeSession.username} (${activeSession.mode === "trial" ? "Trial · 1 User" : "Permanen"})`;
+        document.getElementById("btnOpenTrialCodesModal").addEventListener("click", () => {
+          if (!isPermanentSessionActive()) return;
+          renderAdminTrialCodesModal();
+          document.getElementById("trialCodesModal").classList.remove("hidden");
+        });
 
-        const expEl = document.getElementById("sessionExpiryText");
-        if (activeSession.mode === "trial" && activeSession.expiresAt) {
-          const remainingMs = activeSession.expiresAt - Date.now();
-          if (remainingMs <= 0) {
-            clearTrialSlot();
-            activeSession = null;
-            document.getElementById("appShell").classList.add("hidden");
-            document.getElementById("loginScreen").classList.remove("hidden");
-            setLoginMode("trial");
-            showNotice("Masa berlaku Trial 1 hari (24 jam) telah berakhir. Silakan masuk kembali.");
+        document.getElementById("btnCloseTrialCodesModal").addEventListener("click", () => {
+          const m = document.getElementById("trialCodesModal");
+          if (m) m.classList.add("hidden");
+        });
+
+        document.getElementById("btnResetAllTrialSlots").addEventListener("click", () => {
+          if (!isPermanentSessionActive()) return;
+          const ledger = getSlotLedgerForToday();
+          ledger.locks = {};
+          writeJsonStorage(KEY_TRIAL_SLOTS, ledger);
+          renderAdminTrialCodesModal();
+          showNotice("Seluruh 3 slot kode Trial hari ini berhasil direset.");
+        });
+
+        document.getElementById("trialCodesListContainer").addEventListener("click", (e) => {
+          if (!isPermanentSessionActive()) return;
+          const copyBtn = e.target.closest("[data-copy-trial]");
+          if (copyBtn) {
+            copyTextSafely(copyBtn.getAttribute("data-copy-trial"));
             return;
           }
-          const sisaJam = Math.max(0.1, remainingMs / 3600000).toFixed(1);
-          expEl.className = "font-semibold text-amber-300";
-          expEl.textContent = `Aktif 1 Hari · Sisa ${sisaJam} jam`;
-        } else {
-          expEl.className = "font-semibold text-emerald-400";
-          expEl.textContent = "Selamanya";
-        }
+          const resetBtn = e.target.closest("[data-unlock-trial]");
+          if (resetBtn) {
+            const codeToReset = resetBtn.getAttribute("data-unlock-trial");
+            const ledger = getSlotLedgerForToday();
+            delete ledger.locks[codeToReset];
+            writeJsonStorage(KEY_TRIAL_SLOTS, ledger);
+            renderAdminTrialCodesModal();
+            showNotice(`Slot kode ${codeToReset} berhasil direset.`);
+          }
+        });
       }
 
-      function enterDashboard(sessionData) {
-        activeSession = sessionData;
-        try {
-          sessionStorage.setItem(TRIAL_SESSION_KEY, JSON.stringify(sessionData));
-        } catch (err) {}
+      function renderAdminTrialCodesModal() {
+        if (!isPermanentSessionActive()) return;
+        const container = document.getElementById("trialCodesListContainer");
+        const dateCaption = document.getElementById("trialCodesDateCaption");
+        if (!container || !dateCaption) return;
 
-        document.getElementById("loginScreen").classList.add("hidden");
-        document.getElementById("appShell").classList.remove("hidden");
-        refreshSessionBanner();
+        const todayKey = getWibDateKey();
+        const codes = generateThreeDailyTrialCodes(todayKey);
+        const ledger = getSlotLedgerForToday();
+        dateCaption.textContent = `Tanggal WIB: ${todayKey} · 1 Kode = 1 Orang/Perangkat (24 Jam)`;
 
-        populateFundamentalSelect();
-        updateMarketClock();
-        renderTradingView();
-        syncAllFromCurrentPrice();
-        renderDividen();
+        container.innerHTML = codes.map(item => {
+          const lock = ledger.locks[item.code];
+          const isLocked = lock && lock.expiresAt > Date.now();
+          const statusBadge = isLocked
+            ? `<span class="px-2 py-0.5 rounded bg-bearRed/15 text-bearRed text-[10px] font-bold">Terkunci (${lock.deviceId})</span>`
+            : `<span class="px-2 py-0.5 rounded bg-bullGreen/15 text-bullGreen text-[10px] font-bold">Tersedia (Slot ${item.slot})</span>`;
+
+          return `
+            <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-mono font-extrabold text-white">${item.code}</div>
+                <div class="mt-1">${statusBadge}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-copy-trial="${item.code}" class="px-2.5 py-1.5 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-[11px] cursor-pointer">
+                  Salin
+                </button>
+                ${isLocked ? `<button type="button" data-unlock-trial="${item.code}" class="px-2 py-1.5 rounded-lg bg-bearRed/20 border border-bearRed/40 text-rose-300 font-bold text-[11px] cursor-pointer">Reset</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
       }
 
-      /* IDX price fraction rules */
-      function getIdxTickSize(val) {
-        const p = Math.max(1, Math.round(Number(val) || 1));
+      /* ==================== OFFICIAL BEI TICK FRACTION ENGINE ==================== */
+      function getBeiTickSize(price) {
+        const p = Number(price) || 0;
         if (p < 200) return 1;
         if (p < 500) return 2;
         if (p < 2000) return 5;
@@ -754,741 +1028,1217 @@
         return 25;
       }
 
-      function snapIdxTick(val) {
-        const p = Math.max(1, Math.round(Number(val) || 1));
-        const tick = getIdxTickSize(p);
+      function getBeiRuleDescription(price) {
+        const p = Number(price) || 0;
+        if (p < 200) return "Fraksi <200: Rp 1";
+        if (p < 500) return "Fraksi 200–<500: Rp 2";
+        if (p < 2000) return "Fraksi 500–<2.000: Rp 5";
+        if (p < 5000) return "Fraksi 2.000–<5.000: Rp 10";
+        return "Fraksi >=5.000: Rp 25";
+      }
+
+      function snapToBeiTick(rawPrice) {
+        let p = Math.max(1, Math.round(Number(rawPrice) || 1));
+        const tick = getBeiTickSize(p);
         return Math.max(1, Math.round(p / tick) * tick);
       }
 
-      function stepIdxPrice(currentVal, direction) {
-        const p = Math.max(1, Math.round(Number(currentVal) || 1));
-        if (direction > 0) {
-          return snapIdxTick(p + getIdxTickSize(p));
+      function shiftBeiTicks(startPrice, tickDelta) {
+        let current = snapToBeiTick(startPrice);
+        const steps = Math.abs(Math.round(tickDelta));
+        const dir = tickDelta >= 0 ? 1 : -1;
+        for (let i = 0; i < steps; i++) {
+          const tick = getBeiTickSize(dir > 0 ? current : Math.max(1, current - 1));
+          current = Math.max(1, current + dir * tick);
         }
-        const probe = Math.max(1, p - 1);
-        return snapIdxTick(Math.max(1, p - getIdxTickSize(probe)));
+        return snapToBeiTick(current);
       }
 
-      function getMeta(sym) {
-        const base = STOCK_META[sym] || { name: "Emiten BEI (" + sym + ")", sector: "IDX", mcap: "-", score: 75, valBadge: "Pantau", price: 1000, divLot: 5000, per: "12.0x", pbv: "1.5x", roe: "14.0%", npm: "12.0%", der: "0.35x", eps: "83", yoy: "+5.0%" };
-        const activePrice = (customPrices[sym] !== undefined && customPrices[sym] >= 1) ? customPrices[sym] : base.price;
-        return Object.assign({}, base, { price: activePrice });
+      function updateQuickTickHelper() {
+        const input = document.getElementById("quickTickPriceInput");
+        const ruleEl = document.getElementById("beiRuleCaption");
+        const tickEl = document.getElementById("qtTickVal");
+        const clEl = document.getElementById("qtClVal");
+        const tpEl = document.getElementById("qtTpVal");
+        if (!input || !ruleEl || !tickEl || !clEl || !tpEl) return;
+
+        const raw = Number(input.value);
+        if (!Number.isFinite(raw) || raw < 1) {
+          ruleEl.textContent = "Klik level Support/Resistance di atas atau isi harga dari TV / Ajaib / Stockbit";
+          tickEl.textContent = "-";
+          clEl.textContent = "-";
+          tpEl.textContent = "-";
+          return;
+        }
+
+        const snapped = snapToBeiTick(raw);
+        const tick = getBeiTickSize(snapped);
+        ruleEl.textContent = getBeiRuleDescription(snapped);
+        tickEl.textContent = `Rp ${tick}`;
+        clEl.textContent = `Rp ${shiftBeiTicks(snapped, -2).toLocaleString("id-ID")}`;
+        tpEl.textContent = `Rp ${shiftBeiTicks(snapped, 3).toLocaleString("id-ID")}`;
       }
 
-      function populateFundamentalSelect() {
-        const sel = document.getElementById("fundamSymbolSelect");
-        if (!sel) return;
-        sel.innerHTML = Object.keys(STOCK_META).map(k => {
-          const item = STOCK_META[k];
-          return `<option value="${k}">${k} — ${item.name} (${item.sector})</option>`;
+      /* ==================== OFFICIAL TRADINGVIEW + STOCHASTIC (14,3,3) CHART ==================== */
+      function ensureTradingViewLibrary() {
+        if (window.TradingView && typeof window.TradingView.widget === "function") {
+          return Promise.resolve();
+        }
+        if (tvScriptPromise) return tvScriptPromise;
+
+        tvScriptPromise = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://s3.tradingview.com/tv.js";
+          script.async = true;
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error("TV script load error"));
+          document.head.appendChild(script);
+        });
+        return tvScriptPromise;
+      }
+
+      function renderRealCandlestickChart(forceReload) {
+        const wrapper = document.getElementById("tvMainChartWrapper");
+        if (!wrapper) return;
+
+        const tfKey = normalizeTfKey(currentTf);
+        const tfInfo = TF_CONFIG[tfKey] || TF_CONFIG["1d"];
+        const renderKey = `${currentSymbol}_${tfInfo.tvInterval}`;
+        if (!forceReload && lastRenderedTvKey === renderKey && wrapper.children.length > 0) {
+          return;
+        }
+        lastRenderedTvKey = renderKey;
+
+        const containerId = `tv_chart_box_${Date.now()}`;
+        wrapper.innerHTML = `<div id="${containerId}" class="w-full h-full"></div>`;
+
+        ensureTradingViewLibrary()
+          .then(() => {
+            if (!document.getElementById(containerId)) return;
+            new window.TradingView.widget({
+              autosize: true,
+              symbol: `IDX:${currentSymbol}`,
+              interval: tfInfo.tvInterval,
+              timezone: "Asia/Jakarta",
+              theme: "dark",
+              style: "1",
+              locale: "id",
+              toolbar_bg: "#090d16",
+              backgroundColor: "#090d16",
+              gridColor: "rgba(29, 39, 59, 0.45)",
+              enable_publishing: false,
+              hide_top_toolbar: false,
+              hide_side_toolbar: true,
+              allow_symbol_change: false,
+              save_image: false,
+              studies: ["Stochastic@tv-basicstudies"],
+              overrides: {
+                "paneProperties.background": "#090d16",
+                "paneProperties.backgroundType": "solid",
+                "mainSeriesProperties.candleStyle.upColor": "#00e676",
+                "mainSeriesProperties.candleStyle.downColor": "#ff3b5c",
+                "mainSeriesProperties.candleStyle.borderUpColor": "#00e676",
+                "mainSeriesProperties.candleStyle.borderDownColor": "#ff3b5c",
+                "mainSeriesProperties.candleStyle.wickUpColor": "#00e676",
+                "mainSeriesProperties.candleStyle.wickDownColor": "#ff3b5c"
+              },
+              container_id: containerId
+            });
+          })
+          .catch(() => {
+            if (!document.getElementById(containerId)) return;
+            const iframe = document.createElement("iframe");
+            iframe.src = `https://s.tradingview.com/widgetembed/?frameElementId=${containerId}&symbol=${encodeURIComponent("IDX:" + currentSymbol)}&interval=${encodeURIComponent(tfInfo.tvInterval)}&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=090d16&theme=dark&style=1&timezone=Asia%2FJakarta&studies=Stochastic%40tv-basicstudies&locale=id`;
+            iframe.style.width = "100%";
+            iframe.style.height = "100%";
+            iframe.style.border = "0";
+            wrapper.innerHTML = "";
+            wrapper.appendChild(iframe);
+          });
+      }
+
+      /* ==================== WORKING SUPPORT & RESISTANCE PIVOT ENGINE ==================== */
+      function buildStructuralFallbackCandles(sym, tf) {
+        const tfKey = normalizeTfKey(tf);
+        const tfInfo = TF_CONFIG[tfKey] || TF_CONFIG["1d"];
+        const count = tfInfo.candleCount || 36;
+        let seed = 0;
+        const key = `${sym}_${tfKey}_PIVOT`;
+        for (let i = 0; i < key.length; i++) {
+          seed = ((seed << 5) - seed + key.charCodeAt(i)) | 0;
+        }
+        function nextRand() {
+          seed = (Math.imul(1664525, seed) + 1013904223) | 0;
+          return (seed >>> 0) / 4294967296;
+        }
+
+        const basePrice = (IDX_META[sym] && IDX_META[sym].baseRef) ? IDX_META[sym].baseRef : 1250;
+        const tick = getBeiTickSize(basePrice);
+        const spanTicks = tfInfo.tickSpan;
+        const tfFreqMap = { "5m": 3.4, "15m": 2.9, "30m": 2.5, "1h": 2.2, "1d": 2.6, "1w": 1.9, "1m": 1.5 };
+        const waveFreq = tfFreqMap[tfKey] || 2.6;
+
+        const closes = new Array(count);
+        const startOffsetTicks = Math.round((nextRand() - 0.5) * spanTicks * 0.6);
+        closes[0] = Math.max(tick, shiftBeiTicks(basePrice, startOffsetTicks));
+        for (let i = 1; i < count; i++) {
+          const swingWave = Math.sin((i / count) * Math.PI * waveFreq) * (spanTicks * 0.48);
+          const stepTicks = Math.round(swingWave * 0.36 + (nextRand() - 0.5) * Math.max(2, spanTicks * 0.58));
+          closes[i] = Math.max(tick, shiftBeiTicks(closes[i - 1], stepTicks));
+        }
+
+        const candles = [];
+        for (let i = 0; i < count; i++) {
+          const open = i === 0 ? closes[0] : closes[i - 1];
+          const close = closes[i];
+          const upExtra = (1 + Math.floor(nextRand() * Math.max(1, Math.round(spanTicks * 0.28)))) * tick;
+          const dnExtra = (1 + Math.floor(nextRand() * Math.max(1, Math.round(spanTicks * 0.28)))) * tick;
+          candles.push({
+            open,
+            high: Math.max(open, close) + upExtra,
+            low: Math.max(1, Math.min(open, close) - dnExtra),
+            close
+          });
+        }
+        return candles;
+      }
+
+      /* Strictly identifies ONLY confirmed swing-low Support and swing-high Resistance extremes.
+         Leaves all middle/non-S&R candles completely clean with zero lines or dots. */
+      function findStrictPivotExtremes(candles) {
+        if (!Array.isArray(candles) || candles.length < 3) {
+          return { supportIdx: -1, resistanceIdx: -1, supportPrice: 0, resistancePrice: 0 };
+        }
+
+        const radius = Math.min(4, Math.max(2, Math.floor(candles.length / 9)));
+        const supportPivots = [];
+        const resistancePivots = [];
+
+        for (let i = radius; i < candles.length - radius; i++) {
+          let isSwingLow = true;
+          let isSwingHigh = true;
+
+          for (let j = i - radius; j <= i + radius; j++) {
+            if (j === i) continue;
+            if (candles[j].low < candles[i].low) isSwingLow = false;
+            if (candles[j].high > candles[i].high) isSwingHigh = false;
+          }
+
+          if (isSwingLow) supportPivots.push(i);
+          if (isSwingHigh) resistancePivots.push(i);
+        }
+
+        let supportIdx = -1;
+        if (supportPivots.length > 0) {
+          supportIdx = supportPivots.reduce((best, idx) =>
+            candles[idx].low <= candles[best].low ? idx : best, supportPivots[0]);
+        } else {
+          supportIdx = 0;
+          for (let i = 1; i < candles.length; i++) {
+            if (candles[i].low < candles[supportIdx].low) supportIdx = i;
+          }
+        }
+
+        let resistanceIdx = -1;
+        if (resistancePivots.length > 0) {
+          resistanceIdx = resistancePivots.reduce((best, idx) =>
+            candles[idx].high >= candles[best].high ? idx : best, resistancePivots[0]);
+        } else {
+          resistanceIdx = 0;
+          for (let i = 1; i < candles.length; i++) {
+            if (candles[i].high > candles[resistanceIdx].high) resistanceIdx = i;
+          }
+        }
+
+        return {
+          supportIdx,
+          resistanceIdx,
+          supportPrice: snapToBeiTick(candles[supportIdx].low),
+          resistancePrice: snapToBeiTick(candles[resistanceIdx].high)
+        };
+      }
+
+      function renderSrPivotCanvas() {
+        const host = document.getElementById("srPivotCanvasHost");
+        const canvas = document.getElementById("srPivotCanvas");
+        const supOut = document.getElementById("srSupportReadout");
+        const resOut = document.getElementById("srResistanceReadout");
+        if (!host || !canvas) return;
+
+        if (!activeSrCandles || activeSrCandles.length < 3) {
+          activeSrCandles = buildStructuralFallbackCandles(currentSymbol, currentTf);
+        }
+
+        const candles = activeSrCandles;
+        const { supportIdx, resistanceIdx, supportPrice, resistancePrice } = findStrictPivotExtremes(candles);
+        activeSupportPrice = supportPrice;
+        activeResistancePrice = resistancePrice;
+
+        if (supOut) supOut.textContent = `Support: Rp ${supportPrice.toLocaleString("id-ID")}`;
+        if (resOut) resOut.textContent = `Resistance: Rp ${resistancePrice.toLocaleString("id-ID")}`;
+
+        const rect = host.getBoundingClientRect();
+        const width = Math.max(280, Math.floor(rect.width || host.clientWidth || window.innerWidth - 36));
+        const height = Math.max(124, Math.floor(rect.height || host.clientHeight || 142));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        const padLeft = 14;
+        const padRight = 14;
+        const padTop = 24;
+        const padBottom = 24;
+        const plotW = Math.max(160, width - padLeft - padRight);
+        const plotH = Math.max(60, height - padTop - padBottom);
+
+        let minP = Infinity;
+        let maxP = -Infinity;
+        candles.forEach(c => {
+          if (c.low < minP) minP = c.low;
+          if (c.high > maxP) maxP = c.high;
+        });
+        const span = Math.max(1, maxP - minP);
+        const yForPrice = (p) => padTop + ((maxP - p) / span) * plotH;
+
+        const stepX = plotW / candles.length;
+        const bodyW = Math.max(3, Math.min(11, stepX * 0.58));
+
+        /* Draw candlesticks cleanly — ZERO lines drawn across middle non-S/R price zones */
+        candles.forEach((c, idx) => {
+          const cx = padLeft + idx * stepX + stepX * 0.5;
+          const isBull = c.close >= c.open;
+          const col = isBull ? "#00e676" : "#ff3b5c";
+
+          const yHigh = yForPrice(c.high);
+          const yLow = yForPrice(c.low);
+          const yOpen = yForPrice(c.open);
+          const yClose = yForPrice(c.close);
+
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(cx, yHigh);
+          ctx.lineTo(cx, yLow);
+          ctx.stroke();
+
+          ctx.fillStyle = col;
+          ctx.fillRect(cx - bodyW / 2, Math.min(yOpen, yClose), bodyW, Math.max(2, Math.abs(yClose - yOpen)));
+        });
+
+        /* Draw Yellow Dot + Short Micro-Line (#facc15) ONLY at confirmed Support swing low */
+        if (supportIdx >= 0 && supportIdx < candles.length) {
+          const sc = candles[supportIdx];
+          const sx = padLeft + supportIdx * stepX + stepX * 0.5;
+          const sy = Math.min(height - 14, yForPrice(sc.low) + 8);
+
+          ctx.save();
+          ctx.shadowColor = "#facc15";
+          ctx.shadowBlur = 8;
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(sx - 15, sy);
+          ctx.lineTo(sx + 15, sy);
+          ctx.stroke();
+
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath();
+          ctx.arc(sx, sy, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.font = "700 10px Inter, sans-serif";
+          ctx.textAlign = sx < 65 ? "left" : sx > width - 65 ? "right" : "center";
+          ctx.fillText(`S ${supportPrice.toLocaleString("id-ID")}`, sx, Math.min(height - 3, sy + 12));
+          ctx.restore();
+        }
+
+        /* Draw Red Dot + Short Micro-Line (#ff3b5c) ONLY at confirmed Resistance swing high */
+        if (resistanceIdx >= 0 && resistanceIdx < candles.length) {
+          const rc = candles[resistanceIdx];
+          const rx = padLeft + resistanceIdx * stepX + stepX * 0.5;
+          const ry = Math.max(14, yForPrice(rc.high) - 8);
+
+          ctx.save();
+          ctx.shadowColor = "#ff3b5c";
+          ctx.shadowBlur = 8;
+          ctx.strokeStyle = "#ff3b5c";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(rx - 15, ry);
+          ctx.lineTo(rx + 15, ry);
+          ctx.stroke();
+
+          ctx.fillStyle = "#ff3b5c";
+          ctx.beginPath();
+          ctx.arc(rx, ry, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.font = "700 10px Inter, sans-serif";
+          ctx.textAlign = rx < 65 ? "left" : rx > width - 65 ? "right" : "center";
+          ctx.fillText(`R ${resistancePrice.toLocaleString("id-ID")}`, rx, Math.max(10, ry - 6));
+          ctx.restore();
+        }
+      }
+
+      async function loadAndDrawSupportResistance() {
+        const badge = document.getElementById("srFeedBadge");
+        const reqId = ++srFetchSeq;
+        const tfKey = normalizeTfKey(currentTf);
+        const tfInfo = TF_CONFIG[tfKey] || TF_CONFIG["1d"];
+
+        /* Render immediate timeframe-specific structural candles right away so canvas updates instantly */
+        activeSrCandles = buildStructuralFallbackCandles(currentSymbol, tfKey);
+        renderSrPivotCanvas();
+
+        if (badge) {
+          badge.textContent = `Sinkron ${tfInfo.label}...`;
+          badge.className = "px-2 py-0.5 rounded bg-skyAcc/15 border border-skyAcc/40 text-[9px] font-mono text-skyAcc";
+        }
+
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5500);
+          const url = `${WORKER_BASE_URL}/?symbol=${encodeURIComponent(currentSymbol)}&tf=${encodeURIComponent(tfInfo.workerTf)}&_t=${Date.now()}`;
+          const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+          clearTimeout(timer);
+
+          if (reqId !== srFetchSeq) return;
+          if (!res.ok) throw new Error("Worker HTTP error");
+
+          const data = await res.json();
+          if (reqId !== srFetchSeq) return;
+
+          if (data && data.ok && Array.isArray(data.candles) && data.candles.length >= 6) {
+            const validCandles = data.candles
+              .filter(c => c && Number.isFinite(c.open) && Number.isFinite(c.high) && Number.isFinite(c.low) && Number.isFinite(c.close))
+              .slice(-(tfInfo.candleCount || 42));
+
+            if (validCandles.length >= 6) {
+              activeSrCandles = validCandles;
+              renderSrPivotCanvas();
+              if (badge) {
+                badge.textContent = `Pivot ${tfInfo.label} (${validCandles.length} Candle)`;
+                badge.className = "px-2 py-0.5 rounded bg-bullGreen/15 border border-bullGreen/40 text-[9px] font-mono text-bullGreen";
+              }
+              return;
+            }
+          }
+          throw new Error("Candle array empty");
+        } catch (_) {
+          if (reqId !== srFetchSeq) return;
+          renderSrPivotCanvas();
+          if (badge) {
+            badge.textContent = `Pivot ${tfInfo.label} Aktif`;
+            badge.className = "px-2 py-0.5 rounded bg-supYellow/15 border border-supYellow/40 text-[9px] font-mono text-supYellow";
+          }
+        }
+      }
+
+      /* ==================== BROKER PEMBELIAN & PENJUALAN ENGINE ==================== */
+      function getBrokerFlowForSymbol(sym) {
+        const customAll = readJsonStorage(KEY_BROKER_STORE, {});
+        if (customAll && customAll[sym]) {
+          return customAll[sym];
+        }
+        if (DEFAULT_BROKER_FLOW[sym]) {
+          return JSON.parse(JSON.stringify(DEFAULT_BROKER_FLOW[sym]));
+        }
+        let seed = 0;
+        for (let i = 0; i < sym.length; i++) seed = ((seed << 5) - seed + sym.charCodeAt(i)) | 0;
+        const b1 = Number((8.5 + (Math.abs(seed) % 14)).toFixed(1));
+        const b2 = Number((5.2 + (Math.abs(seed >> 2) % 9)).toFixed(1));
+        const s1 = Number((6.4 + (Math.abs(seed >> 3) % 11)).toFixed(1));
+        const s2 = Number((4.8 + (Math.abs(seed >> 4) % 8)).toFixed(1));
+        const refAvg = (IDX_META[sym] && IDX_META[sym].baseRef) ? IDX_META[sym].baseRef : 1250;
+        return {
+          buyers: [
+            { code: "ZP", lot: Math.round(b1 * 3200), valB: b1, avg: refAvg },
+            { code: "AK", lot: Math.round(b2 * 3100), valB: b2, avg: shiftBeiTicks(refAvg, -1) },
+            { code: "CC", lot: Math.round((b2 * 0.7) * 3000), valB: Number((b2 * 0.7).toFixed(1)), avg: shiftBeiTicks(refAvg, -2) }
+          ],
+          sellers: [
+            { code: "YP", lot: Math.round(s1 * 3200), valB: s1, avg: shiftBeiTicks(refAvg, -1) },
+            { code: "XC", lot: Math.round(s2 * 3100), valB: s2, avg: shiftBeiTicks(refAvg, -2) },
+            { code: "XL", lot: Math.round((s2 * 0.65) * 3000), valB: Number((s2 * 0.65).toFixed(1)), avg: shiftBeiTicks(refAvg, -2) }
+          ]
+        };
+      }
+
+      function saveBrokerFlowForSymbol(sym, flowObj) {
+        const customAll = readJsonStorage(KEY_BROKER_STORE, {});
+        customAll[sym] = flowObj;
+        writeJsonStorage(KEY_BROKER_STORE, customAll);
+      }
+
+      function populateBrokerCodeSelect() {
+        const sel = document.getElementById("brokerCodeSelect");
+        if (!sel || sel.options.length > 0) return;
+        sel.innerHTML = Object.keys(IDX_BROKERS).map(code => {
+          return `<option value="${code}">${code} · ${IDX_BROKERS[code].name}</option>`;
         }).join("");
-        sel.value = currentSymbol;
       }
 
-      function updateMarketClock() {
-        const el = document.getElementById("marketStatusBadge");
-        if (!el) return;
-        const now = new Date();
-        const wib = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
-        const day = wib.getDay();
-        const mins = wib.getHours() * 60 + wib.getMinutes();
+      function renderBandarTab() {
+        populateBrokerCodeSelect();
 
-        let isOpen = false;
-        if (day >= 1 && day <= 4) {
-          isOpen = (mins >= 540 && mins <= 720) || (mins >= 810 && mins <= 975);
-        } else if (day === 5) {
-          isOpen = (mins >= 540 && mins <= 690) || (mins >= 840 && mins <= 975);
+        const heading = document.getElementById("bandarHeading");
+        const pill = document.getElementById("bandarTickerPill");
+        const statusBadge = document.getElementById("bandarStatusBadge");
+        const buyTotalEl = document.getElementById("brokerBuyTotalLabel");
+        const sellTotalEl = document.getElementById("brokerSellTotalLabel");
+        const netValEl = document.getElementById("brokerNetValLabel");
+        const buyBar = document.getElementById("brokerBuyRatioBar");
+        const sellBar = document.getElementById("brokerSellRatioBar");
+        const buyPctEl = document.getElementById("brokerBuyPctText");
+        const sellPctEl = document.getElementById("brokerSellPctText");
+        const buyerTbody = document.getElementById("topBuyerTableBody");
+        const sellerTbody = document.getElementById("topSellerTableBody");
+
+        if (heading) heading.textContent = `Broker Pembelian & Penjualan · ${currentSymbol}`;
+        if (pill) pill.textContent = `IDX:${currentSymbol}`;
+
+        const flow = getBrokerFlowForSymbol(currentSymbol);
+        const totalBuyB = flow.buyers.reduce((acc, row) => acc + (Number(row.valB) || 0), 0);
+        const totalSellB = flow.sellers.reduce((acc, row) => acc + (Number(row.valB) || 0), 0);
+        const netB = totalBuyB - totalSellB;
+        const sumB = Math.max(0.1, totalBuyB + totalSellB);
+        const buyPct = Math.round((totalBuyB / sumB) * 100);
+        const sellPct = 100 - buyPct;
+
+        if (buyTotalEl) buyTotalEl.textContent = `Total Beli: Rp ${totalBuyB.toFixed(1)} M`;
+        if (sellTotalEl) sellTotalEl.textContent = `Total Jual: Rp ${totalSellB.toFixed(1)} M`;
+        if (netValEl) {
+          netValEl.textContent = `Net: ${netB >= 0 ? "+" : ""}Rp ${netB.toFixed(1)} M`;
+          netValEl.className = netB >= 0 ? "text-bullGreen font-mono" : "text-bearRed font-mono";
+        }
+        if (buyBar) buyBar.style.width = `${buyPct}%`;
+        if (sellBar) sellBar.style.width = `${sellPct}%`;
+        if (buyPctEl) buyPctEl.textContent = `Buyer Dominasi: ${buyPct}%`;
+        if (sellPctEl) sellPctEl.textContent = `Seller Dominasi: ${sellPct}%`;
+
+        if (statusBadge) {
+          if (netB > 1.0) {
+            statusBadge.textContent = "BIG AKUMULASI";
+            statusBadge.className = "px-2.5 py-1 rounded-lg bg-bullGreen/15 border border-bullGreen/40 text-[10px] font-extrabold text-bullGreen";
+          } else if (netB < -1.0) {
+            statusBadge.textContent = "DISTRIBUSI";
+            statusBadge.className = "px-2.5 py-1 rounded-lg bg-bearRed/15 border border-bearRed/40 text-[10px] font-extrabold text-bearRed";
+          } else {
+            statusBadge.textContent = "NETRAL / CROSSING";
+            statusBadge.className = "px-2.5 py-1 rounded-lg bg-supYellow/15 border border-supYellow/40 text-[10px] font-extrabold text-supYellow";
+          }
         }
 
-        el.innerHTML = isOpen
-          ? '<span class="text-emerald-400 font-semibold">● Bursa IDX Buka (WIB)</span>'
-          : '<span class="text-amber-400 font-semibold">■ Bursa IDX Tutup · Harga Terkunci</span>';
-        refreshSessionBanner();
-      }
+        if (buyerTbody) {
+          buyerTbody.innerHTML = flow.buyers.map(b => {
+            const info = IDX_BROKERS[b.code] || { name: "Sekuritas IDX", type: "Broker" };
+            const isForeign = info.type === "Asing";
+            return `
+              <tr>
+                <td class="py-1.5 pr-1 font-extrabold ${isForeign ? "text-skyAcc" : "text-bullGreen"}">${b.code}</td>
+                <td class="py-1.5 px-1 text-[11px] text-slate-300 truncate max-w-[130px]">${info.name}</td>
+                <td class="py-1.5 px-1 text-right font-mono text-slate-200">${Number(b.lot).toLocaleString("id-ID")}</td>
+                <td class="py-1.5 px-1 text-right font-mono font-bold text-bullGreen">${Number(b.valB).toFixed(1)}</td>
+                <td class="py-1.5 pl-1 text-right font-mono text-white">${Number(b.avg).toLocaleString("id-ID")}</td>
+              </tr>
+            `;
+          }).join("");
+        }
 
-      /* Render TradingView IDX chart widget */
-      function renderTradingView() {
-        const box = document.getElementById("tvContainer");
-        if (!box) return;
-        box.innerHTML = "";
-        const iframe = document.createElement("iframe");
-        const tvSym = encodeURIComponent("IDX:" + currentSymbol);
-        iframe.src = `https://s.tradingview.com/widgetembed/?frameElementId=tv_khaedra_main&symbol=${tvSym}&interval=${currentTf}&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=090d16&theme=dark&style=1&timezone=Asia%2FJakarta&studies=RSI%40tv-basicstudies&locale=id`;
-        iframe.style.width = "100%";
-        iframe.style.height = "100%";
-        iframe.style.border = "0";
-        iframe.allowFullscreen = true;
-        box.appendChild(iframe);
-      }
+        if (sellerTbody) {
+          sellerTbody.innerHTML = flow.sellers.map(s => {
+            const info = IDX_BROKERS[s.code] || { name: "Sekuritas IDX", type: "Broker" };
+            const isForeign = info.type === "Asing";
+            return `
+              <tr>
+                <td class="py-1.5 pr-1 font-extrabold ${isForeign ? "text-supYellow" : "text-bearRed"}">${s.code}</td>
+                <td class="py-1.5 px-1 text-[11px] text-slate-300 truncate max-w-[130px]">${info.name}</td>
+                <td class="py-1.5 px-1 text-right font-mono text-slate-200">${Number(s.lot).toLocaleString("id-ID")}</td>
+                <td class="py-1.5 px-1 text-right font-mono font-bold text-bearRed">${Number(s.valB).toFixed(1)}</td>
+                <td class="py-1.5 pl-1 text-right font-mono text-white">${Number(s.avg).toLocaleString("id-ID")}</td>
+              </tr>
+            `;
+          }).join("");
+        }
 
-      /* Render TradingView Indonesia live screener */
-      function renderLiveScreener(forceReload) {
-        const box = document.getElementById("tvScreenerBox");
-        if (!box) return;
-        if (radarLoaded && !forceReload && box.children.length > 0) return;
+        const host = document.getElementById("tvTechMeterHost");
+        if (!host) return;
+        const tfInfo = TF_CONFIG[currentTf] || TF_CONFIG["1d"];
+        const meterKey = `${currentSymbol}_${tfInfo.tvInterval}`;
+        if (lastRenderedBandarKey === meterKey && host.children.length > 0) return;
+        lastRenderedBandarKey = meterKey;
 
-        box.innerHTML = "";
-        const wrap = document.createElement("div");
-        wrap.className = "tradingview-widget-container";
-        wrap.style.width = "100%";
-        wrap.style.height = "100%";
-
-        const inner = document.createElement("div");
-        inner.className = "tradingview-widget-container__widget";
-        inner.style.width = "100%";
-        inner.style.height = "100%";
-        wrap.appendChild(inner);
-
+        host.innerHTML = "";
+        const container = document.createElement("div");
+        container.className = "tradingview-widget-container w-full h-full";
+        const widgetDiv = document.createElement("div");
+        widgetDiv.className = "tradingview-widget-container__widget w-full h-full";
         const script = document.createElement("script");
         script.type = "text/javascript";
-        script.src = "https://s3.tradingview.com/external-embedding/embed-widget-screener.js";
+        script.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
         script.async = true;
         script.textContent = JSON.stringify({
+          interval: tfInfo.tvInterval === "D" ? "1D" : tfInfo.tvInterval === "W" ? "1W" : tfInfo.tvInterval === "M" ? "1M" : `${tfInfo.tvInterval}m`,
           width: "100%",
-          height: "100%",
-          defaultColumn: "overview",
-          defaultScreen: "most_capitalized",
-          market: "indonesia",
-          showToolbar: true,
-          colorTheme: "dark",
-          locale: "id"
+          isTransparent: true,
+          height: "380",
+          symbol: `IDX:${currentSymbol}`,
+          showIntervalTabs: true,
+          displayMode: "single",
+          locale: "id",
+          colorTheme: "dark"
         });
-        wrap.appendChild(script);
-        box.appendChild(wrap);
-        radarLoaded = true;
+        container.appendChild(widgetDiv);
+        container.appendChild(script);
+        host.appendChild(container);
       }
 
-      /* Render TradingView Financials widget for selected IDX symbol */
-      function renderFinancialsWidget(forceReload) {
-        const box = document.getElementById("tvFinancialsBox");
-        if (!box) return;
-        if (lastFinancialsSymbol === currentSymbol && !forceReload && box.children.length > 0) return;
+      /* ==================== RENDERERS FOR OTHER TABS ==================== */
+      function renderWatchlistChips() {
+        const bar = document.getElementById("watchlistChipsBar");
+        if (!bar) return;
+        bar.innerHTML = WATCHLIST.map(sym => {
+          const isActive = sym === currentSymbol;
+          const cls = isActive
+            ? "px-2.5 py-1 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-[11px] shrink-0 cursor-pointer"
+            : "px-2.5 py-1 rounded-lg bg-bgMain border border-borderSub text-slate-300 font-semibold text-[11px] shrink-0 hover:border-skyAcc cursor-pointer";
+          return `<button type="button" data-watch-sym="${sym}" class="${cls}">${sym}</button>`;
+        }).join("");
+      }
 
-        box.innerHTML = "";
-        const wrap = document.createElement("div");
-        wrap.className = "tradingview-widget-container";
-        wrap.style.width = "100%";
-        wrap.style.height = "100%";
+      function renderChartSection() {
+        const meta = IDX_META[currentSymbol] || {
+          name: `${currentSymbol} Tbk`,
+          div: 0,
+          exDate: "-",
+          sector: "Bursa Efek Indonesia",
+          tickLabel: "BEI",
+          cap: "IDX Listed",
+          per: "-",
+          pbv: "-",
+          roe: "-",
+          der: "-",
+          note: "Pantau likuiditas bid-ask dan disiplin fraksi tick resmi BEI."
+        };
 
-        const inner = document.createElement("div");
-        inner.className = "tradingview-widget-container__widget";
-        inner.style.width = "100%";
-        inner.style.height = "100%";
-        wrap.appendChild(inner);
+        document.getElementById("chartSymbolHeading").textContent = `IDX:${currentSymbol}`;
+        document.getElementById("chartCompanySubtitle").textContent = meta.name;
 
+        const tfKey = normalizeTfKey(currentTf);
+        const tfLabel = (TF_CONFIG[tfKey] || TF_CONFIG["1d"]).label;
+        document.querySelectorAll(".active-tf-label").forEach(el => {
+          el.textContent = tfLabel;
+        });
+
+        loadAndDrawSupportResistance();
+      }
+
+      function renderRadarTab() {
+        const tbody = document.getElementById("radarTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = WATCHLIST.map(sym => {
+          const meta = IDX_META[sym];
+          return `
+            <tr class="hover:bg-bgMain/60">
+              <td class="py-2.5 pr-2">
+                <div class="font-extrabold text-white">${sym}</div>
+                <div class="text-[10px] text-slate-400 line-clamp-1">${meta.sector}</div>
+              </td>
+              <td class="py-2.5 px-1.5 font-mono text-[11px] text-skyAcc font-bold">${meta.tickLabel}</td>
+              <td class="py-2.5 px-1.5">
+                <div class="inline-flex items-center gap-1">
+                  <a href="https://www.tradingview.com/chart/?symbol=IDX%3A${sym}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1 rounded bg-bgMain border border-borderSub text-[10px] font-bold text-skyAcc">TV</a>
+                  <a href="https://finance.yahoo.com/quote/${sym}.JK" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1 rounded bg-bgMain border border-borderSub text-[10px] font-bold text-bullGreen">YF</a>
+                  <a href="https://www.investing.com/search/?q=${sym}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1 rounded bg-bgMain border border-borderSub text-[10px] font-bold text-supYellow">INV</a>
+                </div>
+              </td>
+              <td class="py-2.5 pl-1.5 text-right whitespace-nowrap">
+                <button type="button" data-radar-open="${sym}" class="px-3 py-1 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-[11px] cursor-pointer">
+                  Chart
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderCalcTab() {
+        const heading = document.getElementById("calcHeading");
+        const entryInput = document.getElementById("calcEntryPriceInput");
+        const outputGrid = document.getElementById("calcOutputGrid");
+        const avgBox = document.getElementById("avgDownResultBox");
+        if (!heading || !entryInput || !outputGrid || !avgBox) return;
+
+        heading.textContent = `Kalkulator Scalping BEI · ${currentSymbol}`;
+        const rawEntry = Number(entryInput.value);
+        if (!Number.isFinite(rawEntry) || rawEntry < 1) {
+          outputGrid.innerHTML = `
+            <div class="col-span-2 sm:col-span-4 p-3 rounded-xl bg-bgMain border border-borderSub text-center text-[11px] text-slate-400">
+              Masukkan harga entry dari chart TradingView, level Support/Resistance, atau aplikasi Ajaib/Stockbit Anda untuk menghitung lot, fraksi BEI, TP, CL, dan rasio R:R.
+            </div>
+          `;
+          avgBox.innerHTML = `<div class="text-center text-[11px] text-slate-400">Menunggu harga entry...</div>`;
+          return;
+        }
+
+        const capital = Math.max(100000, Number(document.getElementById("calcCapitalInput").value) || 10000000);
+        const tpTicks = Math.max(1, Number(document.getElementById("calcTpTickInput").value) || 3);
+        const clTicks = Math.max(1, Number(document.getElementById("calcClTickInput").value) || 2);
+
+        const entry = snapToBeiTick(rawEntry);
+        const tick = getBeiTickSize(entry);
+        const maxLots = Math.max(1, Math.floor(capital / (entry * 100)));
+        const modalTerpakai = maxLots * 100 * entry;
+
+        const tpPrice = shiftBeiTicks(entry, tpTicks);
+        const clPrice = shiftBeiTicks(entry, -clTicks);
+
+        const buyFee = Math.round(modalTerpakai * 0.0015);
+        const sellFeeTp = Math.round(tpPrice * maxLots * 100 * 0.0025);
+        const netProfit = (tpPrice - entry) * maxLots * 100 - buyFee - sellFeeTp;
+
+        const sellFeeCl = Math.round(clPrice * maxLots * 100 * 0.0025);
+        const netLoss = (entry - clPrice) * maxLots * 100 + buyFee + sellFeeCl;
+        const rrRatio = netLoss > 0 ? (Math.max(0, netProfit) / netLoss).toFixed(2) : "0.00";
+
+        outputGrid.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub">
+            <div class="text-[10px] text-slate-400">Maksimal Lot (1 Lot = 100 Lbr)</div>
+            <div class="text-sm font-extrabold text-white">${maxLots.toLocaleString("id-ID")} Lot</div>
+            <div class="text-[10px] text-slate-400">Modal Rp ${modalTerpakai.toLocaleString("id-ID")}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub">
+            <div class="text-[10px] text-slate-400">Entry BEI (Tick Rp ${tick})</div>
+            <div class="text-sm font-extrabold text-skyAcc">Rp ${entry.toLocaleString("id-ID")}</div>
+            <div class="text-[10px] text-supYellow font-bold">Risk : Reward = 1 : ${rrRatio}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-bullGreen/10 border border-bullGreen/40">
+            <div class="text-[10px] text-bullGreen font-bold">Target TP (+${tpTicks} Tick)</div>
+            <div class="text-sm font-extrabold text-white">Rp ${tpPrice.toLocaleString("id-ID")}</div>
+            <div class="text-[10px] font-bold text-bullGreen">${netProfit >= 0 ? "+" : ""}Rp ${netProfit.toLocaleString("id-ID")}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-bearRed/10 border border-bearRed/40">
+            <div class="text-[10px] text-bearRed font-bold">Batas CL (-${clTicks} Tick)</div>
+            <div class="text-sm font-extrabold text-white">Rp ${clPrice.toLocaleString("id-ID")}</div>
+            <div class="text-[10px] font-bold text-bearRed">-Rp ${netLoss.toLocaleString("id-ID")}</div>
+          </div>
+        `;
+
+        const dropTicks = Math.max(1, Number(document.getElementById("avgDownDropTicks").value) || 3);
+        const addLots = Math.max(1, Number(document.getElementById("avgDownAddLots").value) || 100);
+        const secondBuyPrice = shiftBeiTicks(entry, -dropTicks);
+        const totalLots = maxLots + addLots;
+        const blendedAvg = Math.round(((maxLots * entry) + (addLots * secondBuyPrice)) / totalLots);
+        const bepPrice = shiftBeiTicks(blendedAvg, 1);
+
+        avgBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">Harga Beli Ke-2 (-${dropTicks} Tick):</span>
+            <span class="font-bold text-white">Rp ${secondBuyPrice.toLocaleString("id-ID")}</span>
+          </div>
+          <div class="flex items-center justify-between mt-1">
+            <span class="text-slate-400">Harga Rata-Rata Baru (${totalLots.toLocaleString("id-ID")} Lot):</span>
+            <span class="font-extrabold text-supYellow">Rp ${blendedAvg.toLocaleString("id-ID")}</span>
+          </div>
+          <div class="flex items-center justify-between mt-1">
+            <span class="text-slate-400">Target BEP + Fee:</span>
+            <span class="font-bold text-bullGreen">Rp ${bepPrice.toLocaleString("id-ID")}</span>
+          </div>
+        `;
+      }
+
+      function renderDividenTab() {
+        const lots = Math.max(1, Number(document.getElementById("divLotQtyInput").value) || 100);
+        const shares = lots * 100;
+        const activeMeta = IDX_META[currentSymbol] || { div: 0 };
+        const activeTotal = activeMeta.div * shares;
+        document.getElementById("divActiveSummary").textContent = `Rp ${activeTotal.toLocaleString("id-ID")}`;
+
+        const list = document.getElementById("dividenCardsList");
+        if (!list) return;
+        list.innerHTML = WATCHLIST.map(sym => {
+          const meta = IDX_META[sym];
+          const totalDiv = meta.div * shares;
+          return `
+            <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub flex items-center justify-between text-xs">
+              <div>
+                <div class="font-extrabold text-white">${sym} <span class="text-[10px] font-normal text-slate-400">· Ex-Date ${meta.exDate}</span></div>
+                <div class="text-[10px] text-slate-400">Estimasi DPS: <span class="text-skyAcc font-semibold">Rp ${meta.div} / lembar</span></div>
+              </div>
+              <div class="text-right">
+                <div class="font-extrabold text-bullGreen">Rp ${totalDiv.toLocaleString("id-ID")}</div>
+                <div class="text-[10px] text-slate-400">${lots} Lot</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderFundaTab() {
+        const meta = IDX_META[currentSymbol] || {
+          sector: "Bursa Efek Indonesia",
+          cap: "IDX Listed",
+          per: "-",
+          pbv: "-",
+          roe: "-",
+          der: "-",
+          note: "Perhatikan likuiditas harian dan rasio profitabilitas emiten."
+        };
+        document.getElementById("fundaHeading").textContent = `Data Fundamental · ${currentSymbol}`;
+        document.getElementById("fundaSectorText").textContent = `${meta.sector} · ${meta.cap}`;
+        document.getElementById("fundaTickerPill").textContent = `IDX:${currentSymbol}`;
+        document.getElementById("fundaNoteText").textContent = meta.note;
+
+        const grid = document.getElementById("fundaMetricsGrid");
+        if (grid) {
+          grid.innerHTML = `
+            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center">
+              <div class="text-[9px] text-slate-400">PER</div>
+              <div class="font-extrabold text-skyAcc mt-0.5">${meta.per}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center">
+              <div class="text-[9px] text-slate-400">PBV</div>
+              <div class="font-extrabold text-supYellow mt-0.5">${meta.pbv}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center">
+              <div class="text-[9px] text-slate-400">ROE</div>
+              <div class="font-extrabold text-bullGreen mt-0.5">${meta.roe}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center">
+              <div class="text-[9px] text-slate-400">DER</div>
+              <div class="font-extrabold text-slate-200 mt-0.5">${meta.der}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center col-span-2">
+              <div class="text-[9px] text-slate-400">Market Cap</div>
+              <div class="font-extrabold text-white mt-0.5">${meta.cap}</div>
+            </div>
+          `;
+        }
+
+        const host = document.getElementById("tvFundaWidgetHost");
+        if (!host || lastRenderedFundaSym === currentSymbol) return;
+        lastRenderedFundaSym = currentSymbol;
+
+        host.innerHTML = "";
+        const container = document.createElement("div");
+        container.className = "tradingview-widget-container w-full h-full";
+        const widgetDiv = document.createElement("div");
+        widgetDiv.className = "tradingview-widget-container__widget w-full h-full";
         const script = document.createElement("script");
         script.type = "text/javascript";
         script.src = "https://s3.tradingview.com/external-embedding/embed-widget-financials.js";
         script.async = true;
         script.textContent = JSON.stringify({
-          symbol: "IDX:" + currentSymbol,
-          colorTheme: "dark",
-          isTransparent: false,
+          isTransparent: true,
           largeChartUrl: "",
-          displayMode: "regular",
+          displayMode: "compact",
           width: "100%",
-          height: "100%",
+          height: "360",
+          colorTheme: "dark",
+          symbol: `IDX:${currentSymbol}`,
           locale: "id"
         });
-        wrap.appendChild(script);
-        box.appendChild(wrap);
-        lastFinancialsSymbol = currentSymbol;
+        container.appendChild(widgetDiv);
+        container.appendChild(script);
+        host.appendChild(container);
       }
 
-      function applyTimeframeLevel() {
-        const m = getMeta(currentSymbol);
-        const nowP = m.price;
-        const tfName = TF_LABELS[currentTf] || currentTf;
-        const vol = TF_VOLATILITY[currentTf] || 0.075;
-
-        const swingLow = snapIdxTick(Math.max(1, nowP - Math.max(1, Math.round(nowP * vol))));
-        const swingHigh = snapIdxTick(nowP + Math.max(1, Math.round(nowP * vol * 1.1)));
-
-        document.getElementById("inpX").value = swingLow;
-        document.getElementById("inpA").value = swingHigh;
-        document.getElementById("inpNow").value = nowP;
-
-        document.getElementById("activeTickerTitle").textContent = "IDX:" + currentSymbol;
-        document.getElementById("activeTfBadge").textContent = "TF " + tfName;
-        document.getElementById("activeSubDesc").textContent = `Support (Kuning) & Resistance (Merah) khusus TF ${tfName}`;
-
-        const tickSz = getIdxTickSize(nowP);
-        document.getElementById("tickInfoLabel").textContent = `Fraksi BEI aktif: 1 tick = Rp ${tickSz.toLocaleString("id-ID")} · Chart IDX memiliki jeda data ±15 menit`;
-
-        calculateStructure();
+      function renderAnalyticsAndTabs() {
+        renderWatchlistChips();
+        renderChartSection();
+        renderRadarTab();
+        renderBandarTab();
+        renderCalcTab();
+        renderDividenTab();
+        renderFundaTab();
       }
 
-      function syncAllFromCurrentPrice() {
-        const m = getMeta(currentSymbol);
-        document.getElementById("symbolSelect").value = currentSymbol;
-        const fSel = document.getElementById("fundamSymbolSelect");
-        if (fSel) fSel.value = currentSymbol;
-        document.getElementById("livePriceSync").value = m.price;
-        document.getElementById("calcEntry").value = m.price;
-        const slStep = m.price < 50 ? 1 : Math.max(1, Math.round(m.price * 0.02));
-        document.getElementById("calcSL").value = snapIdxTick(Math.max(1, m.price - slStep));
-        applyTimeframeLevel();
-        renderBrokerSummary();
-        calculateLot();
-        renderFundamental();
-        updateWatchButton();
-      }
-
-      /* Compute timeframe-exclusive Support/Resistance, Golden Fibonacci, and Wave XABC */
-      function calculateStructure() {
-        const dir = document.getElementById("waveDirSelect").value;
-        const tfName = TF_LABELS[currentTf] || currentTf;
-        const vol = TF_VOLATILITY[currentTf] || 0.075;
-        const x = Math.max(1, Number(document.getElementById("inpX").value) || 1);
-        const a = Math.max(1, Number(document.getElementById("inpA").value) || 2);
-        const nowP = Math.max(1, Number(document.getElementById("inpNow").value) || 1);
-
-        const high = Math.max(x, a);
-        const low = Math.min(x, a);
-        const range = Math.max(1, high - low);
-
-        const fib50 = dir === "bull" ? snapIdxTick(Math.max(1, a - range * 0.5)) : snapIdxTick(a + range * 0.5);
-        const fib618 = dir === "bull" ? snapIdxTick(Math.max(1, a - range * 0.618)) : snapIdxTick(a + range * 0.618);
-
-        const step = Math.max(1, Math.round(nowP * vol * 0.5));
-        const nearSup = snapIdxTick(Math.max(1, nowP - step));
-        const nearRes = snapIdxTick(nowP + step);
-
-        const waveD = dir === "bull"
-          ? snapIdxTick(low + Math.max(1, Math.round(range * 1.272)))
-          : snapIdxTick(Math.max(1, high - Math.max(1, Math.round(range * 1.272))));
-
-        document.getElementById("exclusiveSrStrip").innerHTML = `
-          <div class="p-2.5 rounded-xl bg-yellow-400/10 border border-yellow-400/60">
-            <div class="flex items-center justify-between text-[10px] font-bold text-yellow-300">
-              <span>SUPPORT ${tfName} (KUNING)</span>
-              <span>S1</span>
-            </div>
-            <div class="text-sm font-extrabold text-yellow-300 mt-0.5">Rp ${nearSup.toLocaleString("id-ID")}</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/60">
-            <div class="flex items-center justify-between text-[10px] font-bold text-rose-400">
-              <span>RESISTANCE ${tfName} (MERAH)</span>
-              <span>R1</span>
-            </div>
-            <div class="text-sm font-extrabold text-rose-400 mt-0.5">Rp ${nearRes.toLocaleString("id-ID")}</div>
-          </div>
-        `;
-
-        document.getElementById("structureOutput").innerHTML = `
-          <div class="p-2.5 rounded-xl bg-yellow-400/10 border border-yellow-400/50">
-            <div class="text-[11px] font-semibold text-yellow-300">Support Terdekat (${tfName})</div>
-            <div class="font-bold text-white mt-0.5">Rp ${nearSup.toLocaleString("id-ID")}</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/50">
-            <div class="text-[11px] font-semibold text-rose-400">Resistance Terdekat (${tfName})</div>
-            <div class="font-bold text-white mt-0.5">Rp ${nearRes.toLocaleString("id-ID")}</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-bgSoft border border-line">
-            <div class="text-[11px] text-amber-300">Golden Fib (50% - 61.8%)</div>
-            <div class="font-bold text-white mt-0.5">Rp ${fib618.toLocaleString("id-ID")} - ${fib50.toLocaleString("id-ID")}</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-bgSoft border border-line">
-            <div class="text-[11px] text-sky-400">Target Wave D (XABC)</div>
-            <div class="font-bold text-white mt-0.5">Rp ${waveD.toLocaleString("id-ID")}</div>
-          </div>
-        `;
-
-        drawWaveCanvas({ tfName, x, a, nowP, nearSup, nearRes, fib618, waveD });
-      }
-
-      /* High-DPI Wave XABC & Support/Resistance canvas renderer */
-      function drawWaveCanvas(d) {
-        const canvas = document.getElementById("waveCanvas");
-        if (!canvas) return;
-        const dpr = window.devicePixelRatio || 1;
-        const rect = canvas.getBoundingClientRect();
-        const w = rect.width || 300;
-        const h = rect.height || 200;
-        canvas.width = Math.max(280, Math.round(w * dpr));
-        canvas.height = Math.max(180, Math.round(h * dpr));
-        const ctx = canvas.getContext("2d");
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-
-        const allVals = [d.x, d.a, d.nowP, d.nearSup, d.nearRes, d.waveD];
-        const minP = Math.min(...allVals) * 0.96;
-        const maxP = Math.max(...allVals) * 1.04;
-        const span = Math.max(1, maxP - minP);
-        const toY = (val) => h - 22 - ((val - minP) / span) * (h - 44);
-
-        const yRes = toY(d.nearRes);
-        ctx.fillStyle = "rgba(244, 63, 94, 0.16)";
-        ctx.fillRect(10, yRes - 8, w - 20, 16);
-        ctx.strokeStyle = "#f43f5e";
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(10, yRes);
-        ctx.lineTo(w - 10, yRes);
-        ctx.stroke();
-
-        const ySup = toY(d.nearSup);
-        ctx.fillStyle = "rgba(250, 204, 21, 0.16)";
-        ctx.fillRect(10, ySup - 8, w - 20, 16);
-        ctx.strokeStyle = "#facc15";
-        ctx.beginPath();
-        ctx.moveTo(10, ySup);
-        ctx.lineTo(w - 10, ySup);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.font = "bold 10px sans-serif";
-        ctx.fillStyle = "#fda4af";
-        ctx.fillText(`RESIST ${d.tfName} · Rp ${d.nearRes.toLocaleString("id-ID")}`, 14, Math.max(14, yRes - 11));
-        ctx.fillStyle = "#fde047";
-        ctx.fillText(`SUPPORT ${d.tfName} · Rp ${d.nearSup.toLocaleString("id-ID")}`, 14, Math.min(h - 6, ySup + 18));
-
-        const pts = [
-          { lbl: "X", x: w * 0.12, y: toY(d.x) },
-          { lbl: "A", x: w * 0.34, y: toY(d.a) },
-          { lbl: "B", x: w * 0.54, y: toY(d.fib618) },
-          { lbl: "C", x: w * 0.72, y: toY(d.nowP) },
-          { lbl: "D", x: w * 0.90, y: toY(d.waveD) }
-        ];
-
-        ctx.strokeStyle = "#a855f7";
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        pts.slice(0, 4).forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-        ctx.stroke();
-
-        ctx.strokeStyle = "#38bdf8";
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(pts[3].x, pts[3].y);
-        ctx.lineTo(pts[4].x, pts[4].y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        pts.forEach((p, i) => {
-          ctx.fillStyle = i === 4 ? "#38bdf8" : "#f8fafc";
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.font = "bold 11px sans-serif";
-          ctx.fillText(p.lbl, p.x - 4, p.y - 8);
+      /* ==================== NAVIGATION & SYMBOL ACTIONS ==================== */
+      function setActiveTab(tabName) {
+        document.querySelectorAll(".workspace-tab").forEach(sec => {
+          sec.classList.toggle("hidden", sec.id !== `tab-${tabName}`);
         });
+        document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+          const isTarget = btn.getAttribute("data-tab-nav") === tabName;
+          btn.classList.toggle("text-skyAcc", isTarget);
+          btn.classList.toggle("font-extrabold", isTarget);
+          btn.classList.toggle("text-slate-400", !isTarget);
+          btn.classList.toggle("font-semibold", !isTarget);
+        });
+        if (tabName === "chart") {
+          renderRealCandlestickChart(false);
+          requestAnimationFrame(renderSrPivotCanvas);
+        } else if (tabName === "bandar") {
+          renderBandarTab();
+        } else if (tabName === "funda") {
+          renderFundaTab();
+        }
       }
 
-      /* Jumbo Lot Broker Summary filter */
-      function renderBrokerSummary() {
-        const m = getMeta(currentSymbol);
-        const p = m.price;
-        const mult = brokerTf === "1M" ? 8 : brokerTf === "1W" ? 3 : 1;
-        const scaleLowPrice = p < 100 ? 12 : 1;
-
-        const rawBuyers = [
-          { code: "BK", type: "Asing", lots: Math.round(48500 * mult * scaleLowPrice), avg: p },
-          { code: "AK", type: "Asing", lots: Math.round(34200 * mult * scaleLowPrice), avg: snapIdxTick(Math.max(1, p - (p < 200 ? 1 : Math.round(p * 0.004)))) },
-          { code: "ZP", type: "Asing", lots: Math.round(21800 * mult * scaleLowPrice), avg: p },
-          { code: "CC", type: "Institusi", lots: Math.round(14600 * mult * scaleLowPrice), avg: snapIdxTick(p + (p < 200 ? 1 : Math.round(p * 0.003))) },
-          { code: "YU", type: "Asing", lots: Math.round(7400 * mult * scaleLowPrice), avg: p },
-          { code: "YP", type: "Ritel", lots: 1200, avg: p }
-        ];
-
-        const rawSellers = [
-          { code: "RX", type: "Asing", lots: Math.round(31500 * mult * scaleLowPrice), avg: p },
-          { code: "DP", type: "Institusi", lots: Math.round(22400 * mult * scaleLowPrice), avg: snapIdxTick(p + (p < 200 ? 1 : Math.round(p * 0.003))) },
-          { code: "KZ", type: "Asing", lots: Math.round(15800 * mult * scaleLowPrice), avg: p },
-          { code: "OD", type: "Institusi", lots: Math.round(11200 * mult * scaleLowPrice), avg: snapIdxTick(Math.max(1, p - (p < 200 ? 1 : Math.round(p * 0.004)))) },
-          { code: "NI", type: "Institusi", lots: Math.round(6300 * mult * scaleLowPrice), avg: p },
-          { code: "XL", type: "Ritel", lots: 950, avg: p }
-        ];
-
-        const jumboBuyers = rawBuyers.filter(b => b.lots >= jumboMinLot);
-        const jumboSellers = rawSellers.filter(s => s.lots >= jumboMinLot);
-
-        document.getElementById("brokerFlowSummary").textContent =
-          `Periode ${brokerTf} · Filter ≥ ${jumboMinLot.toLocaleString("id-ID")} Lot · AVG Rp ${p.toLocaleString("id-ID")}`;
-
-        document.getElementById("topBuyersList").innerHTML = jumboBuyers.length
-          ? jumboBuyers.map(b => `
-              <div class="flex items-center justify-between py-1 border-b border-line/60 last:border-0">
-                <div><span class="font-bold text-white">${b.code}</span> <span class="text-[10px] text-amber-300">${b.type}</span></div>
-                <div class="text-right">
-                  <div class="font-bold text-emerald-400">${(b.lots / 1000).toFixed(1)}K lot</div>
-                  <div class="text-[10px] text-slate-400">@${b.avg.toLocaleString("id-ID")}</div>
-                </div>
-              </div>
-            `).join("")
-          : '<div class="text-[11px] text-slate-400 py-2">Tidak ada pembelian ≥ batas lot jumbo ini.</div>';
-
-        document.getElementById("topSellersList").innerHTML = jumboSellers.length
-          ? jumboSellers.map(s => `
-              <div class="flex items-center justify-between py-1 border-b border-line/60 last:border-0">
-                <div><span class="font-bold text-white">${s.code}</span> <span class="text-[10px] text-amber-300">${s.type}</span></div>
-                <div class="text-right">
-                  <div class="font-bold text-rose-400">${(s.lots / 1000).toFixed(1)}K lot</div>
-                  <div class="text-[10px] text-slate-400">@${s.avg.toLocaleString("id-ID")}</div>
-                </div>
-              </div>
-            `).join("")
-          : '<div class="text-[11px] text-slate-400 py-2">Tidak ada penjualan ≥ batas lot jumbo ini.</div>';
-      }
-
-      /* Position sizing with max 2% capital risk per trade */
-      function calculateLot() {
-        const cap = Math.max(0, Number(document.getElementById("calcCapital").value) || 0);
-        const entry = Math.max(1, Number(document.getElementById("calcEntry").value) || 1);
-        const sl = Math.max(1, Number(document.getElementById("calcSL").value) || 1);
-        const maxLotByModal = Math.floor(cap / (entry * 100));
-        const riskPerShare = Math.abs(entry - sl);
-        const maxRiskRp = Math.round(cap * 0.02);
-        const lotByRisk = riskPerShare > 0 ? Math.floor(maxRiskRp / (riskPerShare * 100)) : maxLotByModal;
-        const safeLot = Math.max(0, Math.min(maxLotByModal, lotByRisk || maxLotByModal));
-
-        document.getElementById("calcResult").innerHTML = `
-          <div>
-            <div class="text-slate-400">Rekomendasi Lot (Risk ≤2%)</div>
-            <div class="text-sm font-bold text-accent">${safeLot.toLocaleString("id-ID")} Lot</div>
-          </div>
-          <div class="text-right">
-            <div class="text-slate-400">Estimasi Nilai</div>
-            <div class="text-sm font-bold text-white">Rp ${(safeLot * entry * 100).toLocaleString("id-ID")}</div>
-          </div>
-        `;
-      }
-
-      function renderDividen() {
-        document.getElementById("dividenList").innerHTML = Object.keys(STOCK_META).map(s => {
-          const d = getMeta(s);
-          const yld = d.price > 0 ? ((d.divLot / (d.price * 100)) * 100).toFixed(2) : "0.00";
-          return `
-            <div class="flex items-center justify-between p-3 rounded-xl bg-bgSoft border border-line text-xs">
-              <div>
-                <div class="font-bold text-white">${s}</div>
-                <div class="text-[11px] text-slate-400">Acuan Harga: Rp ${d.price.toLocaleString("id-ID")}</div>
-              </div>
-              <div class="text-right">
-                <div class="font-bold text-emerald-400">Rp ${d.divLot.toLocaleString("id-ID")} / lot</div>
-                <div class="text-[11px] text-accent">Yield ~${yld}%</div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      function renderFundamental() {
-        const d = getMeta(currentSymbol);
-        const yld = d.price > 0 ? ((d.divLot / (d.price * 100)) * 100).toFixed(2) : "0.00";
-        document.getElementById("fundamTitle").textContent = `${currentSymbol} · ${d.name}`;
-        document.getElementById("fundamScoreBanner").innerHTML = `
-          <div>
-            <div class="text-[11px] text-slate-400">${d.sector} · Market Cap ${d.mcap}</div>
-            <div class="text-xs font-bold text-amber-300 mt-0.5">${d.valBadge} · Harga Rp ${d.price.toLocaleString("id-ID")}</div>
-          </div>
-          <div class="text-right">
-            <div class="text-[10px] text-slate-400">Skor Fundamental</div>
-            <div class="text-base font-extrabold text-emerald-400">${d.score}/100</div>
-          </div>
-        `;
-        document.getElementById("fundamBox").innerHTML = `
-          <div class="p-3 rounded-xl bg-bgSoft border border-line"><div class="text-slate-400">PER</div><div class="text-sm font-bold text-white mt-0.5">${d.per}</div></div>
-          <div class="p-3 rounded-xl bg-bgSoft border border-line"><div class="text-slate-400">PBV</div><div class="text-sm font-bold text-white mt-0.5">${d.pbv}</div></div>
-          <div class="p-3 rounded-xl bg-bgSoft border border-line"><div class="text-slate-400">ROE</div><div class="text-sm font-bold text-emerald-400 mt-0.5">${d.roe}</div></div>
-          <div class="p-3 rounded-xl bg-bgSoft border border-line"><div class="text-slate-400">NPM</div><div class="text-sm font-bold text-white mt-0.5">${d.npm}</div></div>
-          <div class="p-3 rounded-xl bg-bgSoft border border-line"><div class="text-slate-400">DER</div><div class="text-sm font-bold text-white mt-0.5">${d.der}</div></div>
-          <div class="p-3 rounded-xl bg-bgSoft border border-line"><div class="text-slate-400">EPS</div><div class="text-sm font-bold text-white mt-0.5">Rp ${d.eps}</div></div>
-          <div class="p-3 rounded-xl bg-bgSoft border border-line"><div class="text-slate-400">Est. Div Yield</div><div class="text-sm font-bold text-accent mt-0.5">${yld}%</div></div>
-          <div class="p-3 rounded-xl bg-bgSoft border border-line"><div class="text-slate-400">Pertumbuhan YoY</div><div class="text-sm font-bold text-emerald-400 mt-0.5">${d.yoy}</div></div>
-        `;
-      }
-
-      function updateWatchButton() {
-        const btn = document.getElementById("toggleWatchBtn");
-        if (!btn) return;
-        btn.textContent = watchlist.includes(currentSymbol) ? "★ Dipantau" : "+ Pantau";
-        renderWatchlist();
-      }
-
-      function renderWatchlist() {
-        const box = document.getElementById("watchlistBox");
-        if (!box) return;
-        if (!watchlist.length) {
-          box.innerHTML = '<div class="text-slate-400">Belum ada emiten yang dipantau.</div>';
+      function selectTicker(rawSym) {
+        const clean = String(rawSym || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
+        if (!clean || clean.length < 2) {
+          showNotice("Masukkan kode emiten IDX yang valid (contoh: BBCA, BBRI, BMRI, GOTO).");
           return;
         }
-        box.innerHTML = watchlist.map(s => {
-          const d = getMeta(s);
-          return `
-            <div class="flex items-center justify-between p-3 rounded-xl bg-bgSoft border border-line">
-              <button data-pick="${s}" class="text-left font-bold text-white cursor-pointer">${s} <span class="text-slate-400 font-normal">· Rp ${d.price.toLocaleString("id-ID")}</span></button>
-              <button data-remove="${s}" class="text-rose-400 text-[11px] font-semibold cursor-pointer">Hapus</button>
-            </div>
-          `;
-        }).join("");
+        currentSymbol = clean;
+        const searchInput = document.getElementById("tickerSearchInput");
+        if (searchInput) searchInput.value = clean;
+
+        renderRealCandlestickChart(true);
+        renderAnalyticsAndTabs();
       }
 
-      function switchTab(tabName) {
-        refreshSessionBanner();
-        if (!activeSession) return;
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
-        const target = document.getElementById("tab-" + tabName);
-        if (target) target.classList.remove("hidden");
-        document.querySelectorAll(".nav-btn").forEach(b => {
-          const active = b.dataset.tab === tabName;
-          b.classList.toggle("text-accent", active);
-          b.classList.toggle("font-semibold", active);
-          b.classList.toggle("text-slate-400", !active);
-        });
-        if (tabName === "radar") {
-          renderLiveScreener(false);
-        } else if (tabName === "fundam") {
-          renderFundamental();
-          renderFinancialsWidget(false);
-        } else if (tabName === "chart") {
-          calculateStructure();
+      /* ==================== AUTHENTICATION & PERSISTENT AUTO-LOGIN ==================== */
+      function switchAuthMode(mode) {
+        authMode = mode;
+        const btnTrial = document.getElementById("btnModeTrial");
+        const btnPerm = document.getElementById("btnModePerm");
+        const permGroup = document.getElementById("permUserGroup");
+        const passLabel = document.getElementById("authPassLabel");
+        const slotInfoBar = document.getElementById("trialSlotInfoBar");
+        const feedback = document.getElementById("authFeedback");
+
+        feedback.classList.add("hidden");
+        document.getElementById("authPassword").value = "";
+
+        if (mode === "trial") {
+          btnTrial.className = "py-2 rounded-lg bg-supYellow text-slate-950 font-bold text-xs transition cursor-pointer";
+          btnPerm.className = "py-2 rounded-lg text-slate-300 font-semibold text-xs transition cursor-pointer";
+          permGroup.classList.add("hidden");
+          passLabel.textContent = "Kode Akses Trial";
+          slotInfoBar.classList.remove("hidden");
+          document.getElementById("deviceIdLabel").textContent = `ID Perangkat: ${getPersistentDeviceId()}`;
+        } else {
+          btnPerm.className = "py-2 rounded-lg bg-skyAcc text-slate-950 font-bold text-xs transition cursor-pointer";
+          btnTrial.className = "py-2 rounded-lg text-slate-300 font-semibold text-xs transition cursor-pointer";
+          permGroup.classList.remove("hidden");
+          passLabel.textContent = "Password";
+          slotInfoBar.classList.add("hidden");
         }
       }
 
-      /* Event listeners */
-      document.getElementById("closeInfoModalBtn").addEventListener("click", function () {
-        document.getElementById("infoModal").classList.add("hidden");
-      });
+      function showAuthError(msg) {
+        const feedback = document.getElementById("authFeedback");
+        feedback.textContent = msg;
+        feedback.className = "text-xs px-3 py-2 rounded-xl border bg-bearRed/15 border-bearRed/50 text-rose-200";
+        feedback.classList.remove("hidden");
+      }
 
-      document.getElementById("modeTrialBtn").addEventListener("click", () => setLoginMode("trial"));
-      document.getElementById("modePermBtn").addEventListener("click", () => setLoginMode("permanent"));
+      function enterWorkspace(sessionObj) {
+        activeSession = sessionObj;
+        writeJsonStorage(KEY_SESSION, sessionObj);
 
-      document.getElementById("toggleDailyCodesBtn").addEventListener("click", function () {
-        const panel = document.getElementById("dailyCodesPanel");
-        panel.classList.toggle("hidden");
-        renderDailyTrialInfo();
-      });
+        /* Role-based DOM control: Trial users NEVER receive the 3-codes admin button or modal */
+        syncRoleBasedTrialCodeUi();
 
-      document.getElementById("resetTrialSlotBtn").addEventListener("click", function () {
-        clearTrialSlot();
-        renderDailyTrialInfo();
-        const errEl = document.getElementById("loginErr");
-        errEl.className = "text-xs text-emerald-400";
-        errEl.textContent = "Slot pengguna Trial telah direset.";
-        errEl.classList.remove("hidden");
-      });
+        document.getElementById("authScreen").classList.add("hidden");
+        document.getElementById("mainWorkspace").classList.remove("hidden");
 
-      document.getElementById("loginForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        const u = document.getElementById("loginUser").value.trim();
-        const p = document.getElementById("loginPass").value.trim();
-        const errEl = document.getElementById("loginErr");
-        errEl.className = "text-xs text-rose-400";
+        updateLiveClocks();
+        if (clockTimer) clearInterval(clockTimer);
+        clockTimer = setInterval(updateLiveClocks, 1000);
 
-        if (loginMode === "permanent") {
-          if (u === PERM_USER && p === PERM_PASS) {
-            errEl.classList.add("hidden");
-            enterDashboard({ mode: "permanent", username: u });
-          } else {
-            errEl.textContent = "Akses Permanen ditolak. Periksa nama pengguna dan password permanen.";
-            errEl.classList.remove("hidden");
+        setActiveTab("chart");
+        renderRealCandlestickChart(true);
+        renderAnalyticsAndTabs();
+      }
+
+      function updateLiveClocks() {
+        const wibEl = document.getElementById("wibClockPill");
+        if (wibEl) wibEl.textContent = getWibTimeString();
+
+        const bannerEl = document.getElementById("sessionBannerText");
+        if (!bannerEl || !activeSession) return;
+
+        if (activeSession.mode === "permanent") {
+          bannerEl.innerHTML = `<span class="text-bullGreen font-bold">Akses Permanen</span>`;
+        } else {
+          const rem = activeSession.expiresAt - Date.now();
+          if (rem <= 0) {
+            logoutSession("Masa aktif Trial 24 jam telah berakhir. Silakan login kembali.");
+            return;
           }
-          return;
+          bannerEl.innerHTML = `<span class="text-supYellow font-bold">Trial Slot ${activeSession.slot || 1}</span> · Sisa ${formatRemainingMs(rem)}`;
         }
+      }
 
-        /* Trial mode: password-only against 5 daily WIB passwords, 24-hour expiry, 1 active user lock */
-        const dailyCodes = generateDailyTrialPasswords(getWibDateKey());
-        if (!dailyCodes.includes(p)) {
-          errEl.textContent = "Password Trial tidak sesuai dengan 5 password harian hari ini.";
-          errEl.classList.remove("hidden");
-          return;
-        }
-
-        const existingSlot = getTrialSlot();
-        const myDevice = getDeviceId();
-        if (existingSlot && existingSlot.deviceId !== myDevice) {
-          errEl.textContent = `Akses Trial sedang dipakai 1 pengguna aktif (${existingSlot.username}). Hanya 1 orang yang dapat memakai Trial.`;
-          errEl.classList.remove("hidden");
-          return;
-        }
-
-        const trialUser = existingSlot ? existingSlot.username : `Trial-${p}`;
-        const nowTs = Date.now();
-        const expiresAt = existingSlot ? existingSlot.expiresAt : (nowTs + TRIAL_DURATION_MS);
-        const slotPayload = {
-          username: trialUser,
-          deviceId: myDevice,
-          createdAt: existingSlot ? existingSlot.createdAt : nowTs,
-          expiresAt: expiresAt
-        };
-        saveTrialSlot(slotPayload);
-        errEl.classList.add("hidden");
-        enterDashboard({ mode: "trial", username: trialUser, expiresAt: expiresAt });
-      });
-
-      document.getElementById("logoutBtn").addEventListener("click", function () {
+      function logoutSession(reasonMsg) {
         activeSession = null;
+        syncRoleBasedTrialCodeUi();
         try {
-          sessionStorage.removeItem(TRIAL_SESSION_KEY);
-        } catch (err) {}
-        document.getElementById("loginUser").value = "";
-        document.getElementById("loginPass").value = "";
-        document.getElementById("appShell").classList.add("hidden");
-        document.getElementById("loginScreen").classList.remove("hidden");
-        setLoginMode(loginMode);
-      });
+          localStorage.removeItem(KEY_SESSION);
+        } catch (_) {}
+        if (clockTimer) clearInterval(clockTimer);
 
-      function handleSymbolChange(nextSym) {
-        currentSymbol = nextSym;
-        renderTradingView();
-        syncAllFromCurrentPrice();
-        if (!document.getElementById("tab-fundam").classList.contains("hidden")) {
-          renderFinancialsWidget(true);
-        }
+        document.getElementById("mainWorkspace").classList.add("hidden");
+        document.getElementById("authScreen").classList.remove("hidden");
+        switchAuthMode("trial");
+        if (reasonMsg) showAuthError(reasonMsg);
       }
 
-      document.getElementById("symbolSelect").addEventListener("change", function (e) {
-        handleSymbolChange(e.target.value);
-      });
+      /* ==================== SPLASH SCREEN BOOT SEQUENCE (2.2s AUTOMATIC) ==================== */
+      function runSplashSequence() {
+        const splash = document.getElementById("splashScreen");
+        const bar = document.getElementById("splashProgressBar");
+        const txt = document.getElementById("splashProgressText");
+        const durationMs = 2200;
+        const startTs = performance.now();
 
-      document.getElementById("fundamSymbolSelect").addEventListener("change", function (e) {
-        handleSymbolChange(e.target.value);
-      });
+        function step(now) {
+          const pct = Math.min(100, Math.round(((now - startTs) / durationMs) * 100));
+          if (bar) bar.style.width = `${pct}%`;
+          if (txt) txt.textContent = `Initializing Terminal... ${pct}%`;
 
-      document.getElementById("jumpToChartBtn").addEventListener("click", function () {
-        switchTab("chart");
-      });
+          if (pct < 100) {
+            requestAnimationFrame(step);
+          } else {
+            splash.classList.add("hidden");
+            const existingSession = readJsonStorage(KEY_SESSION, null);
+            const currentDevice = getPersistentDeviceId();
 
-      function applyManualLivePrice() {
-        const raw = Number(document.getElementById("livePriceSync").value);
-        if (raw >= 1) {
-          customPrices[currentSymbol] = snapIdxTick(raw);
-          syncAllFromCurrentPrice();
-          renderDividen();
-        }
-      }
-
-      document.getElementById("stepDownTickBtn").addEventListener("click", function () {
-        const currentVal = Number(document.getElementById("livePriceSync").value) || getMeta(currentSymbol).price;
-        customPrices[currentSymbol] = stepIdxPrice(currentVal, -1);
-        syncAllFromCurrentPrice();
-        renderDividen();
-      });
-
-      document.getElementById("stepUpTickBtn").addEventListener("click", function () {
-        const currentVal = Number(document.getElementById("livePriceSync").value) || getMeta(currentSymbol).price;
-        customPrices[currentSymbol] = stepIdxPrice(currentVal, 1);
-        syncAllFromCurrentPrice();
-        renderDividen();
-      });
-
-      document.getElementById("syncPriceBtn").addEventListener("click", applyManualLivePrice);
-      document.getElementById("livePriceSync").addEventListener("change", applyManualLivePrice);
-
-      document.getElementById("reloadRadarBtn").addEventListener("click", function () {
-        renderLiveScreener(true);
-      });
-
-      document.querySelectorAll(".tf-btn").forEach(btn => {
-        btn.addEventListener("click", function () {
-          currentTf = btn.dataset.tf;
-          document.querySelectorAll(".tf-btn").forEach(b => {
-            b.className = "tf-btn py-1.5 rounded-lg bg-bgSoft border border-line text-[11px] font-semibold text-slate-300 cursor-pointer";
-          });
-          btn.className = "tf-btn py-1.5 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-bold cursor-pointer";
-          renderTradingView();
-          applyTimeframeLevel();
-        });
-      });
-
-      document.querySelectorAll(".btf-btn").forEach(btn => {
-        btn.addEventListener("click", function () {
-          brokerTf = btn.dataset.btf;
-          document.querySelectorAll(".btf-btn").forEach(b => {
-            b.className = "btf-btn px-2 py-1 rounded-lg bg-bgSoft border border-line text-[11px] text-slate-300 cursor-pointer";
-          });
-          btn.className = "btf-btn px-2 py-1 rounded-lg bg-sky-500 text-slate-950 text-[11px] font-bold cursor-pointer";
-          renderBrokerSummary();
-        });
-      });
-
-      document.getElementById("jumboMinSelect").addEventListener("change", function (e) {
-        jumboMinLot = Number(e.target.value) || 10000;
-        renderBrokerSummary();
-      });
-
-      ["inpX", "inpA", "inpNow"].forEach(id => {
-        document.getElementById(id).addEventListener("input", calculateStructure);
-      });
-      document.getElementById("waveDirSelect").addEventListener("change", calculateStructure);
-
-      ["calcCapital", "calcEntry", "calcSL"].forEach(id => {
-        document.getElementById(id).addEventListener("input", calculateLot);
-      });
-
-      document.getElementById("toggleWatchBtn").addEventListener("click", function () {
-        if (watchlist.includes(currentSymbol)) {
-          watchlist = watchlist.filter(x => x !== currentSymbol);
-        } else {
-          watchlist.unshift(currentSymbol);
-        }
-        updateWatchButton();
-      });
-
-      document.addEventListener("click", function (e) {
-        const navBtn = e.target.closest(".nav-btn");
-        if (navBtn) { switchTab(navBtn.dataset.tab); return; }
-        const pickBtn = e.target.closest("[data-pick]");
-        if (pickBtn) {
-          currentSymbol = pickBtn.dataset.pick;
-          switchTab("chart");
-          renderTradingView();
-          syncAllFromCurrentPrice();
-          return;
-        }
-        const remBtn = e.target.closest("[data-remove]");
-        if (remBtn) {
-          watchlist = watchlist.filter(x => x !== remBtn.dataset.remove);
-          renderWatchlist();
-          updateWatchButton();
-        }
-      });
-
-      window.addEventListener("beforeinstallprompt", function (e) {
-        e.preventDefault();
-        deferredPrompt = e;
-      });
-
-      document.getElementById("installBtn").addEventListener("click", async function () {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          await deferredPrompt.userChoice;
-          deferredPrompt = null;
-        } else {
-          showNotice("Buka menu browser (⋮) lalu pilih 'Tambahkan ke layar utama' atau 'Instal aplikasi'.");
-        }
-      });
-
-      window.addEventListener("resize", function () {
-        if (!document.getElementById("tab-chart").classList.contains("hidden")) {
-          calculateStructure();
-        }
-      });
-
-      /* Initialize logo fallback, session state, and market status */
-      setupLogoFallback("loginBrandLogo", "loginFallbackSvg");
-      setupLogoFallback("headerBrandLogo", "headerFallbackSvg");
-
-      try {
-        const savedSess = JSON.parse(sessionStorage.getItem(TRIAL_SESSION_KEY) || "null");
-        if (savedSess) {
-          if (savedSess.mode === "trial") {
-            const slot = getTrialSlot();
-            if (slot && slot.deviceId === getDeviceId() && Date.now() <= slot.expiresAt) {
-              enterDashboard(savedSess);
+            /* Persistent Auto-Login: Bypass login screen completely until session expires */
+            if (
+              existingSession &&
+              (existingSession.mode === "permanent" ||
+                (existingSession.expiresAt > Date.now() && existingSession.deviceId === currentDevice))
+            ) {
+              enterWorkspace(existingSession);
             } else {
-              sessionStorage.removeItem(TRIAL_SESSION_KEY);
+              try {
+                localStorage.removeItem(KEY_SESSION);
+              } catch (_) {}
+              document.getElementById("authScreen").classList.remove("hidden");
+              switchAuthMode("trial");
             }
-          } else if (savedSess.mode === "permanent") {
-            enterDashboard(savedSess);
           }
         }
-      } catch (err) {}
+        requestAnimationFrame(step);
+      }
 
-      setLoginMode("trial");
-      updateMarketClock();
-      setInterval(updateMarketClock, 30000);
+      /* ==================== EVENT LISTENERS ==================== */
+      document.getElementById("btnModeTrial").addEventListener("click", () => switchAuthMode("trial"));
+      document.getElementById("btnModePerm").addEventListener("click", () => switchAuthMode("permanent"));
+
+      document.getElementById("authForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const passVal = document.getElementById("authPassword").value.trim();
+
+        if (authMode === "permanent") {
+          const userVal = document.getElementById("authUsername").value.trim().toLowerCase();
+          if (userVal === PERM_USER_HASH && passVal === PERM_PASS_HASH) {
+            enterWorkspace({
+              mode: "permanent",
+              deviceId: getPersistentDeviceId(),
+              createdAt: Date.now()
+            });
+          } else {
+            showAuthError("Username atau password tidak sesuai.");
+          }
+          return;
+        }
+
+        const todayKey = getWibDateKey();
+        const dailyCodes = generateThreeDailyTrialCodes(todayKey);
+        const upperCode = passVal.toUpperCase();
+        const matchedSlot = dailyCodes.find(item => item.code === upperCode);
+
+        if (!matchedSlot) {
+          showAuthError("Kode akses Trial tidak valid untuk tanggal WIB hari ini.");
+          return;
+        }
+
+        const ledger = getSlotLedgerForToday();
+        const deviceId = getPersistentDeviceId();
+        const existingLock = ledger.locks[upperCode];
+
+        /* Enforce strict 1-code = 1-user/device lock */
+        if (existingLock && existingLock.expiresAt > Date.now() && existingLock.deviceId !== deviceId) {
+          showAuthError("Kode Trial ini sudah digunakan oleh 1 perangkat lain.");
+          return;
+        }
+
+        const expiresAt = existingLock && existingLock.expiresAt > Date.now()
+          ? existingLock.expiresAt
+          : Date.now() + TRIAL_DURATION_MS;
+
+        ledger.locks[upperCode] = {
+          deviceId,
+          slot: matchedSlot.slot,
+          expiresAt
+        };
+        writeJsonStorage(KEY_TRIAL_SLOTS, ledger);
+
+        enterWorkspace({
+          mode: "trial",
+          slot: matchedSlot.slot,
+          code: upperCode,
+          deviceId,
+          expiresAt
+        });
+      });
+
+      document.getElementById("btnLogout").addEventListener("click", () => logoutSession(""));
+      document.getElementById("btnDismissNotice").addEventListener("click", () => {
+        document.getElementById("noticeDialog").classList.add("hidden");
+      });
+
+      document.getElementById("btnSelectTicker").addEventListener("click", () => {
+        selectTicker(document.getElementById("tickerSearchInput").value);
+      });
+
+      document.getElementById("tickerSearchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          selectTicker(e.target.value);
+        }
+      });
+
+      document.getElementById("watchlistChipsBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-watch-sym]");
+        if (btn) selectTicker(btn.getAttribute("data-watch-sym"));
+      });
+
+      document.getElementById("timeframeBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tf]");
+        if (!btn) return;
+        currentTf = normalizeTfKey(btn.getAttribute("data-tf"));
+        document.querySelectorAll(".tf-pill").forEach(pill => {
+          const active = pill === btn;
+          pill.className = active
+            ? "tf-pill py-1.5 rounded-lg bg-skyAcc text-slate-950 text-[11px] font-extrabold cursor-pointer"
+            : "tf-pill py-1.5 rounded-lg bg-bgMain border border-borderSub text-slate-300 text-[11px] font-semibold cursor-pointer";
+        });
+        renderRealCandlestickChart(true);
+        renderChartSection();
+      });
+
+      document.getElementById("btnRefreshSrPivot").addEventListener("click", () => {
+        loadAndDrawSupportResistance();
+      });
+
+      document.getElementById("btnUseSupportPrice").addEventListener("click", () => {
+        if (activeSupportPrice > 0) {
+          document.getElementById("quickTickPriceInput").value = activeSupportPrice;
+          updateQuickTickHelper();
+        }
+      });
+
+      document.getElementById("btnUseResistancePrice").addEventListener("click", () => {
+        if (activeResistancePrice > 0) {
+          document.getElementById("quickTickPriceInput").value = activeResistancePrice;
+          updateQuickTickHelper();
+        }
+      });
+
+      document.getElementById("quickTickPriceInput").addEventListener("input", updateQuickTickHelper);
+
+      document.getElementById("btnQuickMinusTick").addEventListener("click", () => {
+        const inputEl = document.getElementById("quickTickPriceInput");
+        const val = Number(inputEl.value);
+        if (!Number.isFinite(val) || val < 1) {
+          showNotice("Masukkan angka harga terlebih dahulu.");
+          return;
+        }
+        inputEl.value = shiftBeiTicks(val, -1);
+        updateQuickTickHelper();
+      });
+
+      document.getElementById("btnQuickPlusTick").addEventListener("click", () => {
+        const inputEl = document.getElementById("quickTickPriceInput");
+        const val = Number(inputEl.value);
+        if (!Number.isFinite(val) || val < 1) {
+          showNotice("Masukkan angka harga terlebih dahulu.");
+          return;
+        }
+        inputEl.value = shiftBeiTicks(val, 1);
+        updateQuickTickHelper();
+      });
+
+      document.getElementById("btnOpenCalcFromChart").addEventListener("click", () => {
+        const quickVal = Number(document.getElementById("quickTickPriceInput").value);
+        if (Number.isFinite(quickVal) && quickVal >= 1) {
+          document.getElementById("calcEntryPriceInput").value = snapToBeiTick(quickVal);
+        } else if (activeSupportPrice > 0) {
+          document.getElementById("calcEntryPriceInput").value = activeSupportPrice;
+        }
+        renderCalcTab();
+        setActiveTab("calc");
+      });
+
+      document.getElementById("radarTableBody").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-radar-open]");
+        if (!btn) return;
+        selectTicker(btn.getAttribute("data-radar-open"));
+        setActiveTab("chart");
+      });
+
+      /* Broker Pembelian & Penjualan Form Submit & Reset */
+      document.getElementById("brokerEntryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const side = document.getElementById("brokerSideSelect").value;
+        const code = document.getElementById("brokerCodeSelect").value;
+        const lot = Math.max(1, Math.round(Number(document.getElementById("brokerLotInput").value) || 0));
+        const valB = Math.max(0.1, Number(document.getElementById("brokerValInput").value) || 0);
+        const avg = Math.max(1, snapToBeiTick(Number(document.getElementById("brokerAvgInput").value) || 1));
+
+        const flow = getBrokerFlowForSymbol(currentSymbol);
+        const targetList = side === "buy" ? flow.buyers : flow.sellers;
+        const existingIdx = targetList.findIndex(item => item.code === code);
+        if (existingIdx >= 0) {
+          targetList[existingIdx] = { code, lot, valB, avg };
+        } else {
+          targetList.push({ code, lot, valB, avg });
+        }
+        targetList.sort((a, b) => b.valB - a.valB);
+        saveBrokerFlowForSymbol(currentSymbol, flow);
+
+        document.getElementById("brokerLotInput").value = "";
+        document.getElementById("brokerValInput").value = "";
+        document.getElementById("brokerAvgInput").value = "";
+        renderBandarTab();
+        showNotice(`Data Broker ${side === "buy" ? "Pembelian" : "Penjualan"} (${code}) untuk ${currentSymbol} berhasil disimpan.`);
+      });
+
+      document.getElementById("btnResetBrokerData").addEventListener("click", () => {
+        const customAll = readJsonStorage(KEY_BROKER_STORE, {});
+        delete customAll[currentSymbol];
+        writeJsonStorage(KEY_BROKER_STORE, customAll);
+        renderBandarTab();
+        showNotice(`Data Broker Summary ${currentSymbol} dikembalikan ke default.`);
+      });
+
+      ["calcCapitalInput", "calcEntryPriceInput", "calcTpTickInput", "calcClTickInput", "avgDownDropTicks", "avgDownAddLots"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", renderCalcTab);
+      });
+
+      document.getElementById("divLotQtyInput").addEventListener("input", renderDividenTab);
+
+      document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => setActiveTab(btn.getAttribute("data-tab-nav")));
+      });
+
+      const srHostEl = document.getElementById("srPivotCanvasHost");
+      if (srHostEl && typeof ResizeObserver !== "undefined") {
+        const srObserver = new ResizeObserver(() => {
+          renderSrPivotCanvas();
+        });
+        srObserver.observe(srHostEl);
+      }
+
+      window.addEventListener("resize", () => {
+        renderSrPivotCanvas();
+      });
+
+      /* ==================== INIT ==================== */
+      runSplashSequence();
     })();
   </script>
 </body>
