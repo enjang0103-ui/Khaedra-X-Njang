@@ -107,7 +107,7 @@
     <span id="splashProgressText" class="text-[10px] font-mono text-skyAcc mt-2">Initializing Terminal... 0%</span>
   </div>
 
-  <!-- ==================== 2. DUAL AUTHENTICATION MODAL (ZERO CREDENTIAL HINTS) ==================== -->
+  <!-- ==================== 2. DUAL AUTHENTICATION SCREEN (NO SAMPLE CREDENTIALS) ==================== -->
   <section id="authScreen" class="hidden min-h-screen w-full bg-bgMain flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-bgCard border border-borderSub rounded-2xl p-6 shadow-2xl space-y-4">
       <div class="flex flex-col items-center text-center">
@@ -134,7 +134,7 @@
       </div>
 
       <form id="authForm" class="space-y-3" autocomplete="off">
-        <!-- Username ONLY in Permanent Mode (Zero credential examples/placeholders) -->
+        <!-- Username ONLY in Permanent Mode (Zero sample credentials or hints) -->
         <div id="permUserGroup" class="hidden">
           <label for="authUsername" class="block text-xs font-medium text-slate-300 mb-1">Username</label>
           <input
@@ -174,7 +174,7 @@
   <!-- ==================== 3. FULL-BLEED 100% VIEWPORT MAIN WORKSPACE ==================== -->
   <div id="mainWorkspace" class="hidden min-h-screen w-full bg-bgMain flex flex-col pb-20">
 
-    <!-- Compact Single-Row Sticky Header (Full Width) -->
+    <!-- Compact Single-Row Sticky Header -->
     <header class="sticky top-0 z-30 w-full bg-bgCard/95 backdrop-blur border-b border-borderSub px-3 sm:px-5 py-2">
       <div class="flex items-center justify-between gap-2 w-full">
         <div class="flex items-center gap-2 min-w-0">
@@ -193,7 +193,7 @@
         </div>
 
         <div id="headerRightActions" class="flex items-center gap-1.5 shrink-0">
-          <!-- Permanent-only admin slot (dynamically injected into DOM ONLY for 'permanent' sessions) -->
+          <!-- Permanent-only admin slot (injected into DOM ONLY for 'permanent' sessions) -->
           <div id="permAdminSlotHost" class="contents"></div>
           <div id="wibClockPill" class="px-2 py-1 rounded-lg bg-bgMain border border-borderSub text-[10px] font-mono text-slate-300">
             --:--:-- WIB
@@ -205,13 +205,13 @@
       </div>
     </header>
 
-    <!-- Full-Bleed Main Viewport (Zero max-width constraint) -->
+    <!-- Full-Bleed Main Viewport -->
     <main class="flex-1 w-full px-2.5 sm:px-5 py-3 space-y-3">
 
       <!-- ==================== TAB 1: CHART ==================== -->
       <section id="tab-chart" class="workspace-tab w-full space-y-3">
 
-        <!-- Scoped Top Search, Watchlist Chips & Timeframe Selector Bar (Visible ONLY in Chart tab) -->
+        <!-- Scoped Top Search, Watchlist Chips & Timeframe Selector Bar -->
         <div id="chartScopedTopControls" class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 space-y-2.5">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
             <div class="lg:col-span-4 flex items-center gap-1.5">
@@ -264,7 +264,7 @@
             <div id="tvMainChartWrapper" class="w-full bg-bgMain relative"></div>
           </div>
 
-          <!-- Strict Pivot-Validated Support & Resistance Visual Strip (Active Worker + Fallback Engine) -->
+          <!-- Dynamic Timeframe-Reactive Pivot Support & Resistance Map -->
           <div class="w-full rounded-xl bg-bgMain border border-borderSub p-2.5 space-y-2">
             <div class="flex items-center justify-between gap-2 text-[10px] flex-wrap">
               <div class="flex items-center gap-2 flex-wrap">
@@ -305,47 +305,44 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
               <div class="text-xs font-extrabold text-white">Cek Cepat Fraksi Tick BEI (-1 / +1 Tick)</div>
-              <div id="beiRuleCaption" class="text-[10px] font-mono text-skyAcc mt-0.5">Klik level Support/Resistance di atas atau isi harga dari TV / Ajaib / Stockbit</div>
+              <div id="beiRuleCaption" class="text-[10px] font-mono text-skyAcc">Klik level Support/Resistance di atas atau isi harga dari TV / Ajaib / Stockbit</div>
             </div>
-            <button id="btnOpenCalcFromChart" type="button" class="px-3 py-1.5 rounded-lg bg-skyAcc/15 border border-skyAcc/40 text-[10px] sm:text-xs font-bold text-skyAcc cursor-pointer">
-              Kirim ke Kalkulator Lot &amp; R:R →
+            <button id="btnOpenCalcFromChart" type="button" class="px-2.5 py-1 rounded-lg bg-skyAcc/15 border border-skyAcc/40 text-[10px] font-bold text-skyAcc hover:bg-skyAcc/25 cursor-pointer">
+              Kirim ke Kalkulator Lot &amp; R:R &rarr;
             </button>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 items-center">
-            <div class="lg:col-span-6 grid grid-cols-12 gap-1.5 items-center">
-              <div class="col-span-6 flex items-center gap-1 px-2.5 py-2 rounded-xl bg-bgMain border border-borderSub">
-                <span class="text-[10px] text-slate-400 shrink-0">Rp</span>
-                <input
-                  id="quickTickPriceInput"
-                  type="number"
-                  min="1"
-                  step="1"
-                  placeholder="Harga eksekusi"
-                  class="w-full bg-transparent text-xs font-extrabold text-white placeholder:text-slate-500 focus:outline-none min-w-0"
-                />
-              </div>
-              <button id="btnQuickMinusTick" type="button" class="col-span-3 py-2 rounded-xl bg-bearRed/15 border border-bearRed/40 text-[11px] font-bold text-rose-300 active:scale-95 cursor-pointer">
-                -1 Tick
-              </button>
-              <button id="btnQuickPlusTick" type="button" class="col-span-3 py-2 rounded-xl bg-bullGreen/15 border border-bullGreen/40 text-[11px] font-bold text-bullGreen active:scale-95 cursor-pointer">
-                +1 Tick
-              </button>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400">Rp</span>
+              <input
+                id="quickTickPriceInput"
+                type="number"
+                min="1"
+                placeholder="Masukkan harga"
+                class="w-full pl-9 pr-3 py-2 rounded-xl bg-bgMain border border-borderSub text-sm font-extrabold text-white placeholder:text-slate-500 focus:outline-none focus:border-skyAcc"
+              />
             </div>
+            <button id="btnQuickMinusTick" type="button" class="px-3.5 py-2 rounded-xl bg-bearRed/15 border border-bearRed/40 text-xs font-extrabold text-rose-300 hover:bg-bearRed/25 cursor-pointer shrink-0">
+              -1 Tick
+            </button>
+            <button id="btnQuickPlusTick" type="button" class="px-3.5 py-2 rounded-xl bg-bullGreen/15 border border-bullGreen/40 text-xs font-extrabold text-bullGreen hover:bg-bullGreen/25 cursor-pointer shrink-0">
+              +1 Tick
+            </button>
+          </div>
 
-            <div class="lg:col-span-6 grid grid-cols-3 gap-1.5 text-[11px] font-mono">
-              <div class="p-2 rounded-lg bg-bgMain border border-borderSub text-center">
-                <div class="text-[9px] text-slate-400">Fraksi BEI</div>
-                <div id="qtTickVal" class="font-bold text-skyAcc">-</div>
-              </div>
-              <div class="p-2 rounded-lg bg-bgMain border border-borderSub text-center">
-                <div class="text-[9px] text-slate-400">-2 Tick (CL)</div>
-                <div id="qtClVal" class="font-bold text-bearRed">-</div>
-              </div>
-              <div class="p-2 rounded-lg bg-bgMain border border-borderSub text-center">
-                <div class="text-[9px] text-slate-400">+3 Tick (TP)</div>
-                <div id="qtTpVal" class="font-bold text-bullGreen">-</div>
-              </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-2 rounded-xl bg-bgMain border border-borderSub">
+              <div class="text-[10px] text-slate-400">Fraksi BEI</div>
+              <div id="qtTickVal" class="font-extrabold text-skyAcc mt-0.5">-</div>
+            </div>
+            <div class="p-2 rounded-xl bg-bgMain border border-borderSub">
+              <div class="text-[10px] text-slate-400">-2 Tick (CL)</div>
+              <div id="qtClVal" class="font-extrabold text-bearRed mt-0.5">-</div>
+            </div>
+            <div class="p-2 rounded-xl bg-bgMain border border-borderSub">
+              <div class="text-[10px] text-slate-400">+3 Tick (TP)</div>
+              <div id="qtTpVal" class="font-extrabold text-bullGreen mt-0.5">-</div>
             </div>
           </div>
         </div>
@@ -357,7 +354,7 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold text-white">IDX Scalping Watchlist Radar</h2>
-              <p class="text-[11px] text-slate-400 mt-0.5">Pilih emiten IDX untuk membuka chart TradingView atau mengecek ringkasan Broker &amp; Teknis</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Pilih emiten IDX untuk membuka chart TradingView atau mengecek meter momentum</p>
             </div>
             <span class="px-2.5 py-1 rounded-xl bg-skyAcc/15 border border-skyAcc/40 text-[10px] font-extrabold text-skyAcc shrink-0">
               10 EMITEN LIKUID
@@ -380,133 +377,48 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 3: BANDAR (BROKER PEMBELIAN & PENJUALAN + TV GAUGE) ==================== -->
+      <!-- ==================== TAB 3: BANDAR (MOMENTUM & TECHNICAL METER ONLY) ==================== -->
       <section id="tab-bandar" class="workspace-tab hidden w-full space-y-3">
-        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
+        <!-- Synchronized Stock Selector Inside Bandar / Momentum Tab -->
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-skyAcc">Broker Summary &amp; Bandarmology IDX</span>
-              <h2 id="bandarHeading" class="text-sm sm:text-base font-extrabold text-white">Broker Pembelian &amp; Penjualan · BBCA</h2>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-skyAcc">Analisis Momentum &amp; Teknis</span>
+              <div id="bandarHeading" class="text-sm sm:text-base font-extrabold text-white">Meter Momentum · BBCA</div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span id="bandarStatusBadge" class="px-2.5 py-1 rounded-lg bg-bullGreen/15 border border-bullGreen/40 text-[10px] font-extrabold text-bullGreen">
-                AKUMULASI
-              </span>
-              <span id="bandarTickerPill" class="px-2 py-1 rounded-lg bg-skyAcc/20 text-skyAcc text-[10px] font-bold">IDX:BBCA</span>
+            <div class="flex items-center gap-2">
+              <span id="bandarTickerPill" class="px-2.5 py-1 rounded-lg bg-skyAcc/20 text-skyAcc text-[10px] font-bold font-mono">IDX:BBCA</span>
             </div>
           </div>
 
-          <!-- Buyer vs Seller Dominance Progress Bar -->
-          <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-2">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span id="brokerBuyTotalLabel" class="text-bullGreen">Total Beli: Rp 0 M</span>
-              <span id="brokerNetValLabel" class="text-skyAcc font-mono">Net: Rp 0 M</span>
-              <span id="brokerSellTotalLabel" class="text-bearRed">Total Jual: Rp 0 M</span>
-            </div>
-            <div class="w-full h-2.5 rounded-full bg-bearRed/30 overflow-hidden flex border border-borderSub">
-              <div id="brokerBuyRatioBar" class="h-full bg-bullGreen transition-all duration-300" style="width: 55%;"></div>
-              <div id="brokerSellRatioBar" class="h-full bg-bearRed transition-all duration-300" style="width: 45%;"></div>
-            </div>
-            <div class="flex items-center justify-between text-[10px] text-slate-400">
-              <span id="brokerBuyPctText">Buyer Dominasi: 55%</span>
-              <span id="brokerSourceCaption">Data Broker Summary · Sinkron Ajaib / Stockbit</span>
-              <span id="brokerSellPctText">Seller Dominasi: 45%</span>
-            </div>
-          </div>
-
-          <!-- Side-by-Side Tables: Broker Pembelian (Top Buyer) vs Broker Penjualan (Top Seller) -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            <!-- Broker Pembelian -->
-            <div class="rounded-xl bg-bgMain border border-bullGreen/30 p-2.5 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-bullGreen">BROKER PEMBELIAN (TOP BUYER)</span>
-                <span class="text-[10px] text-slate-400">B.Lot · B.Val · Avg</span>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr class="border-b border-borderSub text-[10px] text-slate-400">
-                      <th class="py-1.5 pr-1">Kode</th>
-                      <th class="py-1.5 px-1">Sekuritas</th>
-                      <th class="py-1.5 px-1 text-right">B.Lot</th>
-                      <th class="py-1.5 px-1 text-right">B.Val (M)</th>
-                      <th class="py-1.5 pl-1 text-right">Avg</th>
-                    </tr>
-                  </thead>
-                  <tbody id="topBuyerTableBody" class="divide-y divide-borderSub/60"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Broker Penjualan -->
-            <div class="rounded-xl bg-bgMain border border-bearRed/30 p-2.5 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-bearRed">BROKER PENJUALAN (TOP SELLER)</span>
-                <span class="text-[10px] text-slate-400">S.Lot · S.Val · Avg</span>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr class="border-b border-borderSub text-[10px] text-slate-400">
-                      <th class="py-1.5 pr-1">Kode</th>
-                      <th class="py-1.5 px-1">Sekuritas</th>
-                      <th class="py-1.5 px-1 text-right">S.Lot</th>
-                      <th class="py-1.5 px-1 text-right">S.Val (M)</th>
-                      <th class="py-1.5 pl-1 text-right">Avg</th>
-                    </tr>
-                  </thead>
-                  <tbody id="topSellerTableBody" class="divide-y divide-borderSub/60"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quick Input Form to Log/Update Broker Pembelian & Penjualan from Ajaib/Stockbit -->
-          <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-2.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-xs font-extrabold text-white">Input / Update Broker Summary (Dari Ajaib / Stockbit)</span>
-              <button id="btnResetBrokerData" type="button" class="text-[10px] font-bold text-supYellow hover:underline cursor-pointer">
-                Reset Default Emiten Ini
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-borderSub/60">
+            <span class="text-[11px] text-slate-400">Pilih emiten IDX untuk memantau sinyal momentum:</span>
+            <div class="flex items-center gap-1.5 sm:w-64">
+              <input
+                id="brokerTickerSearchInput"
+                type="text"
+                maxlength="4"
+                placeholder="KODE IDX"
+                class="flex-1 px-3 py-1.5 rounded-xl bg-bgMain border border-borderSub text-xs font-extrabold uppercase text-white placeholder:text-slate-500 focus:outline-none focus:border-skyAcc min-w-0"
+              />
+              <button id="btnSelectBrokerTicker" type="button" class="px-4 py-1.5 rounded-xl bg-skyAcc text-slate-950 font-extrabold text-xs cursor-pointer shrink-0">
+                Pilih
               </button>
             </div>
-            <form id="brokerEntryForm" class="grid grid-cols-2 sm:grid-cols-12 gap-2 text-xs">
-              <div class="col-span-1 sm:col-span-2">
-                <label for="brokerSideSelect" class="block text-[10px] text-slate-400 mb-1">Arah</label>
-                <select id="brokerSideSelect" class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc">
-                  <option value="buy">Pembelian (Buy)</option>
-                  <option value="sell">Penjualan (Sell)</option>
-                </select>
-              </div>
-              <div class="col-span-1 sm:col-span-3">
-                <label for="brokerCodeSelect" class="block text-[10px] text-slate-400 mb-1">Kode Broker</label>
-                <select id="brokerCodeSelect" class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc"></select>
-              </div>
-              <div class="col-span-1 sm:col-span-2">
-                <label for="brokerLotInput" class="block text-[10px] text-slate-400 mb-1">Lot</label>
-                <input id="brokerLotInput" type="number" min="1" placeholder="15000" required class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc" />
-              </div>
-              <div class="col-span-1 sm:col-span-2">
-                <label for="brokerValInput" class="block text-[10px] text-slate-400 mb-1">Nilai (Miliar Rp)</label>
-                <input id="brokerValInput" type="number" step="0.1" min="0.1" placeholder="14.5" required class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc" />
-              </div>
-              <div class="col-span-1 sm:col-span-2">
-                <label for="brokerAvgInput" class="block text-[10px] text-slate-400 mb-1">Avg Price (Rp)</label>
-                <input id="brokerAvgInput" type="number" min="1" placeholder="9650" required class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-borderSub text-white font-bold focus:outline-none focus:border-skyAcc" />
-              </div>
-              <div class="col-span-1 sm:col-span-1 flex items-end">
-                <button type="submit" class="w-full py-2 rounded-xl bg-skyAcc text-slate-950 font-extrabold text-xs cursor-pointer">
-                  Simpan
-                </button>
-              </div>
-            </form>
           </div>
+
+          <!-- Popular IDX Stock Pills Synced with Active Ticker -->
+          <div id="brokerWatchlistChipsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-4 pb-0.5"></div>
         </div>
 
-        <!-- TradingView Technical Analysis Gauge -->
-        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 space-y-2">
-          <div class="text-xs font-extrabold text-white">Meter Momentum &amp; Teknis TradingView</div>
+        <!-- Live TradingView Technical Analysis & Momentum Gauge -->
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-white">Meter Momentum &amp; Teknis TradingView</div>
+            <span class="font-mono text-[10px] font-bold text-skyAcc active-tf-label">1D</span>
+          </div>
           <div class="w-full rounded-xl bg-bgMain border border-borderSub overflow-hidden">
-            <div id="tvTechMeterHost" class="w-full h-[380px] bg-bgMain"></div>
+            <div id="tvTechMeterHost" class="w-full h-[420px] bg-bgMain"></div>
           </div>
         </div>
       </section>
@@ -583,13 +495,43 @@
 
       <!-- ==================== TAB 6: FUNDA ==================== -->
       <section id="tab-funda" class="workspace-tab hidden w-full space-y-3">
-        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
-          <div class="flex items-center justify-between">
+        <!-- Synchronized Stock Selector Inside Fundamental Tab -->
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-skyAcc">Rasio Keuangan &amp; Valuasi</span>
               <h2 id="fundaHeading" class="text-sm sm:text-base font-extrabold text-white">Data Fundamental · BBCA</h2>
               <p id="fundaSectorText" class="text-[11px] text-slate-400">Perbankan · Rp 1.185 T</p>
             </div>
-            <span id="fundaTickerPill" class="px-2 py-0.5 rounded bg-skyAcc/20 text-skyAcc text-[10px] font-bold">IDX:BBCA</span>
+            <div class="flex items-center gap-2">
+              <span id="fundaTickerPill" class="px-2.5 py-1 rounded-lg bg-skyAcc/20 text-skyAcc text-[10px] font-bold font-mono">IDX:BBCA</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1.5 border-t border-borderSub/60">
+            <span class="text-[11px] text-slate-400">Pilih emiten IDX langsung untuk cek fundamental:</span>
+            <div class="flex items-center gap-1.5 sm:w-64">
+              <input
+                id="fundaTickerSearchInput"
+                type="text"
+                maxlength="4"
+                placeholder="KODE IDX"
+                class="flex-1 px-3 py-1.5 rounded-xl bg-bgMain border border-borderSub text-xs font-extrabold uppercase text-white placeholder:text-slate-500 focus:outline-none focus:border-skyAcc min-w-0"
+              />
+              <button id="btnSelectFundaTicker" type="button" class="px-4 py-1.5 rounded-xl bg-skyAcc text-slate-950 font-extrabold text-xs cursor-pointer shrink-0">
+                Pilih
+              </button>
+            </div>
+          </div>
+
+          <!-- Popular IDX Stock Pills Synced with Active Ticker -->
+          <div id="fundaWatchlistChipsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-4 pb-0.5"></div>
+        </div>
+
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div id="fundaCompanyFullName" class="text-xs sm:text-sm font-extrabold text-white">Bank Central Asia Tbk</div>
+            <span class="text-[10px] font-mono text-slate-400">Valuasi Utama</span>
           </div>
 
           <div id="fundaMetricsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-xs"></div>
@@ -605,27 +547,228 @@
         </div>
       </section>
 
+      <!-- ==================== TAB 7: PANDUAN (CARA PENGGUNAAN & MANFAAT) ==================== -->
+      <section id="tab-panduan" class="workspace-tab hidden w-full space-y-3">
+        <!-- Header Banner -->
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-skyAcc">Pusat Bantuan &amp; Edukasi Terminal</span>
+              <h2 class="text-sm sm:text-base font-extrabold text-white mt-0.5">Panduan Cara Penggunaan &amp; Manfaat NjangV02</h2>
+              <p class="text-[11px] text-slate-400 mt-0.5">Alur kerja terstruktur untuk scalping &amp; swing saham Bursa Efek Indonesia (IDX)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-bullGreen/15 border border-bullGreen/40 text-[10px] font-extrabold text-bullGreen self-start sm:self-center shrink-0">
+              PANDUAN LENGKAP
+            </span>
+          </div>
+        </div>
+
+        <!-- Bagian 1: Cara Penggunaan NjangV02 (Alur Scalping 5 Langkah) -->
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 border-b border-borderSub pb-2">
+            <h3 class="text-xs sm:text-sm font-extrabold text-white">1. Cara Penggunaan NjangV02 (Alur Scalping 5 Langkah)</h3>
+            <span class="text-[10px] font-mono text-skyAcc">STEP-BY-STEP</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+            <!-- Step 1 -->
+            <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-2 flex flex-col justify-between">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div class="space-y-1">
+                  <div class="text-xs font-extrabold text-white">Pilih Emiten &amp; Timeframe (<span class="text-skyAcc">Chart</span>)</div>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">
+                    Ketik kode emiten IDX (misal <span class="font-bold text-white">BBCA, BBRI, GOTO</span>) atau ketuk chip emiten populer, lalu atur timeframe scalping (<span class="font-mono text-skyAcc">5m, 15m, 30m, 1h</span>) maupun swing (<span class="font-mono text-skyAcc">1D, 1W, 1M</span>).
+                  </p>
+                </div>
+              </div>
+              <div class="pt-1 flex justify-end">
+                <button type="button" data-guide-jump="chart" class="px-3 py-1 rounded-lg bg-skyAcc/15 border border-skyAcc/40 text-[10px] font-bold text-skyAcc hover:bg-skyAcc/25 cursor-pointer">
+                  Coba di Chart &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-2 flex flex-col justify-between">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div class="space-y-1">
+                  <div class="text-xs font-extrabold text-white">Baca Momentum Stochastic <span class="text-skyAcc">(14,3,3)</span></div>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">
+                    Pantau persilangan garis <span class="font-bold text-skyAcc">%K</span> dan <span class="font-bold text-amber-400">%D</span> di area jenuh jual (<span class="text-bullGreen font-bold">&lt;20</span>, potensi pantulan beli) atau jenuh beli (<span class="text-bearRed font-bold">&gt;80</span>, waspada koreksi / ambil profit) langsung di chart TradingView.
+                  </p>
+                </div>
+              </div>
+              <div class="pt-1 flex justify-end">
+                <button type="button" data-guide-jump="chart" class="px-3 py-1 rounded-lg bg-skyAcc/15 border border-skyAcc/40 text-[10px] font-bold text-skyAcc hover:bg-skyAcc/25 cursor-pointer">
+                  Lihat Indikator Stochastic &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-2 flex flex-col justify-between">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div class="space-y-1">
+                  <div class="text-xs font-extrabold text-white">Cek Peta Pivot Support &amp; Resistance</div>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">
+                    Gunakan titik &amp; garis pendek <span class="font-bold text-supYellow">Kuning (Support)</span> sebagai area pantulan/entry aman dan <span class="font-bold text-bearRed">Merah (Resistance)</span> sebagai target jual, yang otomatis menyesuaikan timeframe aktif.
+                  </p>
+                </div>
+              </div>
+              <div class="pt-1 flex justify-end">
+                <button type="button" data-guide-jump="chart" class="px-3 py-1 rounded-lg bg-supYellow/15 border border-supYellow/40 text-[10px] font-bold text-supYellow hover:bg-supYellow/25 cursor-pointer">
+                  Cek Peta Pivot S/R &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-2 flex flex-col justify-between">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <div class="space-y-1">
+                  <div class="text-xs font-extrabold text-white">Hitung Fraksi Tick, Lot &amp; Rasio R:R (<span class="text-skyAcc">Calc</span>)</div>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">
+                    Masukkan harga entry untuk menghitung otomatis kelipatan fraksi resmi BEI (<span class="font-mono text-white">Rp 1</span> s.d. <span class="font-mono text-white">Rp 25</span>), level Stop Loss (<span class="text-bearRed font-bold">-2 Tick</span>), Take Profit (<span class="text-bullGreen font-bold">+3 Tick</span>), modal per lot, dan rasio R:R sebelum order di sekuritas (Ajaib/Stockbit).
+                  </p>
+                </div>
+              </div>
+              <div class="pt-1 flex justify-end">
+                <button type="button" data-guide-jump="calc" class="px-3 py-1 rounded-lg bg-bullGreen/15 border border-bullGreen/40 text-[10px] font-bold text-bullGreen hover:bg-bullGreen/25 cursor-pointer">
+                  Hitung Fraksi di Calc &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-2 lg:col-span-2 flex flex-col justify-between">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+                <div class="space-y-1">
+                  <div class="text-xs font-extrabold text-white">Validasi Radar, Momentum, Dividen &amp; Fundamental</div>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">
+                    Gunakan tab <span class="font-bold text-white">Radar</span> untuk watchlist cepat, <span class="font-bold text-white">Bandar</span> untuk meter momentum teknis TradingView, <span class="font-bold text-white">Dividen</span> untuk estimasi yield/payout, dan <span class="font-bold text-white">Funda</span> (lengkap dengan pemilih emiten langsung) untuk mengecek valuasi (<span class="font-mono text-skyAcc">PER, PBV, ROE, DER, Market Cap</span>).
+                  </p>
+                </div>
+              </div>
+              <div class="pt-1 flex flex-wrap items-center justify-end gap-1.5">
+                <button type="button" data-guide-jump="radar" class="px-2.5 py-1 rounded-lg bg-bgCard border border-borderSub hover:border-skyAcc text-[10px] font-bold text-slate-200 cursor-pointer">
+                  Buka Radar
+                </button>
+                <button type="button" data-guide-jump="bandar" class="px-2.5 py-1 rounded-lg bg-bgCard border border-borderSub hover:border-skyAcc text-[10px] font-bold text-slate-200 cursor-pointer">
+                  Meter Momentum
+                </button>
+                <button type="button" data-guide-jump="dividen" class="px-2.5 py-1 rounded-lg bg-bgCard border border-borderSub hover:border-skyAcc text-[10px] font-bold text-slate-200 cursor-pointer">
+                  Cek Dividen
+                </button>
+                <button type="button" data-guide-jump="funda" class="px-2.5 py-1 rounded-lg bg-skyAcc/15 border border-skyAcc/40 text-[10px] font-bold text-skyAcc hover:bg-skyAcc/25 cursor-pointer">
+                  Cek Fundamental &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian 2: Manfaat Utama NjangV02 untuk Trader IDX -->
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 border-b border-borderSub pb-2">
+            <h3 class="text-xs sm:text-sm font-extrabold text-white">2. Manfaat Utama NjangV02 untuk Trader IDX</h3>
+            <span class="text-[10px] font-mono text-bullGreen">KEUNGGULAN</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-skyAcc shrink-0"></span>
+                <div class="text-xs font-extrabold text-white">Satu Terminal Terpadu tanpa Bolak-Balik Aplikasi</div>
+              </div>
+              <p class="text-[11px] text-slate-300 leading-relaxed pl-4">
+                Chart TradingView + Stochastic (14,3,3), peta pivot S/R dinamis per timeframe, kalkulator fraksi BEI, momentum gauge, hingga data fundamental tersedia dalam satu layar mobile penuh.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-bullGreen shrink-0"></span>
+                <div class="text-xs font-extrabold text-white">Disiplin Entry &amp; Cut Loss Berbasis Fraksi Resmi BEI</div>
+              </div>
+              <p class="text-[11px] text-slate-300 leading-relaxed pl-4">
+                Menghindari salah hitung tick harga pada berbagai rentang harga saham (<span class="font-mono text-white">&lt;Rp 200</span> hingga <span class="font-mono text-white">&ge;Rp 5.000</span>) sehingga manajemen risiko &amp; fee transaksi tetap terukur.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-supYellow shrink-0"></span>
+                <div class="text-xs font-extrabold text-white">Visual Pivot Bersih Tanpa Noise</div>
+              </div>
+              <p class="text-[11px] text-slate-300 leading-relaxed pl-4">
+                Hanya menandai titik ekstrem Support (<span class="text-supYellow font-bold">kuning</span>) dan Resistance (<span class="text-bearRed font-bold">merah</span>) yang valid tanpa garis-garis melintang yang menutupi pergerakan candlestick.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-bgMain border border-borderSub space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-purple-400 shrink-0"></span>
+                <div class="text-xs font-extrabold text-white">Sesi Auto-Login Persisten &amp; Multi-Orientasi</div>
+              </div>
+              <p class="text-[11px] text-slate-300 leading-relaxed pl-4">
+                Nyaman dipakai dalam posisi HP tegak (portrait) maupun miring (landscape) dan tidak perlu login berulang selama masa aktif sesi masih berjalan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian 3: Panduan Singkat Masa Aktif & Akses -->
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 border-b border-borderSub pb-2">
+            <h3 class="text-xs sm:text-sm font-extrabold text-white">3. Panduan Singkat Masa Aktif &amp; Akses</h3>
+            <span class="text-[10px] font-mono text-supYellow">KEAMANAN SESI</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] text-slate-300">
+            <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub space-y-1">
+              <div class="font-extrabold text-supYellow">Aturan Kode Trial Harian (24 Jam)</div>
+              <p class="leading-relaxed">
+                Tersedia 3 slot kode Trial per hari (zona waktu WIB). Setiap 1 kode terkunci otomatis pada 1 perangkat pengguna selama 24 jam agar akses tetap stabil dan tidak bentrok.
+              </p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub space-y-1">
+              <div class="font-extrabold text-bullGreen">Auto-Login Persisten Tanpa Login Ulang</div>
+              <p class="leading-relaxed">
+                Setelah berhasil masuk (Trial maupun Permanen), sesi tersimpan otomatis di perangkat Anda. Jika keluar dari browser dan membukanya kembali, terminal langsung terbuka hingga masa aktif berakhir.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
-    <!-- Fixed 6-Tab Full-Width Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 w-full bg-bgMain/95 backdrop-blur border-t border-borderSub grid grid-cols-6 py-2">
-      <button data-tab-nav="chart" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-extrabold text-skyAcc cursor-pointer">
+    <!-- Fixed 7-Tab Full-Width Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 w-full bg-bgMain/95 backdrop-blur border-t border-borderSub grid grid-cols-7 py-2 px-0.5">
+      <button data-tab-nav="chart" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-extrabold text-skyAcc truncate cursor-pointer">
         <span>Chart</span>
       </button>
-      <button data-tab-nav="radar" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-semibold text-slate-400 cursor-pointer">
+      <button data-tab-nav="radar" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer">
         <span>Radar</span>
       </button>
-      <button data-tab-nav="bandar" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-semibold text-slate-400 cursor-pointer">
+      <button data-tab-nav="bandar" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer">
         <span>Bandar</span>
       </button>
-      <button data-tab-nav="calc" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-semibold text-slate-400 cursor-pointer">
+      <button data-tab-nav="calc" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer">
         <span>Calc</span>
       </button>
-      <button data-tab-nav="dividen" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-semibold text-slate-400 cursor-pointer">
+      <button data-tab-nav="dividen" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer">
         <span>Dividen</span>
       </button>
-      <button data-tab-nav="funda" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 text-[11px] font-semibold text-slate-400 cursor-pointer">
+      <button data-tab-nav="funda" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer">
         <span>Funda</span>
+      </button>
+      <button data-tab-nav="panduan" type="button" class="bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer">
+        <span>Panduan</span>
       </button>
     </nav>
   </div>
@@ -655,7 +798,6 @@
       const KEY_DEVICE_ID = "njangv02_device_uid_v3";
       const KEY_TRIAL_SLOTS = "njangv02_trial_slots_v3";
       const KEY_SESSION = "njangv02_session_v3";
-      const KEY_BROKER_STORE = "njangv02_brokers_v3";
 
       const WATCHLIST = [
         "BBCA", "BBRI", "BMRI", "GOTO", "TLKM",
@@ -676,74 +818,6 @@
         const key = String(rawTf || "1d").trim().toLowerCase();
         return TF_CONFIG[key] ? key : "1d";
       }
-
-      const IDX_BROKERS = {
-        YP: { name: "Mirae Asset Sekuritas", type: "Retail" },
-        XC: { name: "Ajaib Sekuritas Asia", type: "Retail" },
-        XL: { name: "Stockbit Sekuritas Digital", type: "Retail" },
-        ZP: { name: "Maybank Sekuritas", type: "Asing" },
-        AK: { name: "UBS Sekuritas Indonesia", type: "Asing" },
-        BK: { name: "J.P. Morgan Sekuritas", type: "Asing" },
-        CC: { name: "Mandiri Sekuritas", type: "Institusi" },
-        PD: { name: "Indo Premier Sekuritas", type: "Retail" },
-        KZ: { name: "CLSA Sekuritas Indonesia", type: "Asing" },
-        MG: { name: "Semesta Indovest", type: "Market Maker" },
-        NI: { name: "BNI Sekuritas", type: "Institusi" },
-        SQ: { name: "BCA Sekuritas", type: "Institusi" }
-      };
-
-      const DEFAULT_BROKER_FLOW = {
-        BBCA: {
-          buyers: [
-            { code: "BK", lot: 48200, valB: 46.8, avg: 9700 },
-            { code: "AK", lot: 39500, valB: 38.2, avg: 9675 },
-            { code: "ZP", lot: 27400, valB: 26.5, avg: 9675 },
-            { code: "SQ", lot: 18100, valB: 17.5, avg: 9650 }
-          ],
-          sellers: [
-            { code: "YP", lot: 34200, valB: 33.1, avg: 9675 },
-            { code: "XC", lot: 26800, valB: 25.9, avg: 9650 },
-            { code: "XL", lot: 21500, valB: 20.8, avg: 9675 },
-            { code: "PD", lot: 14900, valB: 14.4, avg: 9650 }
-          ]
-        },
-        BBRI: {
-          buyers: [
-            { code: "AK", lot: 64000, valB: 27.6, avg: 4310 },
-            { code: "KZ", lot: 51200, valB: 22.1, avg: 4320 },
-            { code: "CC", lot: 38500, valB: 16.6, avg: 4310 }
-          ],
-          sellers: [
-            { code: "YP", lot: 49100, valB: 21.2, avg: 4310 },
-            { code: "XL", lot: 36400, valB: 15.7, avg: 4300 },
-            { code: "XC", lot: 29800, valB: 12.8, avg: 4300 }
-          ]
-        },
-        BMRI: {
-          buyers: [
-            { code: "ZP", lot: 41200, valB: 24.8, avg: 6025 },
-            { code: "BK", lot: 35600, valB: 21.4, avg: 6000 },
-            { code: "CC", lot: 24100, valB: 14.5, avg: 6025 }
-          ],
-          sellers: [
-            { code: "YP", lot: 33400, valB: 20.1, avg: 6025 },
-            { code: "PD", lot: 22900, valB: 13.7, avg: 6000 },
-            { code: "XC", lot: 18500, valB: 11.1, avg: 6000 }
-          ]
-        },
-        GOTO: {
-          buyers: [
-            { code: "MG", lot: 980000, valB: 7.8, avg: 80 },
-            { code: "YP", lot: 760000, valB: 6.1, avg: 80 },
-            { code: "XL", lot: 620000, valB: 4.9, avg: 79 }
-          ],
-          sellers: [
-            { code: "XC", lot: 710000, valB: 5.6, avg: 79 },
-            { code: "PD", lot: 540000, valB: 4.3, avg: 80 },
-            { code: "NI", lot: 410000, valB: 3.3, avg: 80 }
-          ]
-        }
-      };
 
       const IDX_META = {
         BBCA: { name: "Bank Central Asia Tbk", baseRef: 9675, div: 270, exDate: "Mar", sector: "Perbankan", tickLabel: "Rp 25", cap: "Rp 1.185 T", per: "21.8x", pbv: "4.45x", roe: "21.4%", der: "0.18x", note: "Blue chip defensif dengan fraksi Rp 25 dan likuiditas antrean bid-ask terukur." },
@@ -910,7 +984,6 @@
         if (!btnHost || !modalHost) return;
 
         if (!isPermanentSessionActive()) {
-          /* Completely purge from DOM so Trial logins cannot see or inspect daily Trial codes */
           btnHost.innerHTML = "";
           modalHost.innerHTML = "";
           return;
@@ -1392,7 +1465,7 @@
         const tfKey = normalizeTfKey(currentTf);
         const tfInfo = TF_CONFIG[tfKey] || TF_CONFIG["1d"];
 
-        /* Render immediate timeframe-specific structural candles right away so canvas updates instantly */
+        /* Render immediate timeframe-specific structural candles right away */
         activeSrCandles = buildStructuralFallbackCandles(currentSymbol, tfKey);
         renderSrPivotCanvas();
 
@@ -1410,166 +1483,67 @@
 
           if (reqId !== srFetchSeq) return;
           if (!res.ok) throw new Error("Worker HTTP error");
-
           const data = await res.json();
-          if (reqId !== srFetchSeq) return;
 
           if (data && data.ok && Array.isArray(data.candles) && data.candles.length >= 6) {
             const validCandles = data.candles
-              .filter(c => c && Number.isFinite(c.open) && Number.isFinite(c.high) && Number.isFinite(c.low) && Number.isFinite(c.close))
-              .slice(-(tfInfo.candleCount || 42));
+              .map(c => ({
+                open: Number(c.open),
+                high: Number(c.high),
+                low: Number(c.low),
+                close: Number(c.close)
+              }))
+              .filter(c => Number.isFinite(c.open) && Number.isFinite(c.high) && Number.isFinite(c.low) && Number.isFinite(c.close) && c.high > 0 && c.low > 0);
 
             if (validCandles.length >= 6) {
-              activeSrCandles = validCandles;
+              activeSrCandles = validCandles.slice(-46);
               renderSrPivotCanvas();
               if (badge) {
-                badge.textContent = `Pivot ${tfInfo.label} (${validCandles.length} Candle)`;
+                badge.textContent = `Pivot Aktif · ${tfInfo.label} (${activeSrCandles.length} Candle)`;
                 badge.className = "px-2 py-0.5 rounded bg-bullGreen/15 border border-bullGreen/40 text-[9px] font-mono text-bullGreen";
               }
               return;
             }
           }
-          throw new Error("Candle array empty");
+          throw new Error("Insufficient worker candles");
         } catch (_) {
           if (reqId !== srFetchSeq) return;
+          activeSrCandles = buildStructuralFallbackCandles(currentSymbol, tfKey);
           renderSrPivotCanvas();
           if (badge) {
-            badge.textContent = `Pivot ${tfInfo.label} Aktif`;
+            badge.textContent = `Pivot Struktural · ${tfInfo.label}`;
             badge.className = "px-2 py-0.5 rounded bg-supYellow/15 border border-supYellow/40 text-[9px] font-mono text-supYellow";
           }
         }
       }
 
-      /* ==================== BROKER PEMBELIAN & PENJUALAN ENGINE ==================== */
-      function getBrokerFlowForSymbol(sym) {
-        const customAll = readJsonStorage(KEY_BROKER_STORE, {});
-        if (customAll && customAll[sym]) {
-          return customAll[sym];
-        }
-        if (DEFAULT_BROKER_FLOW[sym]) {
-          return JSON.parse(JSON.stringify(DEFAULT_BROKER_FLOW[sym]));
-        }
-        let seed = 0;
-        for (let i = 0; i < sym.length; i++) seed = ((seed << 5) - seed + sym.charCodeAt(i)) | 0;
-        const b1 = Number((8.5 + (Math.abs(seed) % 14)).toFixed(1));
-        const b2 = Number((5.2 + (Math.abs(seed >> 2) % 9)).toFixed(1));
-        const s1 = Number((6.4 + (Math.abs(seed >> 3) % 11)).toFixed(1));
-        const s2 = Number((4.8 + (Math.abs(seed >> 4) % 8)).toFixed(1));
-        const refAvg = (IDX_META[sym] && IDX_META[sym].baseRef) ? IDX_META[sym].baseRef : 1250;
-        return {
-          buyers: [
-            { code: "ZP", lot: Math.round(b1 * 3200), valB: b1, avg: refAvg },
-            { code: "AK", lot: Math.round(b2 * 3100), valB: b2, avg: shiftBeiTicks(refAvg, -1) },
-            { code: "CC", lot: Math.round((b2 * 0.7) * 3000), valB: Number((b2 * 0.7).toFixed(1)), avg: shiftBeiTicks(refAvg, -2) }
-          ],
-          sellers: [
-            { code: "YP", lot: Math.round(s1 * 3200), valB: s1, avg: shiftBeiTicks(refAvg, -1) },
-            { code: "XC", lot: Math.round(s2 * 3100), valB: s2, avg: shiftBeiTicks(refAvg, -2) },
-            { code: "XL", lot: Math.round((s2 * 0.65) * 3000), valB: Number((s2 * 0.65).toFixed(1)), avg: shiftBeiTicks(refAvg, -2) }
-          ]
-        };
-      }
-
-      function saveBrokerFlowForSymbol(sym, flowObj) {
-        const customAll = readJsonStorage(KEY_BROKER_STORE, {});
-        customAll[sym] = flowObj;
-        writeJsonStorage(KEY_BROKER_STORE, customAll);
-      }
-
-      function populateBrokerCodeSelect() {
-        const sel = document.getElementById("brokerCodeSelect");
-        if (!sel || sel.options.length > 0) return;
-        sel.innerHTML = Object.keys(IDX_BROKERS).map(code => {
-          return `<option value="${code}">${code} · ${IDX_BROKERS[code].name}</option>`;
-        }).join("");
-      }
-
+      /* ==================== BANDAR / MOMENTUM METER TAB ==================== */
       function renderBandarTab() {
-        populateBrokerCodeSelect();
+        const brokerChipsBar = document.getElementById("brokerWatchlistChipsBar");
+        if (brokerChipsBar) {
+          brokerChipsBar.innerHTML = WATCHLIST.map(sym => {
+            const isActive = sym === currentSymbol;
+            const cls = isActive
+              ? "px-2.5 py-1 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-[11px] shrink-0 cursor-pointer"
+              : "px-2.5 py-1 rounded-lg bg-bgMain border border-borderSub text-slate-300 font-semibold text-[11px] shrink-0 hover:border-skyAcc cursor-pointer";
+            return `<button type="button" data-broker-sym="${sym}" class="${cls}">${sym}</button>`;
+          }).join("");
+        }
+
+        const brokerSearchEl = document.getElementById("brokerTickerSearchInput");
+        if (brokerSearchEl && document.activeElement !== brokerSearchEl) {
+          brokerSearchEl.value = currentSymbol;
+        }
 
         const heading = document.getElementById("bandarHeading");
         const pill = document.getElementById("bandarTickerPill");
-        const statusBadge = document.getElementById("bandarStatusBadge");
-        const buyTotalEl = document.getElementById("brokerBuyTotalLabel");
-        const sellTotalEl = document.getElementById("brokerSellTotalLabel");
-        const netValEl = document.getElementById("brokerNetValLabel");
-        const buyBar = document.getElementById("brokerBuyRatioBar");
-        const sellBar = document.getElementById("brokerSellRatioBar");
-        const buyPctEl = document.getElementById("brokerBuyPctText");
-        const sellPctEl = document.getElementById("brokerSellPctText");
-        const buyerTbody = document.getElementById("topBuyerTableBody");
-        const sellerTbody = document.getElementById("topSellerTableBody");
-
-        if (heading) heading.textContent = `Broker Pembelian & Penjualan · ${currentSymbol}`;
+        if (heading) heading.textContent = `Meter Momentum · ${currentSymbol}`;
         if (pill) pill.textContent = `IDX:${currentSymbol}`;
-
-        const flow = getBrokerFlowForSymbol(currentSymbol);
-        const totalBuyB = flow.buyers.reduce((acc, row) => acc + (Number(row.valB) || 0), 0);
-        const totalSellB = flow.sellers.reduce((acc, row) => acc + (Number(row.valB) || 0), 0);
-        const netB = totalBuyB - totalSellB;
-        const sumB = Math.max(0.1, totalBuyB + totalSellB);
-        const buyPct = Math.round((totalBuyB / sumB) * 100);
-        const sellPct = 100 - buyPct;
-
-        if (buyTotalEl) buyTotalEl.textContent = `Total Beli: Rp ${totalBuyB.toFixed(1)} M`;
-        if (sellTotalEl) sellTotalEl.textContent = `Total Jual: Rp ${totalSellB.toFixed(1)} M`;
-        if (netValEl) {
-          netValEl.textContent = `Net: ${netB >= 0 ? "+" : ""}Rp ${netB.toFixed(1)} M`;
-          netValEl.className = netB >= 0 ? "text-bullGreen font-mono" : "text-bearRed font-mono";
-        }
-        if (buyBar) buyBar.style.width = `${buyPct}%`;
-        if (sellBar) sellBar.style.width = `${sellPct}%`;
-        if (buyPctEl) buyPctEl.textContent = `Buyer Dominasi: ${buyPct}%`;
-        if (sellPctEl) sellPctEl.textContent = `Seller Dominasi: ${sellPct}%`;
-
-        if (statusBadge) {
-          if (netB > 1.0) {
-            statusBadge.textContent = "BIG AKUMULASI";
-            statusBadge.className = "px-2.5 py-1 rounded-lg bg-bullGreen/15 border border-bullGreen/40 text-[10px] font-extrabold text-bullGreen";
-          } else if (netB < -1.0) {
-            statusBadge.textContent = "DISTRIBUSI";
-            statusBadge.className = "px-2.5 py-1 rounded-lg bg-bearRed/15 border border-bearRed/40 text-[10px] font-extrabold text-bearRed";
-          } else {
-            statusBadge.textContent = "NETRAL / CROSSING";
-            statusBadge.className = "px-2.5 py-1 rounded-lg bg-supYellow/15 border border-supYellow/40 text-[10px] font-extrabold text-supYellow";
-          }
-        }
-
-        if (buyerTbody) {
-          buyerTbody.innerHTML = flow.buyers.map(b => {
-            const info = IDX_BROKERS[b.code] || { name: "Sekuritas IDX", type: "Broker" };
-            const isForeign = info.type === "Asing";
-            return `
-              <tr>
-                <td class="py-1.5 pr-1 font-extrabold ${isForeign ? "text-skyAcc" : "text-bullGreen"}">${b.code}</td>
-                <td class="py-1.5 px-1 text-[11px] text-slate-300 truncate max-w-[130px]">${info.name}</td>
-                <td class="py-1.5 px-1 text-right font-mono text-slate-200">${Number(b.lot).toLocaleString("id-ID")}</td>
-                <td class="py-1.5 px-1 text-right font-mono font-bold text-bullGreen">${Number(b.valB).toFixed(1)}</td>
-                <td class="py-1.5 pl-1 text-right font-mono text-white">${Number(b.avg).toLocaleString("id-ID")}</td>
-              </tr>
-            `;
-          }).join("");
-        }
-
-        if (sellerTbody) {
-          sellerTbody.innerHTML = flow.sellers.map(s => {
-            const info = IDX_BROKERS[s.code] || { name: "Sekuritas IDX", type: "Broker" };
-            const isForeign = info.type === "Asing";
-            return `
-              <tr>
-                <td class="py-1.5 pr-1 font-extrabold ${isForeign ? "text-supYellow" : "text-bearRed"}">${s.code}</td>
-                <td class="py-1.5 px-1 text-[11px] text-slate-300 truncate max-w-[130px]">${info.name}</td>
-                <td class="py-1.5 px-1 text-right font-mono text-slate-200">${Number(s.lot).toLocaleString("id-ID")}</td>
-                <td class="py-1.5 px-1 text-right font-mono font-bold text-bearRed">${Number(s.valB).toFixed(1)}</td>
-                <td class="py-1.5 pl-1 text-right font-mono text-white">${Number(s.avg).toLocaleString("id-ID")}</td>
-              </tr>
-            `;
-          }).join("");
-        }
 
         const host = document.getElementById("tvTechMeterHost");
         if (!host) return;
-        const tfInfo = TF_CONFIG[currentTf] || TF_CONFIG["1d"];
+        const tfKey = normalizeTfKey(currentTf);
+        const tfInfo = TF_CONFIG[tfKey] || TF_CONFIG["1d"];
         const meterKey = `${currentSymbol}_${tfInfo.tvInterval}`;
         if (lastRenderedBandarKey === meterKey && host.children.length > 0) return;
         lastRenderedBandarKey = meterKey;
@@ -1587,7 +1561,7 @@
           interval: tfInfo.tvInterval === "D" ? "1D" : tfInfo.tvInterval === "W" ? "1W" : tfInfo.tvInterval === "M" ? "1M" : `${tfInfo.tvInterval}m`,
           width: "100%",
           isTransparent: true,
-          height: "380",
+          height: "420",
           symbol: `IDX:${currentSymbol}`,
           showIntervalTabs: true,
           displayMode: "single",
@@ -1781,18 +1755,37 @@
       }
 
       function renderFundaTab() {
+        const fundaChipsBar = document.getElementById("fundaWatchlistChipsBar");
+        if (fundaChipsBar) {
+          fundaChipsBar.innerHTML = WATCHLIST.map(sym => {
+            const isActive = sym === currentSymbol;
+            const cls = isActive
+              ? "px-2.5 py-1 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-[11px] shrink-0 cursor-pointer"
+              : "px-2.5 py-1 rounded-lg bg-bgMain border border-borderSub text-slate-300 font-semibold text-[11px] shrink-0 hover:border-skyAcc cursor-pointer";
+            return `<button type="button" data-funda-sym="${sym}" class="${cls}">${sym}</button>`;
+          }).join("");
+        }
+
+        const fundaSearchEl = document.getElementById("fundaTickerSearchInput");
+        if (fundaSearchEl && document.activeElement !== fundaSearchEl) {
+          fundaSearchEl.value = currentSymbol;
+        }
+
         const meta = IDX_META[currentSymbol] || {
+          name: `${currentSymbol} Tbk`,
           sector: "Bursa Efek Indonesia",
           cap: "IDX Listed",
           per: "-",
           pbv: "-",
           roe: "-",
           der: "-",
-          note: "Perhatikan likuiditas harian dan rasio profitabilitas emiten."
+          note: "Perhatikan likuiditas harian, volume transaksi, dan rasio profitabilitas emiten pada widget laporan keuangan di atas."
         };
         document.getElementById("fundaHeading").textContent = `Data Fundamental · ${currentSymbol}`;
         document.getElementById("fundaSectorText").textContent = `${meta.sector} · ${meta.cap}`;
         document.getElementById("fundaTickerPill").textContent = `IDX:${currentSymbol}`;
+        const companyFullEl = document.getElementById("fundaCompanyFullName");
+        if (companyFullEl) companyFullEl.textContent = meta.name || `${currentSymbol} Tbk`;
         document.getElementById("fundaNoteText").textContent = meta.note;
 
         const grid = document.getElementById("fundaMetricsGrid");
@@ -1890,6 +1883,10 @@
         currentSymbol = clean;
         const searchInput = document.getElementById("tickerSearchInput");
         if (searchInput) searchInput.value = clean;
+        const brokerSearchInput = document.getElementById("brokerTickerSearchInput");
+        if (brokerSearchInput) brokerSearchInput.value = clean;
+        const fundaSearchInput = document.getElementById("fundaTickerSearchInput");
+        if (fundaSearchInput) fundaSearchInput.value = clean;
 
         renderRealCandlestickChart(true);
         renderAnalyticsAndTabs();
@@ -2105,6 +2102,38 @@
         if (btn) selectTicker(btn.getAttribute("data-watch-sym"));
       });
 
+      document.getElementById("btnSelectBrokerTicker").addEventListener("click", () => {
+        selectTicker(document.getElementById("brokerTickerSearchInput").value);
+      });
+
+      document.getElementById("brokerTickerSearchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          selectTicker(e.target.value);
+        }
+      });
+
+      document.getElementById("brokerWatchlistChipsBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-broker-sym]");
+        if (btn) selectTicker(btn.getAttribute("data-broker-sym"));
+      });
+
+      document.getElementById("btnSelectFundaTicker").addEventListener("click", () => {
+        selectTicker(document.getElementById("fundaTickerSearchInput").value);
+      });
+
+      document.getElementById("fundaTickerSearchInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          selectTicker(e.target.value);
+        }
+      });
+
+      document.getElementById("fundaWatchlistChipsBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-funda-sym]");
+        if (btn) selectTicker(btn.getAttribute("data-funda-sym"));
+      });
+
       document.getElementById("timeframeBar").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-tf]");
         if (!btn) return;
@@ -2179,41 +2208,6 @@
         setActiveTab("chart");
       });
 
-      /* Broker Pembelian & Penjualan Form Submit & Reset */
-      document.getElementById("brokerEntryForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const side = document.getElementById("brokerSideSelect").value;
-        const code = document.getElementById("brokerCodeSelect").value;
-        const lot = Math.max(1, Math.round(Number(document.getElementById("brokerLotInput").value) || 0));
-        const valB = Math.max(0.1, Number(document.getElementById("brokerValInput").value) || 0);
-        const avg = Math.max(1, snapToBeiTick(Number(document.getElementById("brokerAvgInput").value) || 1));
-
-        const flow = getBrokerFlowForSymbol(currentSymbol);
-        const targetList = side === "buy" ? flow.buyers : flow.sellers;
-        const existingIdx = targetList.findIndex(item => item.code === code);
-        if (existingIdx >= 0) {
-          targetList[existingIdx] = { code, lot, valB, avg };
-        } else {
-          targetList.push({ code, lot, valB, avg });
-        }
-        targetList.sort((a, b) => b.valB - a.valB);
-        saveBrokerFlowForSymbol(currentSymbol, flow);
-
-        document.getElementById("brokerLotInput").value = "";
-        document.getElementById("brokerValInput").value = "";
-        document.getElementById("brokerAvgInput").value = "";
-        renderBandarTab();
-        showNotice(`Data Broker ${side === "buy" ? "Pembelian" : "Penjualan"} (${code}) untuk ${currentSymbol} berhasil disimpan.`);
-      });
-
-      document.getElementById("btnResetBrokerData").addEventListener("click", () => {
-        const customAll = readJsonStorage(KEY_BROKER_STORE, {});
-        delete customAll[currentSymbol];
-        writeJsonStorage(KEY_BROKER_STORE, customAll);
-        renderBandarTab();
-        showNotice(`Data Broker Summary ${currentSymbol} dikembalikan ke default.`);
-      });
-
       ["calcCapitalInput", "calcEntryPriceInput", "calcTpTickInput", "calcClTickInput", "avgDownDropTicks", "avgDownAddLots"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener("input", renderCalcTab);
@@ -2223,6 +2217,16 @@
 
       document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
         btn.addEventListener("click", () => setActiveTab(btn.getAttribute("data-tab-nav")));
+      });
+
+      document.querySelectorAll("[data-guide-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetTab = btn.getAttribute("data-guide-jump");
+          if (targetTab) {
+            setActiveTab(targetTab);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
       });
 
       const srHostEl = document.getElementById("srPivotCanvasHost");
