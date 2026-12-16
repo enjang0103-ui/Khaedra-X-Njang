@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="id" class="dark" style="color-scheme: dark;">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="supported-color-schemes" content="dark" />
   <meta name="theme-color" content="#090d16" />
+  <meta name="color-scheme" content="dark only" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,6 +33,8 @@
     };
   </script>
   <style>
+    :root { color-scheme: dark; }
+    svg { forced-color-adjust: none; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; width: 100%; min-height: 100dvh;
@@ -54,7 +55,22 @@
     .nr-emblem-anim { animation: nrPulse 1.8s ease-in-out infinite; }
   </style>
 </head>
-<body class="bg-bgMain text-slate-100 antialiased selection:bg-skyAcc/30 selection:text-sky-200 w-full min-h-screen" style="color-scheme: dark;">
+<body class="bg-bgMain text-slate-100 antialiased selection:bg-skyAcc/30 selection:text-sky-200 w-full min-h-screen">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="nrMetalShared" x1="12" y1="14" x2="128" y2="86" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="55%" stop-color="#cbd5e1"/>
+        <stop offset="100%" stop-color="#64748b"/>
+      </linearGradient>
+      <linearGradient id="nrBoltShared" x1="20" y1="82" x2="124" y2="18" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#0284c7"/>
+        <stop offset="50%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#00e676"/>
+      </linearGradient>
+    </defs>
+  </svg>
 
   <!-- ==================== 1. SPLASH SCREEN ==================== -->
   <div id="splashScreen" class="fixed inset-0 z-50 w-full h-full bg-bgMain flex flex-col items-center justify-center p-6 select-none">
@@ -72,7 +88,7 @@
             <stop offset="100%" stop-color="#00e676" />
           </linearGradient>
         </defs>
-        <rect x="2" y="2" width="136" height="96" rx="18" fill="transparent" stroke="#1d273b" stroke-width="2" />
+        <rect x="2" y="2" width="136" height="96" rx="18" fill="#090d16" stroke="#1d273b" stroke-width="2" />
         <path d="M20 76V24H32L56 57V24H67V76H55L31 43V76H20Z" fill="url(#nrMetalGrad)" />
         <path d="M72 24H104C115 24 122 30 122 39C122 46 117 51 110 53L123 76H109L98 55H83V76H72V24ZM83 34V46H103C108 46 111 43 111 40C111 36 108 34 103 34H83Z" fill="url(#nrMetalGrad)" />
         <path d="M24 79L79 45L73 41L125 19L86 52L92 56L24 79Z" fill="url(#nrBoltGrad)" />
@@ -92,9 +108,10 @@
       <div class="flex flex-col items-center text-center">
         <div class="w-16 h-16 rounded-2xl bg-bgMain border border-skyAcc/50 flex items-center justify-center mb-2.5 shadow-lg">
           <svg viewBox="0 0 140 100" class="w-14 h-11 block" role="img" aria-label="NR Auth Monogram">
-            <path d="M20 76V24H32L56 57V24H67V76H55L31 43V76H20Z" style="fill:#f8fafc;" />
-            <path d="M72 24H104C115 24 122 30 122 39C122 46 117 51 110 53L123 76H109L98 55H83V76H72V24ZM83 34V46H103C108 46 111 43 111 40C111 36 108 34 103 34H83Z" style="fill:#cbd5e1;" />
-            <path d="M24 79L79 45L73 41L125 19L86 52L92 56L24 79Z" style="fill:#38bdf8;" />
+            <rect x="2" y="2" width="136" height="96" rx="18" fill="#090d16" stroke="#1d273b" stroke-width="2"/>
+            <path d="M20 76V24H32L56 57V24H67V76H55L31 43V76H20Z" fill="url(#nrMetalShared)"/>
+            <path d="M72 24H104C115 24 122 30 122 39C122 46 117 51 110 53L123 76H109L98 55H83V76H72V24ZM83 34V46H103C108 46 111 43 111 40C111 36 108 34 103 34H83Z" fill="url(#nrMetalShared)"/>
+            <path d="M24 79L79 45L73 41L125 19L86 52L92 56L24 79Z" fill="url(#nrBoltShared)"/>
           </svg>
         </div>
         <h2 class="text-base sm:text-lg font-extrabold tracking-wide text-white">NjangV02</h2>
@@ -138,9 +155,10 @@
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-7 h-7 rounded-lg bg-bgMain border border-skyAcc/40 flex items-center justify-center shrink-0">
             <svg viewBox="0 0 140 100" class="w-6 h-4 block" aria-hidden="true">
-              <path d="M20 76V24H32L56 57V24H67V76H55L31 43V76H20Z" style="fill:#f8fafc;" />
-              <path d="M72 24H104C115 24 122 30 122 39C122 46 117 51 110 53L123 76H109L98 55H83V76H72V24ZM83 34V46H103C108 46 111 43 111 40C111 36 108 34 103 34H83Z" style="fill:#cbd5e1;" />
-              <path d="M24 79L79 45L73 41L125 19L86 52L92 56L24 79Z" style="fill:#38bdf8;" />
+              <rect width="140" height="100" rx="14" fill="#090d16" />
+              <path d="M20 76V24H32L56 57V24H67V76H55L31 43V76H20Z" fill="url(#nrMetalShared)" />
+              <path d="M72 24H104C115 24 122 30 122 39C122 46 117 51 110 53L123 76H109L98 55H83V76H72V24ZM83 34V46H103C108 46 111 43 111 40C111 36 108 34 103 34H83Z" fill="url(#nrMetalShared)" />
+              <path d="M24 79L79 45L73 41L125 19L86 52L92 56L24 79Z" fill="url(#nrBoltShared)" />
             </svg>
           </div>
           <div class="min-w-0">
@@ -331,44 +349,37 @@
 
       <!-- ==================== TAB 4: CALC ==================== -->
       <section id="tab-calc" class="workspace-tab hidden w-full space-y-3">
-        <!-- Toolbar Pilihan Semua Saham IDX di Menu Kalkulator -->
-        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-2.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-skyAcc">Pilihan Semua Saham IDX</span>
               <h2 id="calcHeading" class="text-sm sm:text-base font-extrabold text-white">Kalkulator Scalping BEI · BBCA</h2>
-              <p id="calcCompanySubtitle" class="text-[11px] text-slate-400">Bank Central Asia Tbk · Perbankan · Fraksi Ref. Rp 25</p>
+              <p id="calcCompanySubtitle" class="text-[11px] text-slate-400">Bank Central Asia Tbk · Perbankan · Fraksi ref. Rp 25</p>
             </div>
-            <div class="flex items-center gap-1.5 self-start sm:self-center">
-              <span id="calcTickerPill" class="px-2.5 py-1 rounded-lg bg-skyAcc/20 text-skyAcc text-[10px] font-bold font-mono">IDX:BBCA</span>
-              <span class="px-2 py-1 rounded-lg bg-skyAcc/15 border border-skyAcc/40 text-skyAcc text-[10px] font-bold">Fee Beli 0.15% / Jual 0.25%</span>
-            </div>
+            <span class="px-2 py-0.5 rounded bg-skyAcc/15 text-skyAcc text-[10px] font-bold">Fee Beli 0.15% / Jual 0.25%</span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-2 pt-2 border-t border-borderSub/60 items-center">
-            <div class="md:col-span-6">
-              <label for="calcAllStocksSelect" class="block text-[10px] font-semibold text-slate-400 mb-1">Pilih Dari Daftar Semua Saham IDX</label>
-              <select id="calcAllStocksSelect"
-                class="w-full px-3 py-2 rounded-xl bg-bgMain border border-borderSub text-xs font-bold text-white focus:outline-none focus:border-skyAcc cursor-pointer">
-              </select>
+          <!-- Pemilih Semua Saham IDX -->
+          <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-bold text-skyAcc">Pilihan Semua Saham IDX</span>
+              <span id="calcAllStocksCount" class="text-[10px] font-mono text-slate-400">Semua Emiten BEI</span>
             </div>
-            <div class="md:col-span-6">
-              <label for="calcTickerSearchInput" class="block text-[10px] font-semibold text-slate-400 mb-1">Ketik Kode Saham (4 Huruf) / Sinkron Harga</label>
-              <div class="flex items-center gap-1.5">
-                <input id="calcTickerSearchInput" list="calcAllStocksDatalist" type="text" maxlength="4" placeholder="KODE IDX (mis. BBRI)"
-                  autocapitalize="characters" spellcheck="false"
-                  class="flex-1 px-3 py-2 rounded-xl bg-bgMain border border-borderSub text-xs font-extrabold uppercase text-white placeholder:text-slate-500 placeholder:normal-case placeholder:font-normal focus:outline-none focus:border-skyAcc min-w-0" />
-                <datalist id="calcAllStocksDatalist"></datalist>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <div class="sm:col-span-6">
+                <select id="calcAllStocksSelect" aria-label="Pilih Semua Saham IDX"
+                  class="w-full px-3 py-2 rounded-xl bg-bgCard border border-borderSub text-xs font-bold text-white focus:outline-none focus:border-skyAcc cursor-pointer"></select>
+              </div>
+              <div class="sm:col-span-6 flex items-center gap-1.5">
+                <input id="calcTickerSearchInput" type="text" maxlength="4" list="idxAllStocksDatalist" placeholder="KODE IDX"
+                  class="flex-1 px-3 py-2 rounded-xl bg-bgCard border border-borderSub text-xs font-extrabold uppercase text-white placeholder:text-slate-500 focus:outline-none focus:border-skyAcc min-w-0" />
+                <datalist id="idxAllStocksDatalist"></datalist>
                 <button id="btnSelectCalcTicker" type="button" class="px-3.5 py-2 rounded-xl bg-skyAcc text-slate-950 font-extrabold text-xs cursor-pointer shrink-0">Pilih</button>
-                <button id="btnCalcSyncLivePrice" type="button" title="Ambil harga terakhir dari Worker untuk emiten ini" class="px-3 py-2 rounded-xl bg-bullGreen/15 border border-bullGreen/40 text-bullGreen font-extrabold text-xs hover:bg-bullGreen/25 cursor-pointer shrink-0">Sync Harga</button>
+                <button id="btnSyncCalcPrice" type="button" title="Ambil harga terakhir dari Worker" class="px-3 py-2 rounded-xl bg-bullGreen/15 border border-bullGreen/40 text-bullGreen font-extrabold text-xs cursor-pointer shrink-0">Sync Harga</button>
               </div>
             </div>
+            <div id="calcWatchlistChipsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-4 pb-0.5"></div>
           </div>
 
-          <div id="calcWatchlistChipsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-4 pb-0.5"></div>
-        </div>
-
-        <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             <div>
               <label for="calcCapitalInput" class="block text-[10px] text-slate-400 mb-1">Modal Utama (Rp)</label>
@@ -412,7 +423,7 @@
         <div class="w-full bg-bgCard border border-borderSub rounded-2xl p-3 sm:p-4 space-y-3">
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-white">Dividen KSEI</h2>
-            <p class="text-[11px] text-slate-400">Scan seluruh saham untuk melihat detail dividen berikutnya yang sudah diumumkan KSEI.</p>
+            <p class="text-[11px] text-slate-400">Scan seluruh saham untuk melihat detail dividen berikutnya yang sudah diumumkan KSEI atau katalog emiten IDX.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btnDivScan" type="button" class="px-4 py-2 rounded-xl bg-skyAcc text-slate-950 font-extrabold text-xs cursor-pointer">Scan ulang semua saham</button>
@@ -425,7 +436,7 @@
           </div>
           <p id="divStatusLine" class="text-[11px] text-slate-400 leading-relaxed"></p>
           <p class="text-[10px] text-slate-500 leading-relaxed">
-            Sumber dividen: KSEI. Harga acuan dari Worker (dapat tertunda). Yield next = dividen berikutnya per saham ÷ harga terakhir × 100%, bukan yield tahunan.
+            Sumber dividen: KSEI / Katalog IDX. Harga acuan dari Worker (dapat tertunda). Yield next = dividen berikutnya per saham ÷ harga terakhir × 100%, bukan yield tahunan.
             Jadwal yang belum diumumkan dibiarkan kosong. Cum atau ex yang sudah lewat tidak berarti pembelian baru masih berhak dividen.
           </p>
 
@@ -601,7 +612,7 @@
                 <div class="space-y-1">
                   <div class="text-xs font-extrabold text-white">Hitung Fraksi Tick, Lot &amp; Rasio R:R (<span class="text-skyAcc">Calc</span>)</div>
                   <p class="text-[11px] text-slate-300 leading-relaxed">
-                    Pilih dari daftar semua saham IDX atau masukkan harga entry untuk menghitung otomatis kelipatan fraksi resmi BEI (<span class="font-mono text-white">Rp 1</span> s.d. <span class="font-mono text-white">Rp 25</span>), level Stop Loss (<span class="text-bearRed font-bold">-2 Tick</span>), Take Profit (<span class="text-bullGreen font-bold">+3 Tick</span>), modal per lot, dan rasio R:R sebelum order di sekuritas (Ajaib/Stockbit).
+                    Pilih saham dari daftar lengkap emiten IDX atau masukkan harga entry untuk menghitung otomatis kelipatan fraksi resmi BEI (<span class="font-mono text-white">Rp 1</span> s.d. <span class="font-mono text-white">Rp 25</span>), level Stop Loss (<span class="text-bearRed font-bold">-2 Tick</span>), Take Profit (<span class="text-bullGreen font-bold">+3 Tick</span>), modal per lot, dan rasio R:R sebelum order di sekuritas (Ajaib/Stockbit).
                   </p>
                 </div>
               </div>
@@ -766,9 +777,9 @@
         renderWatchlistChips();
         renderRadarTab();
         renderMomentumTab();
+        renderCalcStockSelector();
         renderFundaTab();
         renderDividenTab();
-        renderCalcTab();
       }
 
       function addToWatchlist(raw) {
@@ -1027,7 +1038,6 @@
       let activeSupportPrice = 0;
       let activeResistancePrice = 0;
       let srFetchSeq = 0;
-      let calcSyncSeq = 0;
 
       let fullCandles = [];
       let chartStatus = "Memuat data...";
@@ -1506,11 +1516,7 @@
         });
       }
 
-      function renderRealCandlestickChart() {
-        drawMainChart();
-      }
-
-      /* ==================== SUPPORT & RESISTANCE PIVOT ENGINE (DATA ASLI WORKER SAJA) ==================== */
+      /* ==================== SUPPORT & RESISTANCE PIVOT ENGINE ==================== */
       function findStrictPivotExtremes(candles) {
         if (!Array.isArray(candles) || candles.length < 3) {
           return { supportIdx: -1, resistanceIdx: -1, supportPrice: 0, resistancePrice: 0 };
@@ -1943,87 +1949,89 @@
         }).join("");
       }
 
-      /* ==================== KALKULATOR ALL-STOCKS PICKER & LIVE PRICE SYNC ==================== */
-      function getAllIdxStocksUniverse() {
-        const stockMap = new Map();
-        Object.keys(IDX_META).forEach(sym => {
-          if (isValidSymbol(sym)) {
-            stockMap.set(sym, {
-              symbol: sym,
-              name: IDX_META[sym].name || `${sym} Tbk`,
-              sector: IDX_META[sym].sector || "Emiten IDX",
-              tickLabel: IDX_META[sym].tickLabel || "-"
-            });
-          }
-        });
-        WATCHLIST.forEach(sym => {
-          if (isValidSymbol(sym) && !stockMap.has(sym)) {
-            stockMap.set(sym, { symbol: sym, name: `${sym} Tbk`, sector: "Watchlist IDX", tickLabel: "-" });
-          }
-        });
-        if (typeof fundaScan !== "undefined" && Array.isArray(fundaScan.items)) {
-          fundaScan.items.forEach(it => {
-            if (isValidSymbol(it.symbol) && !stockMap.has(it.symbol)) {
-              stockMap.set(it.symbol, { symbol: it.symbol, name: it.name || `${it.symbol} Tbk`, sector: it.sector || "Emiten IDX", tickLabel: "-" });
-            }
-          });
-        }
-        if (typeof divState !== "undefined" && Array.isArray(divState.items)) {
-          divState.items.forEach(it => {
-            if (isValidSymbol(it.symbol) && !stockMap.has(it.symbol)) {
-              stockMap.set(it.symbol, { symbol: it.symbol, name: it.name || `${it.symbol} Tbk`, sector: "Emiten IDX", tickLabel: "-" });
-            }
-          });
-        }
-        if (isValidSymbol(currentSymbol) && !stockMap.has(currentSymbol)) {
-          stockMap.set(currentSymbol, { symbol: currentSymbol, name: `${currentSymbol} Tbk`, sector: "Emiten IDX", tickLabel: "-" });
-        }
-        return Array.from(stockMap.values()).sort((a, b) => a.symbol.localeCompare(b.symbol));
+      function getAllIdxSymbolsSorted() {
+        return [...new Set([...Object.keys(IDX_META), ...WATCHLIST])].filter(isValidSymbol).sort();
       }
 
-      async function syncCalcLivePriceForSymbol(sym, silent) {
-        const btn = document.getElementById("btnCalcSyncLivePrice");
+      function renderCalcStockSelector() {
+        const allSyms = getAllIdxSymbolsSorted();
+        const selectEl = document.getElementById("calcAllStocksSelect");
+        const datalistEl = document.getElementById("idxAllStocksDatalist");
+        const countEl = document.getElementById("calcAllStocksCount");
+        const searchEl = document.getElementById("calcTickerSearchInput");
+        const chipsBar = document.getElementById("calcWatchlistChipsBar");
+
+        if (countEl) countEl.textContent = `${allSyms.length} Emiten IDX`;
+
+        if (selectEl) {
+          selectEl.innerHTML = allSyms.map(sym => {
+            const name = (IDX_META[sym] && IDX_META[sym].name) || `${sym} Tbk`;
+            return `<option value="${sym}" ${sym === currentSymbol ? "selected" : ""}>${sym} — ${escHtml(name)}</option>`;
+          }).join("");
+          selectEl.value = currentSymbol;
+        }
+
+        if (datalistEl) {
+          datalistEl.innerHTML = allSyms.map(sym => {
+            const name = (IDX_META[sym] && IDX_META[sym].name) || `${sym} Tbk`;
+            return `<option value="${sym}">${escHtml(name)}</option>`;
+          }).join("");
+        }
+
+        if (searchEl && document.activeElement !== searchEl) {
+          searchEl.value = currentSymbol;
+        }
+
+        if (chipsBar) {
+          chipsBar.innerHTML = WATCHLIST.map(sym => {
+            const isActive = sym === currentSymbol;
+            const cls = isActive
+              ? "px-2.5 py-1 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-[11px] shrink-0 cursor-pointer"
+              : "px-2.5 py-1 rounded-lg bg-bgCard border border-borderSub text-slate-300 font-semibold text-[11px] shrink-0 hover:border-skyAcc cursor-pointer";
+            return `<button type="button" data-calc-sym="${sym}" class="${cls}">${sym}</button>`;
+          }).join("");
+        }
+      }
+
+      async function syncCalcEntryPriceFromWorker(sym) {
+        const target = sym || currentSymbol;
+        const btn = document.getElementById("btnSyncCalcPrice");
         const entryInput = document.getElementById("calcEntryPriceInput");
         if (!entryInput) return;
 
-        const reqId = ++calcSyncSeq;
-        if (btn && !silent) {
+        if (btn) {
           btn.disabled = true;
           btn.textContent = "Sync...";
         }
 
         try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 7000);
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 8000);
           let data;
           try {
-            data = await fetchWorkerSeries(sym, "1d", controller.signal);
+            data = await fetchWorkerSeries(target, "1d", ctrl.signal);
           } finally {
             clearTimeout(timer);
           }
 
-          if (reqId !== calcSyncSeq || sym !== currentSymbol) return;
-
-          const livePrice = Number(data && data.price);
-          const fallbackClose = (data && Array.isArray(data.candles) && data.candles.length)
+          if (target !== currentSymbol) return;
+          const live = Number(data && data.price);
+          const lastCandle = data && Array.isArray(data.candles) && data.candles.length
             ? Number(data.candles[data.candles.length - 1].close)
             : NaN;
-          const resolvedPrice = (Number.isFinite(livePrice) && livePrice > 0)
-            ? livePrice
-            : ((Number.isFinite(fallbackClose) && fallbackClose > 0) ? fallbackClose : NaN);
-
-          if (Number.isFinite(resolvedPrice) && resolvedPrice > 0) {
-            entryInput.value = snapToBeiTick(resolvedPrice);
+          const px = Number.isFinite(live) && live > 0 ? live : lastCandle;
+          if (Number.isFinite(px) && px > 0) {
+            entryInput.value = snapToBeiTick(px);
             renderCalcTab();
-          } else if (!silent) {
-            showNotice(`Harga terakhir untuk ${sym} belum tersedia dari server. Silakan isi harga entry secara manual.`);
+          } else {
+            showNotice(`Harga ${target} belum tersedia dari Worker. Isi harga entry secara manual.`);
           }
         } catch (_) {
-          if (reqId === calcSyncSeq && !silent) {
-            showNotice(`Gagal mengambil harga live ${sym}. Silakan masukkan harga entry secara manual.`);
+          if (target === currentSymbol) {
+            showNotice(`Gagal mengambil harga ${target} dari Worker. Silakan isi harga manual.`);
           }
         } finally {
-          if (btn && reqId === calcSyncSeq) {
+          if (btn) {
             btn.disabled = false;
             btn.textContent = "Sync Harga";
           }
@@ -2033,62 +2041,23 @@
       function renderCalcTab() {
         const heading = document.getElementById("calcHeading");
         const subtitle = document.getElementById("calcCompanySubtitle");
-        const tickerPill = document.getElementById("calcTickerPill");
-        const allSelect = document.getElementById("calcAllStocksSelect");
-        const allDatalist = document.getElementById("calcAllStocksDatalist");
-        const calcSearchInput = document.getElementById("calcTickerSearchInput");
-        const calcChipsBar = document.getElementById("calcWatchlistChipsBar");
         const entryInput = document.getElementById("calcEntryPriceInput");
         const outputGrid = document.getElementById("calcOutputGrid");
         const avgBox = document.getElementById("avgDownResultBox");
         if (!heading || !entryInput || !outputGrid || !avgBox) return;
 
-        const allStocks = getAllIdxStocksUniverse();
+        renderCalcStockSelector();
         const meta = IDX_META[currentSymbol] || { name: `${currentSymbol} Tbk`, sector: "Bursa Efek Indonesia", tickLabel: "-" };
-
         heading.textContent = `Kalkulator Scalping BEI · ${currentSymbol}`;
         if (subtitle) {
-          subtitle.textContent = `${meta.name} · ${meta.sector} · Fraksi Ref. ${meta.tickLabel || "-"}`;
-        }
-        if (tickerPill) tickerPill.textContent = tvSymbol(currentSymbol);
-
-        if (allSelect) {
-          const expectedCount = allStocks.length;
-          if (allSelect.options.length !== expectedCount) {
-            allSelect.innerHTML = allStocks.map(st =>
-              `<option value="${escHtml(st.symbol)}">${escHtml(st.symbol)} — ${escHtml(st.name)}</option>`
-            ).join("");
-          }
-          if (allSelect.value !== currentSymbol) {
-            allSelect.value = currentSymbol;
-          }
-        }
-
-        if (allDatalist && allDatalist.options.length !== allStocks.length) {
-          allDatalist.innerHTML = allStocks.map(st =>
-            `<option value="${escHtml(st.symbol)}">${escHtml(st.name)}</option>`
-          ).join("");
-        }
-
-        if (calcSearchInput && document.activeElement !== calcSearchInput) {
-          calcSearchInput.value = currentSymbol;
-        }
-
-        if (calcChipsBar) {
-          calcChipsBar.innerHTML = WATCHLIST.map(sym => {
-            const isActive = sym === currentSymbol;
-            const cls = isActive
-              ? "px-2.5 py-1 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-[11px] shrink-0 cursor-pointer"
-              : "px-2.5 py-1 rounded-lg bg-bgMain border border-borderSub text-slate-300 font-semibold text-[11px] shrink-0 hover:border-skyAcc cursor-pointer";
-            return `<button type="button" data-calc-sym="${sym}" class="${cls}">${sym}</button>`;
-          }).join("");
+          subtitle.textContent = `${meta.name} · ${meta.sector} · Fraksi ref. ${meta.tickLabel || "-"}`;
         }
 
         const rawEntry = Number(entryInput.value);
         if (!Number.isFinite(rawEntry) || rawEntry < 1) {
           outputGrid.innerHTML = `
             <div class="col-span-2 sm:col-span-4 p-3 rounded-xl bg-bgMain border border-borderSub text-center text-[11px] text-slate-400">
-              Pilih saham IDX di atas atau tekan <span class="text-bullGreen font-bold">Sync Harga</span> / isi harga entry manual untuk menghitung lot, fraksi BEI, TP, CL, dan rasio R:R.
+              Pilih saham IDX di atas atau masukkan harga entry dari chart, level Support/Resistance, atau aplikasi Ajaib/Stockbit Anda untuk menghitung lot, fraksi BEI, TP, CL, dan rasio R:R.
             </div>
           `;
           avgBox.innerHTML = `<div class="text-center text-[11px] text-slate-400">Menunggu harga entry...</div>`;
@@ -2172,14 +2141,15 @@
         `;
       }
 
-      /* ==================== DIVIDEN KSEI (data dari Worker: GET /dividends) ==================== */
+      /* ==================== DIVIDEN KSEI (Worker + Fallback Katalog IDX) ==================== */
       const divState = {
         manual: (function () {
           const r = readJsonStorage("njangv02_div_manual_v1", []);
           return Array.isArray(r) ? r.filter(x => x && isValidSymbol(x.symbol) && Number(x.dps) > 0) : [];
         })(),
         prices: {},
-        items: [], meta: null, loading: false, loaded: false, error: "", sortKey: "cum", sortDir: 1, page: 1, perPage: 10 };
+        items: [], meta: null, loading: false, loaded: false, error: "", sortKey: "yieldNext", sortDir: -1, page: 1, perPage: 10
+      };
       const DIV_COLS = [
         { k: "symbol", l: "Saham" },
         { k: "announced", l: "Pengumuman" },
@@ -2208,120 +2178,11 @@
       }
 
       function divStage(it) {
-        if (it.stage) return it.stage;
         if (!it.announced) return "Belum diumumkan";
+        if (it.source === "Katalog IDX") return it.ex ? `Historis (Ex: ${it.ex})` : "Referensi historis IDX";
         if (it.cum && /^\d{4}-\d{2}-\d{2}$/.test(it.cum) && it.cum < getWibDateKey()) return "Cum sudah lewat; cek hak dividen";
         if (it.cum) return "Cum belum lewat";
         return "Jadwal belum lengkap";
-      }
-
-      function normDiv(it) {
-        const dps = Number(it.dps);
-        const price = Number(it.price);
-        const o = {
-          symbol: String(it.symbol || "").toUpperCase(),
-          name: it.name || "",
-          announced: Boolean(it.announced),
-          dps: Number.isFinite(dps) && dps > 0 ? dps : null,
-          price: Number.isFinite(price) && price > 0 ? price : null,
-          cum: it.cum || null,
-          ex: it.ex || null,
-          recording: it.recording || null,
-          payment: it.payment || null,
-          priceTime: it.priceTime || null,
-          source: it.source || "KSEI",
-          sourceUrl: /^https:\/\//.test(it.sourceUrl || "") ? it.sourceUrl : "",
-          stage: it.stage || ""
-        };
-        o.yieldNext = o.dps && o.price ? (o.dps / o.price) * 100 : null;
-        o.stage = divStage(o);
-        return o;
-      }
-
-      function getDivItems() {
-        const bySym = new Map();
-        divState.items.forEach(x => {
-          const pr = divState.prices[x.symbol];
-          if (pr && !x.price) {
-            bySym.set(x.symbol, normDiv({ ...x, price: pr.price, priceTime: pr.time || x.priceTime }));
-          } else {
-            bySym.set(x.symbol, x);
-          }
-        });
-        divState.manual.forEach(m => {
-          const pr = divState.prices[m.symbol];
-          const meta = IDX_META[m.symbol];
-          bySym.set(m.symbol, normDiv({
-            symbol: m.symbol, name: meta ? meta.name : "", announced: true,
-            dps: m.dps, price: pr ? pr.price : null, priceTime: pr ? pr.time : null,
-            cum: m.cum, ex: m.ex, recording: m.recording, payment: m.payment, source: "Manual"
-          }));
-        });
-        return Array.from(bySym.values());
-      }
-
-      function saveManualDividends() {
-        writeJsonStorage("njangv02_div_manual_v1", divState.manual);
-      }
-
-      async function refreshPricesForSymbols(symbols) {
-        const unique = [...new Set((symbols || []).filter(isValidSymbol))];
-        if (!unique.length) return;
-        const BATCH_SIZE = 8;
-        for (let i = 0; i < unique.length; i += BATCH_SIZE) {
-          const chunk = unique.slice(i, i + BATCH_SIZE);
-          await Promise.all(chunk.map(async sym => {
-            try {
-              const ctrl = new AbortController();
-              const t = setTimeout(() => ctrl.abort(), 6000);
-              let r;
-              try {
-                r = await fetch(`${WORKER_BASE_URL}/?symbol=${encodeURIComponent(sym)}&tf=1d&_t=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
-              } finally {
-                clearTimeout(t);
-              }
-              const d = await r.json();
-              const pr = Number(d && d.price);
-              const fallbackClose = (d && Array.isArray(d.candles) && d.candles.length)
-                ? Number(d.candles[d.candles.length - 1].close)
-                : NaN;
-              const resolved = (Number.isFinite(pr) && pr > 0) ? pr : ((Number.isFinite(fallbackClose) && fallbackClose > 0) ? fallbackClose : NaN);
-              if (d && d.ok && Number.isFinite(resolved) && resolved > 0) {
-                divState.prices[sym] = { price: resolved, time: d.updatedAt || new Date().toISOString() };
-              }
-            } catch (_) {}
-          }));
-          renderDividenTab();
-        }
-      }
-
-      async function refreshManualPrices() {
-        const syms = divState.manual.map(x => x.symbol);
-        await refreshPricesForSymbols(syms);
-      }
-
-      function buildCatalogFallbackDividends() {
-        return Object.keys(IDX_META)
-          .filter(sym => isValidSymbol(sym) && Number(IDX_META[sym].div) > 0)
-          .map(sym => {
-            const m = IDX_META[sym];
-            const pr = divState.prices[sym];
-            const hasMonth = m.exDate && m.exDate !== "-";
-            return normDiv({
-              symbol: sym,
-              name: m.name || `${sym} Tbk`,
-              announced: true,
-              dps: Number(m.div),
-              price: pr ? pr.price : null,
-              priceTime: pr ? pr.time : null,
-              cum: null,
-              ex: hasMonth ? m.exDate : null,
-              recording: null,
-              payment: null,
-              source: "Katalog IDX",
-              stage: hasMonth ? `Estimasi jadwal rutin (${m.exDate})` : "Referensi dividen historis"
-            });
-          });
       }
 
       function normDiv(it) {
@@ -2346,8 +2207,36 @@
         return o;
       }
 
+      function buildCatalogDividendFallback() {
+        const out = [];
+        Object.keys(IDX_META).forEach(sym => {
+          const m = IDX_META[sym];
+          if (!isValidSymbol(sym) || !m || !(Number(m.div) > 0)) return;
+          const pr = divState.prices[sym];
+          out.push(normDiv({
+            symbol: sym,
+            name: m.name || `${sym} Tbk`,
+            announced: true,
+            dps: Number(m.div),
+            price: pr ? pr.price : null,
+            priceTime: pr ? pr.time : null,
+            ex: m.exDate && m.exDate !== "-" ? m.exDate : null,
+            source: "Katalog IDX"
+          }));
+        });
+        return out;
+      }
+
       function getDivItems() {
-        const bySym = new Map(divState.items.map(x => [x.symbol, x]));
+        const bySym = new Map();
+        divState.items.forEach(x => {
+          const pr = divState.prices[x.symbol];
+          if (!x.price && pr) {
+            bySym.set(x.symbol, normDiv({ ...x, price: pr.price, priceTime: pr.time }));
+          } else {
+            bySym.set(x.symbol, x);
+          }
+        });
         divState.manual.forEach(m => {
           const pr = divState.prices[m.symbol];
           const meta = IDX_META[m.symbol];
@@ -2364,17 +2253,28 @@
         writeJsonStorage("njangv02_div_manual_v1", divState.manual);
       }
 
+      async function refreshDividendPrices(symbolsList) {
+        const syms = [...new Set(symbolsList)].filter(isValidSymbol);
+        const batchSize = 6;
+        for (let i = 0; i < syms.length; i += batchSize) {
+          const batch = syms.slice(i, i + batchSize);
+          await Promise.all(batch.map(async sym => {
+            try {
+              const r = await fetch(`${WORKER_BASE_URL}/?symbol=${encodeURIComponent(sym)}&tf=1d&_t=${Date.now()}`, { cache: "no-store" });
+              const d = await r.json();
+              const pr = Number(d && d.price);
+              if (d && d.ok && Number.isFinite(pr) && pr > 0) {
+                divState.prices[sym] = { price: pr, time: d.updatedAt || null };
+              }
+            } catch (_) {}
+          }));
+          if (activeTab === "dividen") renderDividenTab();
+        }
+      }
+
       async function refreshManualPrices() {
         const syms = divState.manual.map(x => x.symbol);
-        await Promise.all(syms.map(async sym => {
-          try {
-            const r = await fetch(`${WORKER_BASE_URL}/?symbol=${encodeURIComponent(sym)}&tf=1d&_t=${Date.now()}`, { cache: "no-store" });
-            const d = await r.json();
-            const pr = Number(d && d.price);
-            if (d && d.ok && Number.isFinite(pr) && pr > 0) divState.prices[sym] = { price: pr, time: d.updatedAt || null };
-          } catch (_) {}
-        }));
-        renderDividenTab();
+        await refreshDividendPrices(syms);
       }
 
       function addManualDividend() {
@@ -2408,6 +2308,7 @@
         renderDividenTab();
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 12000);
+        let usedFallback = false;
         try {
           const url = `${WORKER_BASE_URL}/dividends?${force ? "refresh=1&" : ""}_t=${Date.now()}`;
           const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
@@ -2418,30 +2319,20 @@
           divState.meta = data;
           divState.loaded = true;
         } catch (_) {
-          const fallbackItems = buildCatalogFallbackDividends();
-          divState.items = fallbackItems;
-          divState.meta = {
-            scannedAt: new Date().toISOString(),
-            coverage: {
-              matched: Object.keys(IDX_META).length,
-              announced: fallbackItems.length
-            },
-            coverageNote: "Endpoint otomatis KSEI (/dividends) belum tersedia di Worker. Menampilkan katalog referensi dividen emiten IDX beserta harga live dari Worker."
-          };
+          divState.items = buildCatalogDividendFallback();
+          divState.meta = null;
           divState.loaded = true;
-          divState.error = `Menampilkan ${fallbackItems.length} emiten dividen dari Katalog IDX (harga observasi disinkronkan dari Worker).`;
-          const onlyAnnEl = document.getElementById("divOnlyAnnounced");
-          if (onlyAnnEl) onlyAnnEl.checked = false;
+          usedFallback = true;
+          divState.error = `Menampilkan ${divState.items.length} emiten dividen dari Katalog IDX + harga Worker (endpoint /dividends di Worker belum tersedia).`;
         } finally {
           clearTimeout(timer);
           divState.loading = false;
           divState.page = 1;
           renderDividenTab();
-          const symsToPrice = [...new Set([
-            ...divState.manual.map(x => x.symbol),
-            ...divState.items.filter(x => !x.price).map(x => x.symbol)
-          ])];
-          refreshPricesForSymbols(symsToPrice);
+          const priceTargets = usedFallback
+            ? [...divState.manual.map(x => x.symbol), ...WATCHLIST, ...divState.items.slice(0, 24).map(x => x.symbol)]
+            : divState.manual.map(x => x.symbol);
+          refreshDividendPrices(priceTargets);
         }
       }
 
@@ -2513,12 +2404,12 @@
           if (m.scannedAt) parts.push(`KSEI diambil ${fmtWib(m.scannedAt)}`);
           status.textContent = parts.join(" · ") || "Data dividen dimuat.";
         } else {
-          status.textContent = divState.manual.length ? `${divState.manual.length} pengumuman manual. Ketuk Scan ulang untuk mencoba sumber otomatis.` : "Belum ada data. Ketuk Scan ulang semua saham atau tambahkan pengumuman manual.";
+          status.textContent = divState.manual.length ? `${divState.manual.length} pengumuman manual. Ketuk Scan ulang untuk memuat katalog dividen.` : "Belum ada data. Ketuk Scan ulang semua saham atau tambahkan pengumuman manual.";
         }
-        caption.textContent = `Hanya saham yang akan membagikan dividen · satu dividen tunai berikutnya per emiten`;
+        caption.textContent = `Daftar emiten pembagi dividen IDX · satu dividen tunai per emiten`;
 
         if (!view.length) {
-          const msg = divState.loading ? "Memuat..." : (divState.error ? "Belum ada pengumuman. Tambahkan secara manual lewat form di atas." : "Tidak ada saham yang akan membagikan dividen saat ini.");
+          const msg = divState.loading ? "Memuat..." : "Tidak ada saham pembagi dividen yang cocok dengan filter saat ini.";
           tbody.innerHTML = `<tr><td colspan="${DIV_COLS.length}" class="py-6 px-3 text-center text-[11px] text-slate-500">${msg}</td></tr>`;
         } else {
           tbody.innerHTML = view.map(it => {
@@ -2528,9 +2419,7 @@
             const del = it.source === "Manual"
               ? `<button type="button" data-div-del="${escHtml(it.symbol)}" class="ml-2 px-2 py-0.5 rounded bg-bearRed/15 border border-bearRed/40 text-rose-300 text-[10px] font-bold cursor-pointer">Hapus</button>`
               : "";
-            const badgeText = it.source === "Katalog IDX"
-              ? "Referensi IDX"
-              : (it.announced ? "Diumumkan KSEI" : "Belum diumumkan");
+            const badgeText = it.source === "Katalog IDX" ? "Katalog IDX" : (it.announced ? "Diumumkan KSEI" : "Belum diumumkan");
             return `
               <tr class="hover:bg-bgCard/70">
                 <td class="py-3 px-3">
@@ -2554,7 +2443,7 @@
 
         document.getElementById("divCoverageBody").textContent =
           (m && m.coverageNote) ||
-          "Hanya pengumuman yang tampil di sumber KSEI yang dipindai. Saham tanpa pengumuman belum tentu tidak akan membagi dividen, hanya belum terverifikasi.";
+          "Jika endpoint otomatis KSEI (/dividends) di Worker belum tersedia, tabel menggunakan referensi DPS dividen historis dari katalog emiten IDX dan harga terakhir dari Worker.";
         document.getElementById("divPageInfo").textContent = total
           ? `${start + 1}–${start + view.length} dari ${total} saham · halaman ${divState.page}/${pages}`
           : "0 saham";
@@ -2587,69 +2476,62 @@
         if (sc >= 75) return { t: "Sangat Bagus", c: "text-bullGreen", bar: "bg-bullGreen" };
         if (sc >= 60) return { t: "Bagus", c: "text-skyAcc", bar: "bg-skyAcc" };
         if (sc >= 45) return { t: "Cukup", c: "text-supYellow", bar: "bg-supYellow" };
-        return { t: "Lemah", c: "text-bearRed", bar: "bg-bearRed" };
-      }
-
-      async function loadFundaFromWorker() {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 15000);
-        try {
-          const res = await fetch(`${WORKER_BASE_URL}/fundamentals?_t=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
-          if (!res.ok) return null;
-          const d = await res.json();
-          if (d && d.ok && Array.isArray(d.items) && d.items.length) return d.items;
-        } catch (_) {
-        } finally {
-          clearTimeout(timer);
-        }
-        return null;
+        return { t: "Risiko", c: "text-bearRed", bar: "bg-bearRed" };
       }
 
       async function scanFundamentals() {
         if (fundaScan.loading) return;
         fundaScan.loading = true;
-        fundaScan.progressText = "Menghubungkan ke server data IDX...";
+        fundaScan.progressText = "Mengambil daftar saham IDX dari Worker...";
         renderFundaScan();
 
-        let source = "Worker IDX";
-        let raw = await loadFundaFromWorker();
-
-        if (!raw) {
-          const universe = [...new Set([...Object.keys(IDX_META), ...WATCHLIST])].filter(isValidSymbol);
-          raw = universe.map(sym => ({
-            symbol: sym,
-            ...(IDX_META[sym] || { name: `${sym} Tbk`, sector: "Bursa Efek Indonesia", per: "-", pbv: "-", roe: "-", der: "-", cap: "-" })
-          }));
-          source = `Katalog statis (${universe.length} emiten, bukan data live). Endpoint /fundamentals di Worker belum tersedia`;
-        }
-
-        const items = [];
-        raw.forEach(m => {
-          const sym = String(m.symbol || "").toUpperCase();
-          if (!isValidSymbol(sym)) return;
-          const r = scoreFunda(m);
-          if (r.valid < 3) return;
-          items.push({
+        const found = [];
+        const add = (sym, m) => {
+          const { valid, score } = scoreFunda(m);
+          if (valid < 2) return;
+          found.push({
             symbol: sym,
             name: m.name || `${sym} Tbk`,
-            sector: m.sector || "Bursa Efek Indonesia",
-            per: m.per,
-            pbv: m.pbv,
-            roe: m.roe,
-            der: m.der,
-            cap: m.cap,
-            score: r.score
+            sector: m.sector || "-",
+            per: m.per || "-",
+            pbv: m.pbv || "-",
+            roe: m.roe || "-",
+            der: m.der || "-",
+            div: Number(m.div) || 0,
+            score
           });
-        });
+        };
 
-        items.sort((a, b) => b.score - a.score);
-        fundaScan.items = items;
-        fundaScan.source = source;
-        fundaScan.done = true;
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 12000);
+          let data = null;
+          try {
+            const res = await fetch(`${WORKER_BASE_URL}/fundamentals?_t=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
+            if (res.ok) data = await res.json();
+          } finally {
+            clearTimeout(timer);
+          }
+          if (data && data.ok && Array.isArray(data.items) && data.items.length) {
+            data.items.forEach(it => {
+              const s = String(it.symbol || "").toUpperCase();
+              if (isValidSymbol(s)) add(s, it);
+            });
+            fundaScan.source = "Worker";
+          } else {
+            throw new Error("no batch");
+          }
+        } catch (_) {
+          Object.keys(IDX_META).forEach(s => { if (isValidSymbol(s)) add(s, IDX_META[s]); });
+          fundaScan.source = "Katalog IDX";
+        }
+
+        found.sort((a, b) => b.score - a.score || a.symbol.localeCompare(b.symbol));
+        fundaScan.items = found;
         fundaScan.loading = false;
+        fundaScan.done = true;
         fundaScan.progressText = "";
         renderFundaScan();
-        renderCalcTab();
       }
 
       function renderFundaScan() {
@@ -2657,25 +2539,22 @@
         const status = document.getElementById("fundaScanStatus");
         const btn = document.getElementById("btnFundaScan");
         const filterRow = document.getElementById("fundaScanFilterRow");
-        const countBadge = document.getElementById("fundaScanCountBadge");
         const filterInput = document.getElementById("fundaScanFilterInput");
+        const countBadge = document.getElementById("fundaScanCountBadge");
         if (!list || !status || !btn) return;
-
         btn.disabled = fundaScan.loading;
         btn.textContent = fundaScan.loading ? "Memindai..." : "Scan semua saham";
-
         if (fundaScan.loading) {
-          status.textContent = fundaScan.progressText || "Memindai fundamental saham...";
-          list.innerHTML = "";
           if (filterRow) filterRow.classList.add("hidden");
+          status.textContent = fundaScan.progressText || "Memindai data fundamental saham...";
+          list.innerHTML = "";
           return;
         }
         if (!fundaScan.done) return;
-
         if (!fundaScan.items.length) {
-          status.textContent = "Tidak ada saham dengan data fundamental yang cukup untuk dinilai.";
-          list.innerHTML = "";
           if (filterRow) filterRow.classList.add("hidden");
+          status.textContent = "Tidak ada data fundamental yang terbaca.";
+          list.innerHTML = "";
           return;
         }
 
@@ -2689,42 +2568,65 @@
             )
           : fundaScan.items;
 
-        if (countBadge) countBadge.textContent = `${filtered.length} Saham`;
-        status.textContent = `${fundaScan.items.length} saham dinilai · Sumber: ${fundaScan.source}. Rating adalah skor kuantitatif 0–100%, bukan rekomendasi beli/jual.`;
-
-        if (!filtered.length) {
-          list.innerHTML = `<div class="p-3 rounded-xl bg-bgMain border border-borderSub text-center text-[11px] text-slate-400">Tidak ada saham yang cocok dengan pencarian "${escHtml(q)}".</div>`;
-          return;
-        }
-
-        list.innerHTML = filtered.map(it => {
-          const rank = fundaScan.items.indexOf(it) + 1;
+        if (countBadge) countBadge.textContent = `${filtered.length} / ${fundaScan.items.length} Saham`;
+        status.textContent = `Ditemukan ${fundaScan.items.length} emiten dengan data fundamental (${fundaScan.source}), diurutkan dari rating tertinggi.`;
+        list.innerHTML = filtered.map((it, idx) => {
           const r = ratingLabel(it.score);
+          const rank = fundaScan.items.indexOf(it) + 1;
           return `
-            <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <span class="text-[10px] font-mono text-slate-500">#${rank}</span>
-                  <button type="button" data-funda-scan-open="${escHtml(it.symbol)}" class="ml-1 font-extrabold text-skyAcc cursor-pointer">${escHtml(it.symbol)}</button>
-                  <span class="ml-1 text-[10px] text-slate-400 truncate">${escHtml(it.name)}</span>
+            <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-mono text-slate-400">#${rank}</span>
+                  <button type="button" data-funda-scan-open="${escHtml(it.symbol)}" class="text-xs font-extrabold text-skyAcc cursor-pointer">${escHtml(it.symbol)}</button>
+                  <span class="text-[11px] text-slate-300 truncate">${escHtml(it.name)}</span>
                 </div>
-                <div class="text-right shrink-0">
-                  <span class="text-sm font-extrabold ${r.c}">${it.score}%</span>
-                  <span class="ml-1 text-[10px] font-bold ${r.c}">${r.t}</span>
+                <div class="text-[10px] text-slate-400 mt-0.5 flex flex-wrap gap-x-2">
+                  <span>PER: <strong class="text-slate-200">${escHtml(it.per)}</strong></span>
+                  <span>PBV: <strong class="text-slate-200">${escHtml(it.pbv)}</strong></span>
+                  <span>ROE: <strong class="text-slate-200">${escHtml(it.roe)}</strong></span>
+                  <span>DER: <strong class="text-slate-200">${escHtml(it.der)}</strong></span>
                 </div>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-bgSub overflow-hidden">
-                <div class="h-full ${r.bar} rounded-full" style="width:${it.score}%"></div>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[10px] text-slate-400 font-mono">
-                <div class="flex flex-wrap gap-x-3">
-                  <span>PER ${escHtml(it.per)}</span><span>PBV ${escHtml(it.pbv)}</span>
-                  <span>ROE ${escHtml(it.roe)}</span><span>DER ${escHtml(it.der)}</span>
+              <div class="w-24 text-right shrink-0">
+                <div class="text-xs font-extrabold ${r.c}">${it.score}% · ${r.t}</div>
+                <div class="w-full h-1.5 bg-bgSub rounded-full overflow-hidden mt-1">
+                  <div class="h-full ${r.bar}" style="width:${it.score}%"></div>
                 </div>
-                <span class="font-sans text-slate-500">${escHtml(it.sector)}</span>
               </div>
             </div>`;
         }).join("");
+      }
+
+      let fundaFetchSeq = 0;
+      async function loadFundaFromWorker(sym) {
+        const seq = ++fundaFetchSeq;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        try {
+          const res = await fetch(`${WORKER_BASE_URL}/?symbol=${encodeURIComponent(sym)}&tf=1d&_t=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
+          const data = await res.json();
+          if (seq !== fundaFetchSeq || sym !== currentSymbol) return;
+          if (data && data.ok && (data.per != null || data.pbv != null || data.roe != null || data.der != null)) {
+            const existing = IDX_META[sym] || { name: `${sym} Tbk`, sector: "Bursa Efek Indonesia", tickLabel: "-", note: "Data dari Worker dan widget laporan keuangan." };
+            IDX_META[sym] = {
+              ...existing,
+              name: data.name || existing.name,
+              sector: data.sector || existing.sector,
+              per: data.per != null ? `${Number(data.per).toFixed(1)}x` : (existing.per || "-"),
+              pbv: data.pbv != null ? `${Number(data.pbv).toFixed(2)}x` : (existing.pbv || "-"),
+              roe: data.roe != null ? `${Number(data.roe).toFixed(1)}%` : (existing.roe || "-"),
+              der: data.der != null ? `${Number(data.der).toFixed(2)}x` : (existing.der || "-"),
+              cap: data.cap || existing.cap || "-",
+              div: data.div != null ? Number(data.div) : (existing.div || 0)
+            };
+            lastRenderedFundaSym = "";
+            renderFundaTab();
+          }
+        } catch (_) {
+        } finally {
+          clearTimeout(timer);
+        }
       }
 
       function renderFundaTab() {
@@ -2744,56 +2646,61 @@
           fundaSearchEl.value = currentSymbol;
         }
 
-        const scannedItem = fundaScan.items.find(x => x.symbol === currentSymbol);
-        const base = IDX_META[currentSymbol] || {
+        const meta = IDX_META[currentSymbol] || {
           name: `${currentSymbol} Tbk`,
+          div: 0,
           sector: "Bursa Efek Indonesia",
-          cap: "IDX Listed",
+          cap: "-",
           per: "-",
           pbv: "-",
           roe: "-",
           der: "-",
-          note: ""
+          note: "Lihat laporan keuangan ringkas pada widget TradingView di bawah."
         };
-        const meta = { ...base, ...(scannedItem || {}) };
-        if (!scannedItem || !scannedItem.cap) meta.cap = base.cap;
+        if (activeTab === "funda" && meta.per === "-" && meta.pbv === "-") {
+          loadFundaFromWorker(currentSymbol);
+        }
 
         document.getElementById("fundaHeading").textContent = `Data Fundamental · ${currentSymbol}`;
-        document.getElementById("fundaSectorText").textContent = `${meta.sector} · ${meta.cap || "IDX Listed"}`;
+        document.getElementById("fundaSectorText").textContent = `${meta.sector} · ${meta.cap}`;
         document.getElementById("fundaTickerPill").textContent = tvSymbol(currentSymbol);
-        const companyFullEl = document.getElementById("fundaCompanyFullName");
-        if (companyFullEl) companyFullEl.textContent = meta.name || `${currentSymbol} Tbk`;
-        document.getElementById("fundaNoteText").textContent = meta.note || "Perhatikan likuiditas harian, volume transaksi, dan rasio profitabilitas emiten pada widget laporan keuangan di bawah.";
+        document.getElementById("fundaCompanyFullName").textContent = meta.name;
+        document.getElementById("fundaNoteText").textContent = meta.note;
 
-        const grid = document.getElementById("fundaMetricsGrid");
-        if (grid) {
-          grid.innerHTML = `
-            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center">
-              <div class="text-[9px] text-slate-400">PER</div>
-              <div class="font-extrabold text-skyAcc mt-0.5">${escHtml(meta.per)}</div>
-            </div>
-            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center">
-              <div class="text-[9px] text-slate-400">PBV</div>
-              <div class="font-extrabold text-supYellow mt-0.5">${escHtml(meta.pbv)}</div>
-            </div>
-            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center">
-              <div class="text-[9px] text-slate-400">ROE</div>
-              <div class="font-extrabold text-bullGreen mt-0.5">${escHtml(meta.roe)}</div>
-            </div>
-            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center">
-              <div class="text-[9px] text-slate-400">DER</div>
-              <div class="font-extrabold text-slate-200 mt-0.5">${escHtml(meta.der)}</div>
-            </div>
-            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center">
-              <div class="text-[9px] text-slate-400">Market Cap</div>
-              <div class="font-extrabold text-white mt-0.5">${escHtml(meta.cap || "IDX")}</div>
-            </div>
-            <div class="p-2 rounded-xl bg-bgMain border border-borderSub text-center">
-              <div class="text-[9px] text-slate-400">DPS Dividen</div>
-              <div class="font-extrabold text-bullGreen mt-0.5">${meta.div ? `Rp ${escHtml(meta.div)}` : "-"}</div>
-            </div>
-          `;
-        }
+        const scannedItem = fundaScan.items.find(x => x.symbol === currentSymbol);
+        const displayPer = scannedItem ? scannedItem.per : meta.per;
+        const displayPbv = scannedItem ? scannedItem.pbv : meta.pbv;
+        const displayRoe = scannedItem ? scannedItem.roe : meta.roe;
+        const displayDer = scannedItem ? scannedItem.der : meta.der;
+        const displayCap = meta.cap;
+        const displayDiv = scannedItem && scannedItem.div > 0 ? scannedItem.div : meta.div;
+
+        document.getElementById("fundaMetricsGrid").innerHTML = `
+          <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub text-center">
+            <div class="text-[10px] text-slate-400">PER</div>
+            <div class="text-xs font-extrabold text-skyAcc mt-0.5">${escHtml(displayPer)}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub text-center">
+            <div class="text-[10px] text-slate-400">PBV</div>
+            <div class="text-xs font-extrabold text-amber-300 mt-0.5">${escHtml(displayPbv)}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub text-center">
+            <div class="text-[10px] text-slate-400">ROE</div>
+            <div class="text-xs font-extrabold text-bullGreen mt-0.5">${escHtml(displayRoe)}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub text-center">
+            <div class="text-[10px] text-slate-400">DER</div>
+            <div class="text-xs font-extrabold text-white mt-0.5">${escHtml(displayDer)}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub text-center">
+            <div class="text-[10px] text-slate-400">Market Cap</div>
+            <div class="text-xs font-extrabold text-white mt-0.5">${escHtml(displayCap)}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-bgMain border border-borderSub text-center">
+            <div class="text-[10px] text-slate-400">DPS Dividen</div>
+            <div class="text-xs font-extrabold text-bullGreen mt-0.5">${displayDiv > 0 ? "Rp " + Number(displayDiv).toLocaleString("id-ID") : "—"}</div>
+          </div>
+        `;
 
         if (activeTab !== "funda") return;
 
@@ -2827,204 +2734,229 @@
         host.appendChild(container);
       }
 
-      /* ==================== TAB & SYMBOL NAVIGATION ==================== */
+      /* ==================== STATE SELECTION & TAB SWITCHING ==================== */
+      function selectSymbol(raw) {
+        const clean = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (!clean || !isValidSymbol(clean)) {
+          showNotice("Kode emiten IDX harus tepat 4 karakter (contoh: BBCA, BBRI, GOTO).");
+          return;
+        }
+        currentSymbol = clean;
+        const tickerInput = document.getElementById("tickerSearchInput");
+        if (tickerInput) tickerInput.value = clean;
+        const calcInput = document.getElementById("calcEntryPriceInput");
+        if (calcInput) calcInput.value = "";
+        const qtInput = document.getElementById("quickTickPriceInput");
+        if (qtInput) qtInput.value = "";
+        updateQuickTickHelper();
+
+        renderWatchlistChips();
+        if (activeTab === "chart") {
+          chartDirty = false;
+          renderChartSection();
+        } else {
+          chartDirty = true;
+        }
+        renderMomentumTab();
+        renderCalcTab();
+        renderFundaTab();
+
+        if (activeTab === "calc") {
+          syncCalcEntryPriceFromWorker(clean);
+        }
+      }
+
+      function selectTimeframe(rawTf) {
+        currentTf = normalizeTfKey(rawTf);
+        document.querySelectorAll(".tf-pill").forEach(btn => {
+          const isMatch = btn.getAttribute("data-tf") === currentTf;
+          btn.className = isMatch
+            ? "tf-pill py-1.5 rounded-lg bg-skyAcc text-slate-950 text-[11px] font-extrabold cursor-pointer"
+            : "tf-pill py-1.5 rounded-lg bg-bgMain border border-borderSub text-slate-300 text-[11px] font-semibold cursor-pointer";
+        });
+        if (activeTab === "chart") {
+          chartDirty = false;
+          renderChartSection();
+        } else {
+          chartDirty = true;
+        }
+        renderMomentumTab();
+      }
+
       function switchTab(tabName) {
         activeTab = tabName;
         document.querySelectorAll(".workspace-tab").forEach(sec => {
           sec.classList.toggle("hidden", sec.id !== `tab-${tabName}`);
         });
-
         document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
-          const isMatch = btn.getAttribute("data-tab-nav") === tabName;
-          btn.classList.toggle("text-skyAcc", isMatch);
-          btn.classList.toggle("font-extrabold", isMatch);
-          btn.classList.toggle("text-slate-400", !isMatch);
-          btn.classList.toggle("font-semibold", !isMatch);
+          const active = btn.getAttribute("data-tab-nav") === tabName;
+          btn.className = active
+            ? "bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-extrabold text-skyAcc truncate cursor-pointer"
+            : "bottom-nav-btn flex flex-col items-center justify-center py-1 px-0.5 text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate cursor-pointer";
         });
+
+        const scopedHeader = document.getElementById("chartScopedTopControls");
+        if (scopedHeader) {
+          scopedHeader.classList.toggle("hidden", tabName !== "chart");
+        }
 
         if (tabName === "chart") {
           if (chartDirty) {
             chartDirty = false;
             renderChartSection();
+          } else {
+            drawMainChart();
+            requestAnimationFrame(() => renderSrPivotCanvas());
           }
-          setTimeout(() => {
-            if (chartKey === `${currentSymbol}_${currentTf}` && mainChart && stochChart) {
-              pushChartData();
-            } else {
-              drawMainChart();
-            }
-            renderSrPivotCanvas();
-          }, 40);
-        } else if (tabName === "momentum") {
+        }
+        if (tabName === "momentum") {
           renderMomentumTab();
-        } else if (tabName === "funda") {
-          renderFundaTab();
-        } else if (tabName === "dividen") {
-          renderDividenTab();
-          if (!divState.loaded && !divState.loading) loadDividends(false);
-        } else if (tabName === "calc") {
-          const ei = document.getElementById("calcEntryPriceInput");
-          if (ei && !ei.value) {
+        }
+        if (tabName === "calc") {
+          const calcInput = document.getElementById("calcEntryPriceInput");
+          if (calcInput && !calcInput.value) {
             if (fullCandles.length) {
-              ei.value = snapToBeiTick(fullCandles[fullCandles.length - 1].close);
+              calcInput.value = snapToBeiTick(fullCandles[fullCandles.length - 1].close);
             } else {
-              syncCalcLivePriceForSymbol(currentSymbol, true);
+              syncCalcEntryPriceFromWorker(currentSymbol);
             }
           }
           renderCalcTab();
         }
-      }
-
-      function selectSymbol(rawSym, options) {
-        const opts = options || {};
-        const clean = String(rawSym || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-        if (!clean || clean.length < 4) {
-          showNotice("Masukkan kode saham IDX 4 karakter yang valid (contoh: BBCA, BBRI, GOTO).");
-          return;
+        if (tabName === "dividen") {
+          renderDividenTab();
+          if (!divState.loaded && !divState.loading) loadDividends(false);
         }
-        const sym = clean.slice(0, 4);
-        if (!isValidSymbol(sym)) {
-          showNotice("Masukkan kode saham IDX 4 karakter yang valid (contoh: BBCA, BBRI, BMRI).");
-          return;
-        }
-        const changed = currentSymbol !== sym;
-        currentSymbol = sym;
-        const chartSearchInput = document.getElementById("tickerSearchInput");
-        if (chartSearchInput) chartSearchInput.value = sym;
-        const momentumSearchInput = document.getElementById("momentumTickerSearchInput");
-        if (momentumSearchInput) momentumSearchInput.value = sym;
-        const fundaSearchInput = document.getElementById("fundaTickerSearchInput");
-        if (fundaSearchInput) fundaSearchInput.value = sym;
-        const calcSearchInput = document.getElementById("calcTickerSearchInput");
-        if (calcSearchInput) calcSearchInput.value = sym;
-
-        renderWatchlistChips();
-        if (activeTab === "chart") renderChartSection();
-        else chartDirty = true;
-        renderMomentumTab();
-        renderCalcTab();
-        renderFundaTab();
-
-        if (opts.syncCalcPrice && (changed || !Number(document.getElementById("calcEntryPriceInput")?.value))) {
-          syncCalcLivePriceForSymbol(sym, false);
+        if (tabName === "funda") {
+          renderFundaTab();
         }
       }
 
-      function setTimeframe(tfKey) {
-        const normalized = normalizeTfKey(tfKey);
-        currentTf = normalized;
-        document.querySelectorAll(".tf-pill").forEach(btn => {
-          const isMatch = btn.getAttribute("data-tf") === normalized;
-          btn.className = isMatch
-            ? "tf-pill py-1.5 rounded-lg bg-skyAcc text-slate-950 text-[11px] font-extrabold cursor-pointer"
-            : "tf-pill py-1.5 rounded-lg bg-bgMain border border-borderSub text-slate-300 text-[11px] font-semibold cursor-pointer";
-        });
-        renderChartSection();
-        if (activeTab === "momentum") {
-          renderMomentumTab();
-        }
-      }
-
-      /* ==================== SESSION PERSISTENCE & AUTO-LOGIN ==================== */
+      /* ==================== PERSISTENT SESSION & AUTH ==================== */
       function setAuthFeedback(message, isError) {
         const box = document.getElementById("authFeedback");
         if (!box) return;
         box.textContent = message;
-        box.className = isError
-          ? "text-xs px-3 py-2 rounded-xl border bg-bearRed/10 border-bearRed/40 text-rose-200"
-          : "text-xs px-3 py-2 rounded-xl border bg-bullGreen/10 border-bullGreen/40 text-emerald-200";
         box.classList.remove("hidden");
+        box.className = isError
+          ? "text-xs px-3 py-2 rounded-xl border bg-bearRed/15 border-bearRed/40 text-rose-200"
+          : "text-xs px-3 py-2 rounded-xl border bg-bullGreen/15 border-bullGreen/40 text-emerald-200";
       }
 
-      function updateSessionStatusBanner() {
-        const banner = document.getElementById("sessionBannerText");
-        const clockEl = document.getElementById("wibClockPill");
-        if (clockEl) clockEl.textContent = getWibTimeString();
-        if (!banner || !activeSession) return;
+      function clearAuthFeedback() {
+        const box = document.getElementById("authFeedback");
+        if (box) box.classList.add("hidden");
+      }
 
-        if (activeSession.mode === "permanent") {
-          banner.textContent = `Akses Permanen Aktif · ${activeSession.username}`;
-          banner.className = "text-[10px] text-bullGreen font-semibold leading-tight truncate";
+      function setAuthMode(mode) {
+        authMode = mode;
+        clearAuthFeedback();
+        const btnTrial = document.getElementById("btnModeTrial");
+        const btnPerm = document.getElementById("btnModePerm");
+        const permUserGroup = document.getElementById("permUserGroup");
+        const passLabel = document.getElementById("authPassLabel");
+        const userInput = document.getElementById("authUsername");
+        const passInput = document.getElementById("authPassword");
+
+        passInput.value = "";
+        if (mode === "trial") {
+          btnTrial.className = "py-2 rounded-lg bg-supYellow text-slate-950 font-bold text-xs transition cursor-pointer";
+          btnPerm.className = "py-2 rounded-lg text-slate-300 font-semibold text-xs transition cursor-pointer";
+          permUserGroup.classList.add("hidden");
+          userInput.required = false;
+          passLabel.textContent = "Kode Akses Trial";
         } else {
-          const rem = activeSession.expiresAt - Date.now();
-          if (rem <= 0) {
-            performLogout("Masa aktif kode Trial 24 jam telah berakhir. Silakan masuk kembali dengan kode baru.");
-            return;
-          }
-          banner.textContent = `Trial Slot ${activeSession.slot} (${activeSession.code}) · Sisa ${formatRemainingMs(rem)}`;
-          banner.className = "text-[10px] text-supYellow font-semibold leading-tight truncate";
+          btnPerm.className = "py-2 rounded-lg bg-skyAcc text-slate-950 font-bold text-xs transition cursor-pointer";
+          btnTrial.className = "py-2 rounded-lg text-slate-300 font-semibold text-xs transition cursor-pointer";
+          permUserGroup.classList.remove("hidden");
+          userInput.required = true;
+          passLabel.textContent = "Password";
         }
       }
 
-      function enterWorkspace(sessionObj) {
-        activeSession = sessionObj;
-        writeJsonStorage(KEY_SESSION, sessionObj);
-
-        syncRoleBasedTrialCodeUi();
-
-        document.getElementById("splashScreen").classList.add("hidden");
-        document.getElementById("authScreen").classList.add("hidden");
-        document.getElementById("mainWorkspace").classList.remove("hidden");
-
-        document.getElementById("tickerSearchInput").value = currentSymbol;
-        const mSearch = document.getElementById("momentumTickerSearchInput");
-        if (mSearch) mSearch.value = currentSymbol;
-        const fSearch = document.getElementById("fundaTickerSearchInput");
-        if (fSearch) fSearch.value = currentSymbol;
-        const cSearch = document.getElementById("calcTickerSearchInput");
-        if (cSearch) cSearch.value = currentSymbol;
-
-        renderWatchlistChips();
-        renderRadarTab();
-        renderMomentumTab();
-        renderCalcTab();
-        renderFundaTab();
-        renderChartSection();
-        updateQuickTickHelper();
-
-        updateSessionStatusBanner();
-        if (clockTimer) clearInterval(clockTimer);
-        clockTimer = setInterval(updateSessionStatusBanner, 1000);
-      }
-
-      function performLogout(optionalReason) {
-        activeSession = null;
-        try {
-          localStorage.removeItem(KEY_SESSION);
-        } catch (_) {}
-        if (clockTimer) {
-          clearInterval(clockTimer);
-          clockTimer = null;
-        }
-        syncRoleBasedTrialCodeUi();
-
-        document.getElementById("mainWorkspace").classList.add("hidden");
-        document.getElementById("authScreen").classList.remove("hidden");
-        document.getElementById("authPassword").value = "";
-        const fb = document.getElementById("authFeedback");
-        if (fb) fb.classList.add("hidden");
-        if (optionalReason) {
-          setAuthFeedback(optionalReason, true);
-        }
-      }
-
-      function checkExistingPersistentSession() {
+      function restorePersistedSession() {
         const saved = readJsonStorage(KEY_SESSION, null);
         if (!saved || !saved.mode) return null;
         if (saved.mode === "permanent") {
           return saved;
         }
-        if (saved.mode === "trial" && saved.expiresAt > Date.now()) {
-          return saved;
+        if (saved.mode === "trial") {
+          const deviceId = getPersistentDeviceId();
+          const now = Date.now();
+          if (saved.deviceId === deviceId && typeof saved.expiresAt === "number" && saved.expiresAt > now) {
+            return saved;
+          }
+          try {
+            localStorage.removeItem(KEY_SESSION);
+          } catch (_) {}
         }
-        try {
-          localStorage.removeItem(KEY_SESSION);
-        } catch (_) {}
         return null;
       }
 
-      /* ==================== EVENT WIRING ==================== */
-      function wireAllEvents() {
+      function enterWorkspace(sessionObj) {
+        activeSession = sessionObj;
+        writeJsonStorage(KEY_SESSION, sessionObj);
+        document.getElementById("authScreen").classList.add("hidden");
+        document.getElementById("mainWorkspace").classList.remove("hidden");
+
+        syncRoleBasedTrialCodeUi();
+
+        renderWatchlistChips();
+        renderRadarTab();
+        renderCalcTab();
+        renderFundaTab();
+        switchTab("chart");
+        selectSymbol(currentSymbol);
+        startLiveSessionMonitor();
+      }
+
+      function logoutToAuthScreen(reasonMsg) {
+        if (clockTimer) {
+          clearInterval(clockTimer);
+          clockTimer = null;
+        }
+        activeSession = null;
+        try {
+          localStorage.removeItem(KEY_SESSION);
+        } catch (_) {}
+
+        syncRoleBasedTrialCodeUi();
+
+        document.getElementById("mainWorkspace").classList.add("hidden");
+        document.getElementById("authScreen").classList.remove("hidden");
+        setAuthMode(authMode);
+        if (reasonMsg) {
+          setAuthFeedback(reasonMsg, true);
+        }
+      }
+
+      function startLiveSessionMonitor() {
+        if (clockTimer) clearInterval(clockTimer);
+        const updateClockAndSession = () => {
+          const clockEl = document.getElementById("wibClockPill");
+          if (clockEl) clockEl.textContent = getWibTimeString();
+          if (!activeSession) return;
+
+          const bannerEl = document.getElementById("sessionBannerText");
+          if (activeSession.mode === "permanent") {
+            if (bannerEl) bannerEl.textContent = "Akses Permanen Aktif · Auto-Login";
+          } else {
+            const remMs = activeSession.expiresAt - Date.now();
+            if (remMs <= 0) {
+              logoutToAuthScreen("Masa aktif kode Trial 24 jam Anda telah habis. Silakan masukkan kode baru.");
+              return;
+            }
+            if (bannerEl) {
+              bannerEl.textContent = `Trial (${activeSession.code}) · Sisa ${formatRemainingMs(remMs)}`;
+            }
+          }
+        };
+        updateClockAndSession();
+        clockTimer = setInterval(updateClockAndSession, 1000);
+      }
+
+      /* ==================== INITIALIZATION & EVENT WIRING ==================== */
+      function initApp() {
         const deviceId = getPersistentDeviceId();
         document.getElementById("deviceIdLabel").textContent = `ID Perangkat: ${deviceId}`;
 
@@ -3032,44 +2964,20 @@
           document.getElementById("noticeDialog").classList.add("hidden");
         });
 
-        const btnModeTrial = document.getElementById("btnModeTrial");
-        const btnModePerm = document.getElementById("btnModePerm");
-        const permUserGroup = document.getElementById("permUserGroup");
-        const authPassLabel = document.getElementById("authPassLabel");
-        const trialSlotInfoBar = document.getElementById("trialSlotInfoBar");
-
-        btnModeTrial.addEventListener("click", () => {
-          authMode = "trial";
-          btnModeTrial.className = "py-2 rounded-lg bg-supYellow text-slate-950 font-bold text-xs transition cursor-pointer";
-          btnModePerm.className = "py-2 rounded-lg text-slate-300 font-semibold text-xs transition cursor-pointer";
-          permUserGroup.classList.add("hidden");
-          trialSlotInfoBar.classList.remove("hidden");
-          authPassLabel.textContent = "Kode Akses Trial";
-          document.getElementById("authPassword").value = "";
-          document.getElementById("authFeedback").classList.add("hidden");
-        });
-
-        btnModePerm.addEventListener("click", () => {
-          authMode = "permanent";
-          btnModePerm.className = "py-2 rounded-lg bg-skyAcc text-slate-950 font-bold text-xs transition cursor-pointer";
-          btnModeTrial.className = "py-2 rounded-lg text-slate-300 font-semibold text-xs transition cursor-pointer";
-          permUserGroup.classList.remove("hidden");
-          trialSlotInfoBar.classList.add("hidden");
-          authPassLabel.textContent = "Password Permanen";
-          document.getElementById("authPassword").value = "";
-          document.getElementById("authFeedback").classList.add("hidden");
-        });
+        document.getElementById("btnModeTrial").addEventListener("click", () => setAuthMode("trial"));
+        document.getElementById("btnModePerm").addEventListener("click", () => setAuthMode("permanent"));
 
         document.getElementById("authForm").addEventListener("submit", (e) => {
           e.preventDefault();
-          const passRaw = document.getElementById("authPassword").value.trim();
+          clearAuthFeedback();
 
           if (authMode === "permanent") {
-            const userRaw = document.getElementById("authUsername").value.trim().toLowerCase();
-            if (userRaw === PERM_USER_HASH && passRaw === PERM_PASS_HASH) {
+            const u = document.getElementById("authUsername").value.trim().toLowerCase();
+            const p = document.getElementById("authPassword").value.trim();
+            if (u === PERM_USER_HASH && p === PERM_PASS_HASH) {
               enterWorkspace({
                 mode: "permanent",
-                username: "kaedra x njang",
+                user: PERM_USER_HASH,
                 deviceId,
                 loggedInAt: Date.now()
               });
@@ -3079,51 +2987,77 @@
             return;
           }
 
-          const codeInput = passRaw.toUpperCase();
+          const enteredCode = document.getElementById("authPassword").value.trim().toUpperCase();
           const todayKey = getWibDateKey();
-          const validCodes = generateThreeDailyTrialCodes(todayKey);
-          const matchedSlot = validCodes.find(item => item.code === codeInput);
+          const validCodes = generateThreeDailyTrialCodes(todayKey).map(item => item.code);
 
-          if (!matchedSlot) {
-            setAuthFeedback("Kode Trial tidak valid atau bukan untuk hari ini (WIB).", true);
+          if (!validCodes.includes(enteredCode)) {
+            setAuthFeedback("Kode Trial tidak valid atau bukan kode untuk tanggal WIB hari ini.", true);
             return;
           }
 
           const ledger = getSlotLedgerForToday();
-          const existingLock = ledger.locks[codeInput];
+          const existingLock = ledger.locks[enteredCode];
           const now = Date.now();
 
-          if (existingLock && existingLock.expiresAt > now && existingLock.deviceId !== deviceId) {
-            setAuthFeedback("Kode Trial ini sudah terkunci pada pengguna/perangkat lain (1 kode = 1 orang).", true);
+          if (existingLock && existingLock.expiresAt > now) {
+            if (existingLock.deviceId !== deviceId) {
+              setAuthFeedback(`Kode ${enteredCode} sudah dipakai oleh perangkat lain (1 kode = 1 orang/perangkat).`, true);
+              return;
+            }
+            enterWorkspace({
+              mode: "trial",
+              code: enteredCode,
+              deviceId,
+              expiresAt: existingLock.expiresAt
+            });
             return;
           }
 
-          const expiresAt = (existingLock && existingLock.deviceId === deviceId && existingLock.expiresAt > now)
-            ? existingLock.expiresAt
-            : now + TRIAL_DURATION_MS;
+          const alreadyUsedByThisDevice = Object.entries(ledger.locks).find(
+            ([code, info]) => info && info.deviceId === deviceId && info.expiresAt > now && code !== enteredCode
+          );
+          if (alreadyUsedByThisDevice) {
+            setAuthFeedback(`Perangkat ini sudah mengunci slot ${alreadyUsedByThisDevice[0]}. Gunakan kode tersebut.`, true);
+            return;
+          }
 
-          ledger.locks[codeInput] = {
+          const expiresAt = now + TRIAL_DURATION_MS;
+          ledger.locks[enteredCode] = {
             deviceId,
-            slot: matchedSlot.slot,
+            activatedAt: now,
             expiresAt
           };
           writeJsonStorage(KEY_TRIAL_SLOTS, ledger);
 
           enterWorkspace({
             mode: "trial",
-            code: codeInput,
-            slot: matchedSlot.slot,
+            code: enteredCode,
             deviceId,
             expiresAt
           });
         });
 
         document.getElementById("btnLogout").addEventListener("click", () => {
-          performLogout();
+          logoutToAuthScreen("Anda telah keluar dari sesi terminal.");
         });
 
         document.getElementById("btnSelectTicker").addEventListener("click", () => {
           selectSymbol(document.getElementById("tickerSearchInput").value);
+        });
+        document.getElementById("btnAddCurrentToWatchlist").addEventListener("click", () => {
+          if (addToWatchlist(currentSymbol)) showNotice(`${currentSymbol} ditambahkan ke watchlist.`);
+        });
+        document.getElementById("btnAddWatchlist").addEventListener("click", () => {
+          const inp = document.getElementById("watchlistAddInput");
+          if (addToWatchlist(inp.value)) inp.value = "";
+        });
+        document.getElementById("watchlistAddInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const inp = document.getElementById("watchlistAddInput");
+            if (addToWatchlist(inp.value)) inp.value = "";
+          }
         });
         document.getElementById("tickerSearchInput").addEventListener("keydown", (e) => {
           if (e.key === "Enter") {
@@ -3132,168 +3066,159 @@
           }
         });
 
-        const btnSelectMomentum = document.getElementById("btnSelectMomentumTicker");
-        const momentumSearchInput = document.getElementById("momentumTickerSearchInput");
-        if (btnSelectMomentum && momentumSearchInput) {
-          btnSelectMomentum.addEventListener("click", () => {
-            selectSymbol(momentumSearchInput.value);
-          });
-          momentumSearchInput.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              selectSymbol(e.target.value);
-            }
-          });
-        }
-
-        const momentumChipsBar = document.getElementById("momentumWatchlistChipsBar");
-        if (momentumChipsBar) {
-          momentumChipsBar.addEventListener("click", (e) => {
-            const chip = e.target.closest("[data-momentum-sym]");
-            if (chip) {
-              selectSymbol(chip.getAttribute("data-momentum-sym"));
-            }
-          });
-        }
-
-        const btnSelectFunda = document.getElementById("btnSelectFundaTicker");
-        const fundaSearchInput = document.getElementById("fundaTickerSearchInput");
-        if (btnSelectFunda && fundaSearchInput) {
-          btnSelectFunda.addEventListener("click", () => {
-            selectSymbol(fundaSearchInput.value);
-          });
-          fundaSearchInput.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              selectSymbol(e.target.value);
-            }
-          });
-        }
-
-        const fundaChipsBar = document.getElementById("fundaWatchlistChipsBar");
-        if (fundaChipsBar) {
-          fundaChipsBar.addEventListener("click", (e) => {
-            const chip = e.target.closest("[data-funda-sym]");
-            if (chip) {
-              selectSymbol(chip.getAttribute("data-funda-sym"));
-            }
-          });
-        }
-
-        /* Event listeners untuk Pilihan Semua Saham IDX di menu Kalkulator */
-        const calcAllSelect = document.getElementById("calcAllStocksSelect");
-        if (calcAllSelect) {
-          calcAllSelect.addEventListener("change", (e) => {
-            selectSymbol(e.target.value, { syncCalcPrice: true });
-          });
-        }
-
-        const btnSelectCalc = document.getElementById("btnSelectCalcTicker");
-        const calcSearchInput = document.getElementById("calcTickerSearchInput");
-        if (btnSelectCalc && calcSearchInput) {
-          btnSelectCalc.addEventListener("click", () => {
-            selectSymbol(calcSearchInput.value, { syncCalcPrice: true });
-          });
-          calcSearchInput.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              selectSymbol(e.target.value, { syncCalcPrice: true });
-            }
-          });
-          calcSearchInput.addEventListener("change", (e) => {
-            const clean = String(e.target.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-            if (isValidSymbol(clean) && clean !== currentSymbol) {
-              selectSymbol(clean, { syncCalcPrice: true });
-            }
-          });
-        }
-
-        const btnCalcSyncPrice = document.getElementById("btnCalcSyncLivePrice");
-        if (btnCalcSyncPrice) {
-          btnCalcSyncPrice.addEventListener("click", () => {
-            syncCalcLivePriceForSymbol(currentSymbol, false);
-          });
-        }
-
-        const calcChipsBar = document.getElementById("calcWatchlistChipsBar");
-        if (calcChipsBar) {
-          calcChipsBar.addEventListener("click", (e) => {
-            const chip = e.target.closest("[data-calc-sym]");
-            if (chip) {
-              selectSymbol(chip.getAttribute("data-calc-sym"), { syncCalcPrice: true });
-            }
-          });
-        }
-
         document.getElementById("watchlistChipsBar").addEventListener("click", (e) => {
-          const chip = e.target.closest("[data-watch-sym]");
-          if (chip) {
-            selectSymbol(chip.getAttribute("data-watch-sym"));
+          const btn = e.target.closest("[data-watch-sym]");
+          if (btn) selectSymbol(btn.getAttribute("data-watch-sym"));
+        });
+
+        document.getElementById("momentumWatchlistChipsBar").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-momentum-sym]");
+          if (btn) selectSymbol(btn.getAttribute("data-momentum-sym"));
+        });
+        document.getElementById("btnSelectMomentumTicker").addEventListener("click", () => {
+          selectSymbol(document.getElementById("momentumTickerSearchInput").value);
+        });
+        document.getElementById("momentumTickerSearchInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            selectSymbol(e.target.value);
+          }
+        });
+
+        document.getElementById("fundaWatchlistChipsBar").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-funda-sym]");
+          if (btn) selectSymbol(btn.getAttribute("data-funda-sym"));
+        });
+        document.getElementById("btnSelectFundaTicker").addEventListener("click", () => {
+          selectSymbol(document.getElementById("fundaTickerSearchInput").value);
+        });
+        document.getElementById("fundaTickerSearchInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            selectSymbol(e.target.value);
           }
         });
 
         document.getElementById("timeframeBar").addEventListener("click", (e) => {
           const pill = e.target.closest("[data-tf]");
-          if (pill) {
-            setTimeframe(pill.getAttribute("data-tf"));
-          }
+          if (pill) selectTimeframe(pill.getAttribute("data-tf"));
         });
 
         document.getElementById("btnRefreshSrPivot").addEventListener("click", () => {
           loadAndDrawSupportResistance();
         });
-
         document.getElementById("btnUseSupportPrice").addEventListener("click", () => {
           if (activeSupportPrice > 0) {
             document.getElementById("quickTickPriceInput").value = activeSupportPrice;
             updateQuickTickHelper();
-          } else {
-            showNotice("Level Support belum tersedia untuk emiten ini.");
           }
         });
-
         document.getElementById("btnUseResistancePrice").addEventListener("click", () => {
           if (activeResistancePrice > 0) {
             document.getElementById("quickTickPriceInput").value = activeResistancePrice;
             updateQuickTickHelper();
-          } else {
-            showNotice("Level Resistance belum tersedia untuk emiten ini.");
           }
         });
 
-        const quickInput = document.getElementById("quickTickPriceInput");
-        quickInput.addEventListener("input", updateQuickTickHelper);
-
+        const qtInput = document.getElementById("quickTickPriceInput");
+        qtInput.addEventListener("input", updateQuickTickHelper);
         document.getElementById("btnQuickMinusTick").addEventListener("click", () => {
-          const raw = Number(quickInput.value);
-          if (!Number.isFinite(raw) || raw < 1) {
-            showNotice("Masukkan harga saham terlebih dahulu.");
+          const cur = Number(qtInput.value);
+          if (!Number.isFinite(cur) || cur < 1) {
+            showNotice("Masukkan harga saham terlebih dahulu untuk menghitung -1 Tick BEI.");
             return;
           }
-          quickInput.value = shiftBeiTicks(raw, -1);
+          qtInput.value = shiftBeiTicks(cur, -1);
           updateQuickTickHelper();
         });
-
         document.getElementById("btnQuickPlusTick").addEventListener("click", () => {
-          const raw = Number(quickInput.value);
-          if (!Number.isFinite(raw) || raw < 1) {
-            showNotice("Masukkan harga saham terlebih dahulu.");
+          const cur = Number(qtInput.value);
+          if (!Number.isFinite(cur) || cur < 1) {
+            showNotice("Masukkan harga saham terlebih dahulu untuk menghitung +1 Tick BEI.");
             return;
           }
-          quickInput.value = shiftBeiTicks(raw, 1);
+          qtInput.value = shiftBeiTicks(cur, 1);
           updateQuickTickHelper();
         });
-
         document.getElementById("btnOpenCalcFromChart").addEventListener("click", () => {
-          const raw = Number(quickInput.value);
-          if (Number.isFinite(raw) && raw >= 1) {
-            document.getElementById("calcEntryPriceInput").value = snapToBeiTick(raw);
-            renderCalcTab();
+          const cur = Number(qtInput.value);
+          if (Number.isFinite(cur) && cur >= 1) {
+            document.getElementById("calcEntryPriceInput").value = snapToBeiTick(cur);
           }
           switchTab("calc");
         });
 
-        document.querySelectorAll(".bottom-nav-btn").forEach(btn => {
+        document.getElementById("radarTableBody").addEventListener("click", (e) => {
+          const remBtn = e.target.closest("[data-radar-remove]");
+          if (remBtn) { removeFromWatchlist(remBtn.getAttribute("data-radar-remove")); return; }
+          const openBtn = e.target.closest("[data-radar-open]");
+          if (openBtn) {
+            const sym = openBtn.getAttribute("data-radar-open");
+            selectSymbol(sym);
+            switchTab("chart");
+          }
+        });
+
+        ["calcCapitalInput", "calcEntryPriceInput", "calcTpTickInput", "calcClTickInput", "avgDownDropTicks", "avgDownAddLots"].forEach(id => {
+          document.getElementById(id).addEventListener("input", renderCalcTab);
+        });
+
+        const calcAllSelect = document.getElementById("calcAllStocksSelect");
+        if (calcAllSelect) {
+          calcAllSelect.addEventListener("change", (e) => {
+            selectSymbol(e.target.value);
+          });
+        }
+        document.getElementById("btnSelectCalcTicker").addEventListener("click", () => {
+          selectSymbol(document.getElementById("calcTickerSearchInput").value);
+        });
+        document.getElementById("calcTickerSearchInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            selectSymbol(e.target.value);
+          }
+        });
+        document.getElementById("calcWatchlistChipsBar").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-calc-sym]");
+          if (btn) selectSymbol(btn.getAttribute("data-calc-sym"));
+        });
+        document.getElementById("btnSyncCalcPrice").addEventListener("click", () => {
+          syncCalcEntryPriceFromWorker(currentSymbol);
+        });
+
+        document.getElementById("btnDivScan").addEventListener("click", () => loadDividends(true));
+        document.getElementById("divSearchInput").addEventListener("input", () => { divState.page = 1; renderDividenTab(); });
+        document.getElementById("divOnlyAnnounced").addEventListener("change", () => { divState.page = 1; renderDividenTab(); });
+        document.getElementById("btnDivSave").addEventListener("click", addManualDividend);
+        document.getElementById("btnDivPrev").addEventListener("click", () => { if (divState.page > 1) { divState.page--; renderDividenTab(); } });
+        document.getElementById("btnDivNext").addEventListener("click", () => { divState.page++; renderDividenTab(); });
+        document.getElementById("divThead").addEventListener("click", (e) => {
+          const th = e.target.closest("[data-div-sort]");
+          if (!th) return;
+          const k = th.getAttribute("data-div-sort");
+          if (divState.sortKey === k) divState.sortDir *= -1;
+          else { divState.sortKey = k; divState.sortDir = k === "symbol" || k === "stage" ? 1 : -1; }
+          divState.page = 1;
+          renderDividenTab();
+        });
+        document.getElementById("divTbody").addEventListener("click", (e) => {
+          const del = e.target.closest("[data-div-del]");
+          if (del) { removeManualDividend(del.getAttribute("data-div-del")); return; }
+          const open = e.target.closest("[data-div-open]");
+          if (open) { selectSymbol(open.getAttribute("data-div-open")); switchTab("chart"); }
+        });
+
+        document.getElementById("btnFundaScan").addEventListener("click", scanFundamentals);
+        document.getElementById("fundaScanFilterInput").addEventListener("input", renderFundaScan);
+        document.getElementById("fundaScanList").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-funda-scan-open]");
+          if (!b) return;
+          selectSymbol(b.getAttribute("data-funda-scan-open"));
+          const host = document.getElementById("tvFundaWidgetHost");
+          if (host) host.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        document.querySelectorAll("[data-tab-nav]").forEach(btn => {
           btn.addEventListener("click", () => {
             switchTab(btn.getAttribute("data-tab-nav"));
           });
@@ -3302,122 +3227,62 @@
         document.querySelectorAll("[data-guide-jump]").forEach(btn => {
           btn.addEventListener("click", () => {
             const targetTab = btn.getAttribute("data-guide-jump");
-            if (targetTab) switchTab(targetTab);
+            if (targetTab) {
+              switchTab(targetTab);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
           });
         });
 
-        document.getElementById("btnAddCurrentToWatchlist").addEventListener("click", () => {
-          const inp = document.getElementById("tickerSearchInput");
-          const code = (inp && inp.value.trim()) ? inp.value : currentSymbol;
-          if (addToWatchlist(code)) showNotice(`${code.toUpperCase()} disimpan ke watchlist.`);
-        });
-
-        const wlAddInput = document.getElementById("watchlistAddInput");
-        document.getElementById("btnAddWatchlist").addEventListener("click", () => {
-          if (addToWatchlist(wlAddInput.value)) wlAddInput.value = "";
-        });
-        wlAddInput.addEventListener("keydown", e => {
-          if (e.key === "Enter" && addToWatchlist(wlAddInput.value)) wlAddInput.value = "";
-        });
-
-        document.getElementById("radarTableBody").addEventListener("click", (e) => {
-          const openBtn = e.target.closest("[data-radar-open]");
-          if (openBtn) {
-            selectSymbol(openBtn.getAttribute("data-radar-open"));
-            switchTab("chart");
-            return;
-          }
-          const delBtn = e.target.closest("[data-radar-remove]");
-          if (delBtn) removeFromWatchlist(delBtn.getAttribute("data-radar-remove"));
-        });
-
-        document.getElementById("btnDivScan").addEventListener("click", () => loadDividends(true));
-        document.getElementById("divSearchInput").addEventListener("input", () => { divState.page = 1; renderDividenTab(); });
-        document.getElementById("divOnlyAnnounced").addEventListener("change", () => { divState.page = 1; renderDividenTab(); });
-        document.getElementById("btnDivSave").addEventListener("click", addManualDividend);
-        document.getElementById("divThead").addEventListener("click", e => {
-          const th = e.target.closest("[data-div-sort]");
-          if (!th) return;
-          const k = th.getAttribute("data-div-sort");
-          if (divState.sortKey === k) divState.sortDir *= -1;
-          else { divState.sortKey = k; divState.sortDir = k === "yieldNext" ? -1 : 1; }
-          renderDividenTab();
-        });
-        document.getElementById("divTbody").addEventListener("click", e => {
-          const del = e.target.closest("[data-div-del]");
-          if (del) { removeManualDividend(del.getAttribute("data-div-del")); return; }
-          const btn = e.target.closest("[data-div-open]");
-          if (btn) { selectSymbol(btn.getAttribute("data-div-open")); switchTab("chart"); }
-        });
-        document.getElementById("btnDivPrev").addEventListener("click", () => { divState.page--; renderDividenTab(); });
-        document.getElementById("btnDivNext").addEventListener("click", () => { divState.page++; renderDividenTab(); });
-
-        document.getElementById("btnFundaScan").addEventListener("click", scanFundamentals);
-        const fundaScanFilterInput = document.getElementById("fundaScanFilterInput");
-        if (fundaScanFilterInput) {
-          fundaScanFilterInput.addEventListener("input", renderFundaScan);
-        }
-        document.getElementById("fundaScanList").addEventListener("click", e => {
-          const btn = e.target.closest("[data-funda-scan-open]");
-          if (!btn) return;
-          lastRenderedFundaSym = "";
-          selectSymbol(btn.getAttribute("data-funda-scan-open"));
-          const host = document.getElementById("tvFundaWidgetHost");
-          if (host) host.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-
-        ["calcCapitalInput", "calcEntryPriceInput", "calcTpTickInput", "calcClTickInput", "avgDownDropTicks", "avgDownAddLots"].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.addEventListener("input", renderCalcTab);
-        });
-
+        let resizeTimer = null;
         window.addEventListener("resize", () => {
-          if (activeTab === "chart" && activeSession) {
-            renderSrPivotCanvas();
-          }
-        });
-        window.addEventListener("orientationchange", () => {
-          if (activeTab === "chart" && activeSession) {
-            setTimeout(() => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            if (activeTab === "chart" && activeSession) {
               renderSrPivotCanvas();
-            }, 150);
+            }
+          }, 150);
+        });
+
+        setInterval(() => {
+          if (activeSession && activeTab === "chart" && !document.hidden) {
+            loadAndDrawSupportResistance(true);
+          }
+        }, 30000);
+
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && activeSession && activeTab === "chart") {
+            loadAndDrawSupportResistance(true);
           }
         });
-      }
 
-      /* ==================== SPLASH & STARTUP ==================== */
-      function startApp() {
-        wireAllEvents();
-        setInterval(() => {
-          if (activeTab === "chart" && activeSession) loadAndDrawSupportResistance(true);
-        }, 20000);
-
-        const bar = document.getElementById("splashProgressBar");
-        const text = document.getElementById("splashProgressText");
+        /* Splash screen loader -> auto-restore active session OR show auth screen */
         let progress = 0;
-
-        const splashInterval = setInterval(() => {
+        const bar = document.getElementById("splashProgressBar");
+        const txt = document.getElementById("splashProgressText");
+        const splashTimer = setInterval(() => {
           progress += 10;
-          if (progress > 100) progress = 100;
           if (bar) bar.style.width = `${progress}%`;
-          if (text) text.textContent = `Initializing Terminal... ${progress}%`;
-
+          if (txt) txt.textContent = `Initializing Terminal... ${progress}%`;
           if (progress >= 100) {
-            clearInterval(splashInterval);
-            setTimeout(() => {
-              const existing = checkExistingPersistentSession();
-              if (existing) {
-                enterWorkspace(existing);
-              } else {
-                document.getElementById("splashScreen").classList.add("hidden");
-                document.getElementById("authScreen").classList.remove("hidden");
-              }
-            }, 140);
+            clearInterval(splashTimer);
+            document.getElementById("splashScreen").classList.add("hidden");
+            const restored = restorePersistedSession();
+            if (restored) {
+              enterWorkspace(restored);
+            } else {
+              document.getElementById("authScreen").classList.remove("hidden");
+              setAuthMode("trial");
+            }
           }
-        }, 70);
+        }, 85);
       }
 
-      window.addEventListener("DOMContentLoaded", startApp);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
     })();
   </script>
 </body>
