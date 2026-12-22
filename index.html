@@ -945,8 +945,9 @@
           for (const src of urls) {
             const ok = await new Promise(res => {
               const s = document.createElement("script"); s.src = src; s.async = true;
-              s.onload = () => res(Boolean(window.LightweightCharts));
-              s.onerror = () => { s.remove(); res(false); };
+              const t = setTimeout(() => { s.remove(); res(false); }, 4500);
+              s.onload = () => { clearTimeout(t); res(Boolean(window.LightweightCharts)); };
+              s.onerror = () => { clearTimeout(t); s.remove(); res(false); };
               document.head.appendChild(s);
             });
             if (ok) return true;
@@ -956,14 +957,109 @@
         return lwcPromise;
       }
 
+      function drawCanvasFallbackChart(wrapper) {
+        wrapper.innerHTML = "";
+        const banner = document.createElement("div");
+        banner.className = "px-3 py-1.5 text-[10px] font-mono text-supYellow bg-supYellow/10 border-b border-supYellow/25 flex items-center justify-between gap-2";
+        banner.innerHTML = '<span>Mode Canvas Cadangan (CDN Chart terblokir)</span><button type="button" id="btnRetryChartLib" class="underline font-bold cursor-pointer">Coba CDN Lagi</button>';
+        const canvas = document.createElement("canvas");
+        canvas.className = "w-full block";
+        canvas.style.height = "calc(100% - 28px)";
+        wrapper.append(banner, canvas);
+
+        const retryBtn = banner.querySelector("#btnRetryChartLib");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => {
+            lwcPromise = null;
+            window.LightweightCharts = undefined;
+            drawMainChart();
+          });
+        }
+
+        const rect = wrapper.getBoundingClientRect();
+        const w = Math.max(300, Math.floor(rect.width || 360));
+        const h = Math.max(260, Math.floor((rect.height || 440) - 28));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = "#070b14";
+        ctx.fillRect(0, 0, w, h);
+
+        const candles = fullCandles.slice(-60);
+        const priceH = Math.floor(h * 0.72);
+        const stochTop = priceH + 8;
+        const stochH = Math.max(48, h - stochTop - 16);
+
+        let minP = Infinity, maxP = -Infinity;
+        candles.forEach(c => { minP = Math.min(minP, c.low); maxP = Math.max(maxP, c.high); });
+        const span = Math.max(1, maxP - minP);
+        const padX = 12;
+        const plotW = Math.max(120, w - padX * 2 - 58);
+        const stepX = plotW / candles.length;
+        const bodyW = Math.max(2.5, Math.min(10, stepX * 0.62));
+        const yPrice = p => 14 + ((maxP - p) / span) * (priceH - 26);
+
+        ctx.strokeStyle = "rgba(148,163,184,0.12)";
+        ctx.lineWidth = 1;
+        [0.2, 0.5, 0.8].forEach(r => {
+          const y = 14 + r * (priceH - 26);
+          ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(padX + plotW, y); ctx.stroke();
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "10px JetBrains Mono, monospace";
+          ctx.fillText(fmtPrice(Math.round(maxP - r * span)), padX + plotW + 6, y + 3);
+        });
+
+        candles.forEach((c, i) => {
+          const cx = padX + i * stepX + stepX * 0.5;
+          const bull = c.close >= c.open;
+          const col = bull ? "#10b981" : "#f43f5e";
+          ctx.strokeStyle = col;
+          ctx.beginPath(); ctx.moveTo(cx, yPrice(c.high)); ctx.lineTo(cx, yPrice(c.low)); ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.fillRect(cx - bodyW / 2, Math.min(yPrice(c.open), yPrice(c.close)), bodyW, Math.max(2, Math.abs(yPrice(c.close) - yPrice(c.open))));
+        });
+
+        const { k, d } = calcStoch(candles, 14, 3, 3);
+        ctx.strokeStyle = "rgba(148,163,184,0.22)";
+        ctx.beginPath(); ctx.moveTo(padX, stochTop); ctx.lineTo(w - 8, stochTop); ctx.stroke();
+        [20, 80].forEach(lvl => {
+          const y = stochTop + ((100 - lvl) / 100) * stochH;
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = "rgba(100,116,139,0.55)";
+          ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(padX + plotW, y); ctx.stroke();
+          ctx.setLineDash([]);
+        });
+
+        const drawLine = (arr, color) => {
+          ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.beginPath();
+          let started = false;
+          arr.forEach((v, i) => {
+            if (v == null || !Number.isFinite(v)) return;
+            const x = padX + i * stepX + stepX * 0.5;
+            const y = stochTop + ((100 - v) / 100) * stochH;
+            if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        };
+        drawLine(k, "#38bdf8");
+        drawLine(d, "#fb923c");
+      }
+
       function drawMainChartNow() {
         candleSeries = kSeries = dSeries = null; lastPushedT = 0; chartKey = "";
         const wrapper = document.getElementById("tvMainChartWrapper"); if (!wrapper) return;
         if (mainChart) { mainChart.remove(); mainChart = null; }
         if (stochChart) { stochChart.remove(); stochChart = null; }
         wrapper.innerHTML = "";
-        if (!fullCandles.length || !window.LightweightCharts) {
-          wrapper.innerHTML = `<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-500">${!fullCandles.length ? chartStatus : "Library chart gagal dimuat"}</div>`;
+        if (!fullCandles.length) {
+          wrapper.innerHTML = `<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-500">${chartStatus}</div>`;
+          return;
+        }
+        if (!window.LightweightCharts) {
+          drawCanvasFallbackChart(wrapper);
           return;
         }
         const top = document.createElement("div"); top.style.cssText = "width:100%;height:72%";
@@ -981,7 +1077,7 @@
         stochChart = LightweightCharts.createChart(bot, opt);
         kSeries = stochChart.addLineSeries({ color: "#38bdf8", lineWidth: 2, priceLineVisible: false });
         dSeries = stochChart.addLineSeries({ color: "#fb923c", lineWidth: 2, priceLineVisible: false });
-        if (!pushChartData()) { wrapper.innerHTML = `<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-500">Timestamp candle tidak valid</div>`; return; }
+        if (!pushChartData()) { drawCanvasFallbackChart(wrapper); return; }
         chartKey = `${currentSymbol}_${currentTf}`;
         [20, 80].forEach(p => kSeries.createPriceLine({ price: p, color: "#64748b", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "" }));
         let syncing = false;
@@ -994,7 +1090,12 @@
         const wrapper = document.getElementById("tvMainChartWrapper"); if (!wrapper) return;
         if (!fullCandles.length || window.LightweightCharts) { drawMainChartNow(); return; }
         wrapper.innerHTML = `<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-500">Memuat library chart...</div>`;
-        ensureLightweightCharts().then(ok => { if (activeTab === "chart") ok ? drawMainChartNow() : wrapper.innerHTML = `<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-500">Library chart gagal dimuat.</div>`; });
+        ensureLightweightCharts().then(ok => {
+          if (activeTab !== "chart") return;
+          if (ok) drawMainChartNow();
+          else if (fullCandles.length) drawCanvasFallbackChart(wrapper);
+          else wrapper.innerHTML = `<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-500">Library chart gagal dimuat.</div>`;
+        });
       }
 
       function findStrictPivotExtremes(candles) {
