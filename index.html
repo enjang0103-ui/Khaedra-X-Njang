@@ -1159,8 +1159,9 @@
       }
 
       async function fetchWorkerSeries(sym, workerTf, signal) {
-        const res = await fetch(`${WORKER_BASE_URL}/?symbol=${encodeURIComponent(sym)}&tf=${encodeURIComponent(workerTf)}&_t=${Date.now()}`, { signal, cache: "no-store" });
-        if (!res.ok) throw new Error("Worker error");
+        const url = `${WORKER_BASE_URL}/?symbol=${encodeURIComponent(sym)}&tf=${encodeURIComponent(workerTf)}&_t=${Date.now()}`;
+        const res = await fetch(url, signal ? { signal } : undefined);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       }
 
@@ -1177,20 +1178,28 @@
           if (badge) { badge.textContent = `Sinkron ${tfInfo.label}...`; badge.className = "px-2 py-0.5 rounded bg-skyAcc/15 border border-skyAcc/35 text-[9px] font-mono text-skyAcc"; }
         }
         try {
-          const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
-          let data; try { data = await fetchWorkerSeries(currentSymbol, tfInfo.workerTf, ctrl.signal); } finally { clearTimeout(timer); }
+          const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 12000);
+          let data;
+          try {
+            data = await fetchWorkerSeries(currentSymbol, tfInfo.workerTf, ctrl.signal);
+          } catch (_) {
+            data = await fetchWorkerSeries(currentSymbol, tfInfo.workerTf, null);
+          } finally {
+            clearTimeout(timer);
+          }
           if (reqId !== srFetchSeq) return;
-          if (!data || !data.ok || !Array.isArray(data.candles) || data.candles.length < 6) throw new Error("No data");
-          const validCandles = data.candles.map(c => ({ time: Number(c.time), open: Number(c.open), high: Number(c.high), low: Number(c.low), close: Number(c.close) }))
+          if (!data || !data.ok || !Array.isArray(data.candles) || data.candles.length < 6) throw new Error("JSON kosong");
+          const validCandles = data.candles
+            .map(c => ({ time: Number(c.time), open: Number(c.open), high: Number(c.high), low: Number(c.low), close: Number(c.close) }))
             .filter(c => Number.isFinite(c.close) && c.high > 0 && c.low > 0);
-          if (validCandles.length < 6) throw new Error("Short");
+          if (validCandles.length < 6) throw new Error("Candle kurang");
           const livePrice = Number(data.price), hasLive = Number.isFinite(livePrice) && livePrice > 0;
           if (hasLive) {
             const last = validCandles[validCandles.length - 1];
             last.close = livePrice; last.high = Math.max(last.high, livePrice); last.low = Math.min(last.low, livePrice);
           }
           fullCandles = validCandles;
-          if (activeTab === "chart" && !pushChartData()) drawMainChart();
+          if (activeTab === "chart") drawMainChart();
           activeSrCandles = validCandles.slice(-46);
           renderSrPivotCanvas();
           if (lastPriceEl) {
@@ -1199,16 +1208,17 @@
             lastPriceEl.className = `ml-2 text-[11px] font-mono font-bold tabular-nums ${Number.isFinite(pct) && pct < 0 ? "text-bearRed" : "text-bullGreen"}`;
           }
           if (badge) { badge.textContent = `Pivot Aktif · ${tfInfo.label}`; badge.className = "px-2 py-0.5 rounded bg-bullGreen/15 border border-bullGreen/40 text-[9px] font-mono text-bullGreen"; }
-        } catch (_) {
+        } catch (err) {
           if (reqId !== srFetchSeq) return;
+          const msg = (err && err.message) ? err.message : "Fetch gagal";
           if (silent) {
-            if (badge) { badge.textContent = `Sync ${tfInfo.label} tertunda`; badge.className = "px-2 py-0.5 rounded bg-supYellow/15 border border-supYellow/40 text-[9px] font-mono text-supYellow"; }
+            if (badge) { badge.textContent = `Sync ${tfInfo.label}: ${msg}`; badge.className = "px-2 py-0.5 rounded bg-supYellow/15 border border-supYellow/40 text-[9px] font-mono text-supYellow"; }
             return;
           }
-          activeSrCandles = []; fullCandles = []; chartStatus = "Data tidak tersedia. Ketuk Refresh S/R.";
+          activeSrCandles = []; fullCandles = []; chartStatus = `Gagal memuat (${msg}). Ketuk Refresh S/R.`;
           if (activeTab === "chart") drawMainChart();
           renderSrPivotCanvas();
-          if (badge) { badge.textContent = `Data ${tfInfo.label} gagal`; badge.className = "px-2 py-0.5 rounded bg-bearRed/15 border border-bearRed/40 text-[9px] font-mono text-bearRed"; }
+          if (badge) { badge.textContent = msg; badge.className = "px-2 py-0.5 rounded bg-bearRed/15 border border-bearRed/40 text-[9px] font-mono text-bearRed"; }
         } finally { if (reqId === srFetchSeq) srLoading = false; }
       }
 
@@ -1376,7 +1386,7 @@
       async function loadDividends(force) {
         if (divState.loading) return; divState.loading = true; divState.error = ""; renderDividenTab();
         try {
-          const res = await fetch(`${WORKER_BASE_URL}/dividends?${force ? "refresh=1&" : ""}_t=${Date.now()}`, { cache: "no-store" });
+          const res = await fetch(`${WORKER_BASE_URL}/dividends?${force ? "refresh=1&" : ""}_t=${Date.now()}`);
           const data = await res.json();
           if (!res.ok || !data || !data.ok || !Array.isArray(data.items) || !data.items.length) throw new Error("fallback");
           divState.items = data.items.map(normDiv).filter(x => isValidSymbol(x.symbol)); divState.meta = data; divState.loaded = true;
@@ -1430,7 +1440,7 @@
         const found = [];
         const add = (sym, m) => { const { valid, score } = scoreFunda(m); if (valid >= 2) found.push({ symbol: sym, name: m.name || `${sym} Tbk`, sector: m.sector || "", per: m.per || "-", pbv: m.pbv || "-", roe: m.roe || "-", der: m.der || "-", div: Number(m.div) || 0, score }); };
         try {
-          const res = await fetch(`${WORKER_BASE_URL}/fundamentals?_t=${Date.now()}`, { cache: "no-store" });
+          const res = await fetch(`${WORKER_BASE_URL}/fundamentals?_t=${Date.now()}`);
           const data = await res.json();
           if (!res.ok || !data || !Array.isArray(data.items) || !data.items.length) throw new Error("fallback");
           data.items.forEach(it => { if (isValidSymbol(String(it.symbol || "").toUpperCase())) add(String(it.symbol).toUpperCase(), it); });
