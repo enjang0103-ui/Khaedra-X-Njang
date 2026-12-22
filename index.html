@@ -553,7 +553,7 @@
 
         <div class="w-full glass-panel rounded-2xl p-3 sm:p-4 space-y-3">
           <div class="flex items-center justify-between gap-2 border-b border-borderSub pb-2">
-            <h3 class="text-xs sm:text-sm font-extrabold text-white">1. Cara Penggunaan NjangV02 (Alur Scalping 5 Langkah)</h3>
+            <h3 class="text-xs sm:text-sm font-extrabold text-white">1. Cara Penggunaan NjangV02 (Alur Scalping 4 Langkah)</h3>
             <span class="text-[10px] font-mono text-skyAcc">STEP-BY-STEP</span>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 text-[11px] text-slate-300">
@@ -704,9 +704,9 @@
         AMMN: { name: "Amman Mineral Internasional Tbk", div: 0, exDate: "-", sector: "Pertambangan Tembaga & Emas", tickLabel: "Rp 25", cap: "Rp 645 T", per: "42.3x", pbv: "7.85x", roe: "18.6%", der: "0.68x", note: "Sensitif fluktuasi komoditas tembaga/emas global dengan fraksi Rp 25." }
       };
 
-      let authMode = "trial", activeSession = null, currentSymbol = "BBCA", currentTf = "1d", activeTab = "chart";
+      let authMode = "trial", activeSession = null, currentSymbol = WATCHLIST[0], currentTf = "1d", activeTab = "chart";
       let chartDirty = false, lastRenderedMomentumKey = "", lastRenderedFundaSym = "", clockTimer = null;
-      let activeSrCandles = [], activeSupportPrice = 0, activeResistancePrice = 0, srFetchSeq = 0;
+      let activeSrCandles = [], activeSupportPrice = 0, activeResistancePrice = 0, srFetchSeq = 0, srLoading = false;
       let fullCandles = [], chartStatus = "Memuat data...", mainChart = null, stochChart = null, lwcPromise = null;
       let candleSeries = null, kSeries = null, dSeries = null, lastPushedT = 0, chartKey = "";
 
@@ -919,15 +919,15 @@
           for (let i = idx; i < rows.length; i++) {
             const r = rows[i];
             candleSeries.update({ time: r.t, open: r.open, high: r.high, low: r.low, close: r.close });
-            if (k[i] != null) kSeries.update({ time: r.t, value: k[i] });
-            if (d[i] != null) dSeries.update({ time: r.t, value: d[i] });
+            kSeries.update(k[i] == null ? { time: r.t } : { time: r.t, value: k[i] });
+            dSeries.update(d[i] == null ? { time: r.t } : { time: r.t, value: d[i] });
           }
         } else {
           let savedRange = null;
           if (lastPushedT && mainChart) { try { savedRange = mainChart.timeScale().getVisibleLogicalRange(); } catch (_) {} }
           candleSeries.setData(rows.map(r => ({ time: r.t, open: r.open, high: r.high, low: r.low, close: r.close })));
-          kSeries.setData(rows.map((r, i) => k[i] == null ? null : { time: r.t, value: k[i] }).filter(Boolean));
-          dSeries.setData(rows.map((r, i) => d[i] == null ? null : { time: r.t, value: d[i] }).filter(Boolean));
+          kSeries.setData(rows.map((r, i) => k[i] == null ? { time: r.t } : { time: r.t, value: k[i] }));
+          dSeries.setData(rows.map((r, i) => d[i] == null ? { time: r.t } : { time: r.t, value: d[i] }));
           if (savedRange && mainChart) { try { mainChart.timeScale().setVisibleLogicalRange(savedRange); } catch (_) {} }
         }
         lastPushedT = rows[rows.length - 1].t;
@@ -963,7 +963,7 @@
         if (stochChart) { stochChart.remove(); stochChart = null; }
         wrapper.innerHTML = "";
         if (!fullCandles.length || !window.LightweightCharts) {
-          wrapper.innerHTML = `<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-500">${window.LightweightCharts ? chartStatus : "Library chart gagal dimuat"}</div>`;
+          wrapper.innerHTML = `<div class="w-full h-full flex items-center justify-center text-[11px] text-slate-500">${!fullCandles.length ? chartStatus : "Library chart gagal dimuat"}</div>`;
           return;
         }
         const top = document.createElement("div"); top.style.cssText = "width:100%;height:72%";
@@ -974,7 +974,7 @@
           layout: { background: { color: "#070b14" }, textColor: "#94a3b8" },
           grid: { vertLines: { color: "rgba(148,163,184,0.08)" }, horzLines: { color: "rgba(148,163,184,0.08)" } },
           timeScale: { timeVisible: true, secondsVisible: false, borderColor: "rgba(148,163,184,0.16)" },
-          rightPriceScale: { borderColor: "rgba(148,163,184,0.16)" }
+          rightPriceScale: { borderColor: "rgba(148,163,184,0.16)", minimumWidth: 70 }
         };
         mainChart = LightweightCharts.createChart(top, opt);
         candleSeries = mainChart.addCandlestickSeries({ upColor: "#10b981", downColor: "#f43f5e", borderUpColor: "#10b981", borderDownColor: "#f43f5e", wickUpColor: "#10b981", wickDownColor: "#f43f5e" });
@@ -1064,6 +1064,8 @@
       }
 
       async function loadAndDrawSupportResistance(silent) {
+        if (silent && srLoading) return;
+        srLoading = true;
         const badge = document.getElementById("srFeedBadge"), lastPriceEl = document.getElementById("lastPriceReadout");
         const reqId = ++srFetchSeq, tfKey = normalizeTfKey(currentTf), tfInfo = TF_CONFIG[tfKey] || TF_CONFIG["1d"];
         if (!silent) {
@@ -1106,7 +1108,7 @@
           if (activeTab === "chart") drawMainChart();
           renderSrPivotCanvas();
           if (badge) { badge.textContent = `Data ${tfInfo.label} gagal`; badge.className = "px-2 py-0.5 rounded bg-bearRed/15 border border-bearRed/40 text-[9px] font-mono text-bearRed"; }
-        }
+        } finally { if (reqId === srFetchSeq) srLoading = false; }
       }
 
       function renderWatchlistChips() {
@@ -1251,14 +1253,14 @@
         const dps = Number(it.dps), price = Number(it.price);
         const o = { symbol: String(it.symbol || "").toUpperCase(), name: it.name || "", announced: Boolean(it.announced), dps: Number.isFinite(dps) && dps > 0 ? dps : null, price: Number.isFinite(price) && price > 0 ? price : null, cum: it.cum || null, ex: it.ex || null, recording: it.recording || null, payment: it.payment || null, priceTime: it.priceTime || null, source: it.source || "KSEI", sourceUrl: /^https:\/\//.test(it.sourceUrl || "") ? it.sourceUrl : "" };
         o.yieldNext = o.dps && o.price ? (o.dps / o.price) * 100 : null;
-        o.stage = !o.announced ? "Belum diumumkan" : o.source === "Katalog IDX" ? (o.ex ? `Historis (${o.ex})` : "Referensi historis") : (o.cum && o.cum < getWibDateKey() ? "Cum sudah lewat" : "Cum belum lewat");
+        o.stage = !o.announced ? "Belum diumumkan" : o.source === "Katalog IDX" ? (o.ex ? `Historis (${o.ex})` : "Referensi historis") : !o.cum ? "Tanggal cum belum ada" : o.cum < getWibDateKey() ? "Cum sudah lewat" : "Cum belum lewat";
         return o;
       }
       function buildCatalogDividendFallback() { return Object.keys(IDX_META).filter(s => isValidSymbol(s) && Number(IDX_META[s].div) > 0).map(s => normDiv({ symbol: s, name: IDX_META[s].name, announced: true, dps: IDX_META[s].div, ex: IDX_META[s].exDate !== "-" ? IDX_META[s].exDate : null, source: "Katalog IDX" })); }
       function getDivItems() {
         const map = new Map();
         divState.items.forEach(x => { const pr = divState.prices[x.symbol]; map.set(x.symbol, !x.price && pr ? normDiv({ ...x, price: pr.price, priceTime: pr.time }) : x); });
-        divState.manual.forEach(m => { const pr = divState.prices[m.symbol]; map.set(m.symbol, normDiv({ ...m, announced: true, price: pr ? pr.price : null, priceTime: pr ? pr.time : null, source: "Manual" })); });
+        divState.manual.forEach(m => { const pr = divState.prices[m.symbol]; map.set(m.symbol, normDiv({ ...m, name: IDX_META[m.symbol]?.name || "", announced: true, price: pr ? pr.price : null, priceTime: pr ? pr.time : null, source: "Manual" })); });
         return Array.from(map.values());
       }
       async function refreshDividendPrices(list) {
@@ -1277,10 +1279,11 @@
           const data = await res.json();
           if (!res.ok || !data || !data.ok || !Array.isArray(data.items) || !data.items.length) throw new Error("fallback");
           divState.items = data.items.map(normDiv).filter(x => isValidSymbol(x.symbol)); divState.meta = data; divState.loaded = true;
+          refreshDividendPrices(divState.manual.map(x => x.symbol));
         } catch (_) {
           divState.items = buildCatalogDividendFallback(); divState.meta = null; divState.loaded = true;
           divState.error = `Menampilkan ${divState.items.length} emiten dari Katalog IDX + harga Worker.`;
-          refreshDividendPrices([...divState.manual.map(x => x.symbol), ...WATCHLIST]);
+          refreshDividendPrices([...divState.manual.map(x => x.symbol), ...divState.items.map(x => x.symbol)]);
         } finally { divState.loading = false; divState.page = 1; renderDividenTab(); }
       }
       function renderDividenTab() {
@@ -1296,7 +1299,7 @@
         document.getElementById("divTableCaption").textContent = "Daftar emiten pembagi dividen IDX";
         tbody.innerHTML = view.length ? view.map(it => `<tr class="hover:bg-bgCard/70">
           <td class="py-3 px-3"><button type="button" data-div-open="${escHtml(it.symbol)}" class="font-extrabold text-skyAcc cursor-pointer">${escHtml(it.symbol)}</button><div class="text-[10px] font-sans text-slate-400">${escHtml(it.name)}</div></td>
-          <td class="py-3 px-3 text-skyAcc">${escHtml(it.source === "Katalog IDX" ? "Katalog IDX" : "Diumumkan KSEI")}</td>
+          <td class="py-3 px-3 text-skyAcc">${escHtml(it.source === "Manual" ? "Input manual" : it.source === "Katalog IDX" ? "Katalog IDX" : "Diumumkan KSEI")}</td>
           <td class="py-3 px-3">${it.dps ? fmtPrice(it.dps) + " IDR" : "—"}</td>
           <td class="py-3 px-3">${it.price ? fmtPrice(it.price) + " IDR" : "—"}</td>
           <td class="py-3 px-3 font-bold text-white">${it.yieldNext ? it.yieldNext.toFixed(4) + "%" : "—"}</td>
@@ -1324,7 +1327,7 @@
       async function scanFundamentals() {
         if (fundaScan.loading) return; fundaScan.loading = true; renderFundaScan();
         const found = [];
-        const add = (sym, m) => { const { valid, score } = scoreFunda(m); if (valid >= 2) found.push({ symbol: sym, name: m.name || `${sym} Tbk`, per: m.per || "-", pbv: m.pbv || "-", roe: m.roe || "-", der: m.der || "-", div: Number(m.div) || 0, score }); };
+        const add = (sym, m) => { const { valid, score } = scoreFunda(m); if (valid >= 2) found.push({ symbol: sym, name: m.name || `${sym} Tbk`, sector: m.sector || "", per: m.per || "-", pbv: m.pbv || "-", roe: m.roe || "-", der: m.der || "-", div: Number(m.div) || 0, score }); };
         try {
           const res = await fetch(`${WORKER_BASE_URL}/fundamentals?_t=${Date.now()}`, { cache: "no-store" });
           const data = await res.json();
@@ -1332,7 +1335,7 @@
           data.items.forEach(it => { if (isValidSymbol(String(it.symbol || "").toUpperCase())) add(String(it.symbol).toUpperCase(), it); });
           fundaScan.source = "Worker";
         } catch (_) { Object.keys(IDX_META).forEach(s => add(s, IDX_META[s])); fundaScan.source = "Katalog IDX"; }
-        found.sort((a, b) => b.score - a.score); fundaScan.items = found; fundaScan.loading = false; fundaScan.done = true; renderFundaScan();
+        found.sort((a, b) => b.score - a.score); fundaScan.items = found; fundaScan.loading = false; fundaScan.done = true; renderFundaScan(); renderFundaTab();
       }
       function renderFundaScan() {
         const list = document.getElementById("fundaScanList"), status = document.getElementById("fundaScanStatus"), row = document.getElementById("fundaScanFilterRow");
@@ -1341,7 +1344,7 @@
         if (!fundaScan.done) return;
         row.classList.remove("hidden");
         const q = (document.getElementById("fundaScanFilterInput").value || "").trim().toLowerCase();
-        const filtered = q ? fundaScan.items.filter(it => it.symbol.toLowerCase().includes(q) || it.name.toLowerCase().includes(q)) : fundaScan.items;
+        const filtered = q ? fundaScan.items.filter(it => it.symbol.toLowerCase().includes(q) || it.name.toLowerCase().includes(q) || it.sector.toLowerCase().includes(q)) : fundaScan.items;
         document.getElementById("fundaScanCountBadge").textContent = `${filtered.length} / ${fundaScan.items.length} Saham`;
         status.textContent = `Ditemukan ${fundaScan.items.length} emiten (${fundaScan.source}).`;
         list.innerHTML = filtered.map((it, idx) => {
@@ -1357,7 +1360,12 @@
       function renderFundaTab() {
         const bar = document.getElementById("fundaWatchlistChipsBar");
         if (bar) bar.innerHTML = WATCHLIST.map(sym => `<button type="button" data-funda-sym="${sym}" class="${sym === currentSymbol ? "px-2.5 py-1 rounded-lg bg-skyAcc text-slate-950 font-extrabold text-[11px] shrink-0 cursor-pointer" : "px-2.5 py-1 rounded-lg bg-bgMain/80 border border-borderSub text-slate-300 font-semibold text-[11px] shrink-0 cursor-pointer"}">${sym}</button>`).join("");
-        const meta = IDX_META[currentSymbol] || { name: `${currentSymbol} Tbk`, div: 0, sector: "BEI", cap: "-", per: "-", pbv: "-", roe: "-", der: "-", note: "Lihat laporan keuangan pada widget di bawah." };
+        const meta = { ...(IDX_META[currentSymbol] || { name: `${currentSymbol} Tbk`, div: 0, sector: "BEI", cap: "-", per: "-", pbv: "-", roe: "-", der: "-", note: "Lihat laporan keuangan pada widget di bawah." }) };
+        const hit = fundaScan.items.find(x => x.symbol === currentSymbol);
+        if (hit) {
+          if (!IDX_META[currentSymbol]) { meta.name = hit.name; meta.sector = hit.sector || meta.sector; meta.div = hit.div; }
+          ["per", "pbv", "roe", "der"].forEach(k => { if (hit[k] !== "-") meta[k] = hit[k]; });
+        }
         document.getElementById("fundaHeading").textContent = `Data Fundamental · ${currentSymbol}`;
         document.getElementById("fundaSectorText").textContent = `${meta.sector} · ${meta.cap}`;
         document.getElementById("fundaTickerPill").textContent = tvSymbol(currentSymbol);
@@ -1381,6 +1389,10 @@
         const clean = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
         if (!isValidSymbol(clean)) { showNotice("Kode emiten IDX harus 4 karakter."); return; }
         currentSymbol = clean;
+        fullCandles = []; activeSrCandles = [];
+        activeSupportPrice = activeResistancePrice = 0;
+        srFetchSeq++;
+        srLoading = false;
         const ti = document.getElementById("tickerSearchInput"); if (ti) ti.value = clean;
         const ci = document.getElementById("calcEntryPriceInput"); if (ci) ci.value = "";
         const qi = document.getElementById("quickTickPriceInput"); if (qi) qi.value = "";
@@ -1439,8 +1451,13 @@
           const ce = document.getElementById("wibClockPill"); if (ce) ce.textContent = getWibTimeString();
           if (!activeSession) return;
           const be = document.getElementById("sessionBannerText");
-          if (activeSession.mode === "permanent") { if (be) be.textContent = "Akses Permanen Aktif · Auto-Login"; updateTrialBatchCountdownInModal(); }
-          else {
+          if (activeSession.mode === "permanent") {
+            if (be) {
+              be.textContent = "Akses Permanen Aktif · Auto-Login";
+              be.className = "text-[10px] text-slate-400 leading-tight truncate tabular-nums";
+            }
+            updateTrialBatchCountdownInModal();
+          } else {
             const rem = activeSession.expiresAt - Date.now();
             if (rem <= 0) { logoutToAuthScreen("Masa aktif kode Trial 1 jam telah berakhir."); return; }
             if (be) { be.textContent = `Trial Slot ${activeSession.slot || ""} (${activeSession.code}) · Sisa ${formatRemainingMs(rem)}`; be.className = "text-[10px] text-supYellow font-semibold leading-tight truncate tabular-nums"; }
@@ -1486,6 +1503,13 @@
           writeJsonStorage(KEY_TRIAL_SLOTS, ledger);
           enterWorkspace({ mode: "trial", slot: parsed.slot, code: parsed.code, deviceId, createdAt: parsed.createdAt, expiresAt: parsed.expiresAt });
         });
+
+        [["tickerSearchInput","btnSelectTicker"], ["watchlistAddInput","btnAddWatchlist"],
+         ["momentumTickerSearchInput","btnSelectMomentumTicker"], ["calcTickerSearchInput","btnSelectCalcTicker"],
+         ["fundaTickerSearchInput","btnSelectFundaTicker"]].forEach(([input, btn]) =>
+          document.getElementById(input).addEventListener("keydown", e => {
+            if (e.key === "Enter") document.getElementById(btn).click();
+          }));
 
         document.getElementById("btnSelectTicker").addEventListener("click", () => selectSymbol(document.getElementById("tickerSearchInput").value));
         document.getElementById("btnAddCurrentToWatchlist").addEventListener("click", () => { if (addToWatchlist(currentSymbol)) showNotice(`${currentSymbol} disimpan.`); });
